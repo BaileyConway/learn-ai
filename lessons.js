@@ -460,18 +460,13 @@ parts:[
 ]},
 {id:'p-learn',title:'Find the real problem',mins:20,body:[
 `<p>Clients describe a solution. You get paid for solving a problem. The conversation where you find the problem is called <strong>discovery</strong>, and you're trying to learn four things.</p><ul><li><strong>What happens today.</strong> Ask about the last time, step by step. "Usually" gets you the tidy version.</li><li><strong>What it costs.</strong> How often, how long, and what goes wrong.</li><li><strong>What must never go wrong.</strong> It decides where a person stays in control.</li><li><strong>How they'll decide.</strong> Who else has to agree, and by when.</li></ul>`,
-{t:'match',id:'four',about:'the four things to learn in discovery',q:"A dental clinic's phone never stops. Which of the four things does each question find out?",to:["What happens today","What it costs","What must never go wrong","How they'll decide"],items:[
-["\"Walk me through yesterday's first call.\"",0,"It gets the real steps from one real event."],
-["\"How many of those calls were people moving an appointment?\"",1,"It asks for a count, so you can work out the size of the problem."],
-["\"What's the worst mistake someone could make on the phone?\"",2,"It finds the mistake they can't afford."],
-["\"Who else would need to be happy with this?\"",3,"It finds the other person who can say no."],
-["\"What happens after you hang up?\"",0,"It finds the steps nobody mentions."],
-["\"When would you need this working?\"",3,"A deadline is part of the decision."]],
-why:"If you only remember one, remember the last time. It usually brings out the other three.",
-again:{t:'choice',q:"You've learned what happens, how often and who decides. Which question fills the gap?",o:[
-["\"What would be a disaster if it went wrong?\"","You don't yet know what must never go wrong, so you can't decide where a person stays in control."],
-["\"How many of these do you get in a normal week?\"","That's how often. You already have it."],
-["\"Shall I send you a quote for that by Friday?\"","You'd be pricing a job without knowing its biggest risk."]]}},
+{t:'choice',id:'gap',about:'the question you forgot to ask',key:1,q:"A dental clinic gets 20 calls a day about moving appointments, at 4 minutes each. The owner decides with her partner, by March. What do you still need to ask before you suggest anything?",o:[
+["\"What's the worst thing that could go wrong on one of those calls?\"","Her answer decides where a person has to stay in charge. Skip it, and you could design something unsafe."],
+["\"Would you like to see a demo of an AI receptionist that handles those calls?\"","That's a pitch, and you don't know yet which calls are risky."],
+["\"How many of those calls do you think you'd get over a whole year?\"","You can work that out from 20 a day. It's not a gap."]],again:{t:'choice',q:"A gym owner tells you what happens with late payments, what it costs, and what must never go wrong. You're about to write a proposal. What's missing?",o:[
+["Who else has to agree, and by when","A good proposal can sit unread for months because someone you never met has to say yes."],
+["Which AI model you should use for the reminders","That's yours to choose later. It won't change whether they buy."],
+["Whether they'd be excited to use AI in their business","Excitement is nice. It doesn't sign anything."]]}},
 {t:'choice',id:'vague',about:'getting a number out of a vague answer',q:"The owner says, \"It takes me forever.\" What do you say?",o:[
 ["\"The last one you did, roughly how many minutes?\"","A rough number is fine. Write down that it's rough."],
 ["\"That sounds awful.\"","It's kind, and you still have no number."],
@@ -574,7 +569,7 @@ goal:"You can state Mara's problem in one sentence with two numbers, and Mara ha
 client:{"name":"Mara","role":"owner of Ridgeline Day Tours","about":"Mara runs a small hiking tour company and has agreed to a 20-minute call. Mara is a practice client played by AI, so you can restart as often as you like.","open":"Hi, thanks for making time. I'll be honest, I don't know much about this stuff. A friend told me I need an AI chatbot, so I suppose I'm after one of those. What would that cost?","facts":"You own Ridgeline Day Tours, a small company running guided hiking day trips. Three guides work for you.\nPrivate facts:\n- You believe you need \"an AI chatbot\" because a friend in business told you so.\n- From December to March you get about 35 email enquiries a day. In winter it is about 10.\n- You answer them yourself at night. Each takes about 6 minutes, because you look up prices and check a separate booking calendar.\n- Most ask about price, available dates, fitness level, weather cancellations or pick-up.\n- Replies often take a day. Last week four people said they had already booked with someone else. You haven't measured this properly.\n- Once two groups were booked into one slot because the calendar wasn't checked. It was embarrassing.\n- You are afraid of a wrong price or promise going out. At first you would want to approve every reply.\n- Health questions must always come to you, for safety.\n- You use Gmail and a Google Sheet. You spend about $200 a month on software in total.\n- Your partner Jo does the accounts and has to agree to any spending.\n- You want something working before the mid-January rush.\n- You have no budget in mind. Getting an hour a day back would be worth paying for.","rules":"This is a first discovery call. Answer what is asked and no more. Don't volunteer private facts. A vague question gets a vague answer, such as \"loads\" or \"it takes forever\". A follow-up asking for a number or a real example gets the true detail. If they pitch a solution before understanding your business, get politely impatient. If they play back a summary, correct one thing in it.","judge":["that slow replies and evenings lost to email are the problem, not the lack of a chatbot","the volume, about 35 enquiries a day in season","the time, about 6 minutes each","evidence of lost bookings, and that it is unmeasured","the fear of wrong prices or promises, so replies need approval","that health questions must reach Mara","the tools, Gmail and a Google Sheet","that Jo must agree to spending","the mid-January deadline"]},
 present:{"name":"Mara","role":"owner of Ridgeline Day Tours","about":"Mara has your proposal, which is whatever is in your notes box above. Walk through it and reach an agreement.","open":"Hi again. I've got your proposal here. Before we go through it line by line, tell me in a sentence or two what I actually get.","facts":"You own Ridgeline Day Tours, a small company running guided hiking day trips. Three guides work for you.\nPrivate facts:\n- You believe you need \"an AI chatbot\" because a friend in business told you so.\n- From December to March you get about 35 email enquiries a day. In winter it is about 10.\n- You answer them yourself at night. Each takes about 6 minutes, because you look up prices and check a separate booking calendar.\n- Most ask about price, available dates, fitness level, weather cancellations or pick-up.\n- Replies often take a day. Last week four people said they had already booked with someone else. You haven't measured this properly.\n- Once two groups were booked into one slot because the calendar wasn't checked. It was embarrassing.\n- You are afraid of a wrong price or promise going out. At first you would want to approve every reply.\n- Health questions must always come to you, for safety.\n- You use Gmail and a Google Sheet. You spend about $200 a month on software in total.\n- Your partner Jo does the accounts and has to agree to any spending.\n- You want something working before the mid-January rush.\n- You have no budget in mind. Getting an hour a day back would be worth paying for.","sees":true,"rules":"This is a proposal meeting. The proposal is included below; if it is empty, say you haven't received it. Ask about anything unclear or missing. Once during the call, say the price feels like a lot and that Jo will ask why. Once, ask whether it can also post on your social media. Ask what happens if it sends a wrong price. If they justify the price with your own numbers, or offer less work for less money, accept that as fair. If they simply drop the price, ask why it was higher before. Agree to a pilot only when you know what you get, what it costs including running costs, and how you will judge it. Don't make a price up for them.","judge":["opening with the result in plain English, not the technology","linking the price to Mara's own numbers and calling them estimates","holding the price, or trading scope for price","keeping the social media request out of this pilot politely","explaining that nothing is sent without approval","stating running costs and support","agreeing one measure of success and a next step, including Jo"]},
 cards:[
-["What four things are you trying to learn in discovery?","What happens today, what it costs, what must never go wrong, and how they'll decide.",{t:'choice',q:"Discovery finds out four things: what happens today, what it costs, how they'll decide, and what else?",o:[["What must never go wrong","It decides where a person has to stay in control."],["What software they like","That can come up, but it won't shape the job the way the big risk does."],["What they'd pay","You work that out from the cost of the problem. Asking early gets a guess."]]}],
+null,
 ["Why ask about the last time instead of what usually happens?","It brings out real steps, numbers and problems instead of a tidy summary.",{t:'choice',q:"Which question gets the most honest answer?",o:[["\"What happened with your last late reply?\"","It's one real event, so the details come with it."],["\"Do you usually reply on time?\"","\"Usually\" gets the tidy version."],["\"Would faster replies help?\"","Everyone says yes to that."]]}],
 ["A client says a job takes \"forever\". What do you do?","Ask for a number, even a rough one, and note that it is rough.",{t:'choice',q:"A client says, \"We're always getting complaints.\" What do you ask?",o:[["\"How many last week?\"","It turns \"always\" into a number."],["\"Would you like fewer?\"","Of course they would. You've learned nothing."],["\"Is it the staff?\"","That's a guess, and it might offend."]]}],
 ["Why end a discovery call with a summary?","People correct it, and the corrections contain details they wouldn't have offered.",{t:'choice',q:"What's the best last question on a discovery call?",o:[["\"Here's what I heard. What did I get wrong?\"","Corrections bring out facts you didn't know to ask for."],["\"Do you have any questions?\"","It's fine to ask, but the answer is usually no."],["\"Are you ready to start?\"","It's too early. You haven't sent a scope yet."]]}],
@@ -722,18 +717,13 @@ parts:[
 ]},
 {id:'p-learn',title:'Instructions that hold up',mins:25,body:[
 `<p>Mara said yes. The text an app sends ahead of every message is called a <strong>system prompt</strong>. Day 1's brief described one piece of work. These instructions are harder, because they have to hold up for emails nobody has sent yet.</p><ul><li><strong>The goal:</strong> what a good result is, for the customer and the business.</li><li><strong>The facts:</strong> prices and policies, because the model can't know them.</li><li><strong>Rules with reasons:</strong> a reason helps with cases your rule didn't mention.</li><li><strong>Hard cases:</strong> what to do when it doesn't know, or a person must step in.</li><li><strong>An example:</strong> powerful, so it may copy the length and tone.</li></ul>`,
-{t:'match',id:'parts5',about:'the parts of good instructions',q:"These lines are from a dental clinic's instructions. Which part is each?",to:["Goal","Fact","Rule with a reason","Hard case","Example"],items:[
-["A check-up is $95.",1,"The model couldn't know this unless you said so."],
-["Keep replies under 80 words, because most people read them on a phone.",2,"The \"because\" is what makes it useful in a case you didn't think of."],
-["If someone mentions pain or swelling, don't advise. Mark it URGENT for staff.",3,"It says exactly what to do when a person must step in."],
-["Draft a reply that staff can check and send in under a minute.",0,"It says what a good result is."],
-["\"Hi Sam, a check-up is $95. Would Tuesday at 10 suit?\"",4,"It shows the length and the tone."],
-["If the answer isn't here, say a team member will confirm.",3,"It says what to do instead of guessing."]],
-why:"Most weak instructions have a goal and a tone, and are missing the hard cases.",
-again:{t:'choice',q:"Which line helps the model most when a customer asks something you never thought of?",o:[
-["\"Don't promise times, because only the desk can see the calendar.\"","The reason covers other cases too, such as \"Can you squeeze me in?\""],
-["\"Be professional and polite at all times, whatever the customer says.\"","It would say the same thing with or without this."],
-["\"Never make mistakes, and always check your answer carefully.\"","It doesn't know when it's making one."]]}},
+{t:'predict',id:'copying',about:'how one example shapes every reply',key:1,q:"Your instructions include one example: a two-line reply about price. A customer sends an email with four questions in it. What's the most likely problem with the draft?",o:[
+["It's about two lines long, and skips some of the questions","The model copies the length of your example as well as its tone. Add a second example, with a longer email."],
+["It's far too long, because there are four questions to deal with","A short example pulls the other way."],
+["It answers with the price from the example, whatever was asked","It can happen. Copying the shape of the reply is much more common."]],again:{t:'choice',q:"All your assistant's replies start \"Hi Sam\", whoever wrote in. Where do you look first?",o:[
+["The example reply in your instructions","It copied the name along with the style. Write \"Hi [their name]\" in the example."],
+["The model, which probably needs to be a newer one","A newer model would be reading the same example."],
+["The customers' emails, in case they're all signed Sam","Worth a glance. The example is a far likelier cause."]]}},
 {t:'choice',id:'caps',about:'stopping a model from making things up',q:"The assistant invents a price for a trip Mara doesn't offer. What should you add?",o:[
 ["\"Only quote trips in the list. For anything else, say Mara will reply.\"","It gives the model a safe action at the exact moment it would have guessed."],
 ["\"DO NOT MAKE THINGS UP!!!\"","It doesn't know that it is. Capital letters don't tell it what to do instead."],
@@ -1117,13 +1107,13 @@ strong:"I help tour operators answer every enquiry the same day in the busy seas
 ]},
 {id:'p-plan',title:'Direct the build',mins:20,body:[
 `<p>You could ask Claude Code for "a nice portfolio website" and get one that looks like everyone else's. Client work needs a tighter loop: <strong>plan, question, change, check, save point</strong>.</p><p>It also helps to keep one file called <code>CLAUDE.md</code> in the project folder. Claude Code <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">reads it at the start of every session</a>, so you don't explain the project again each day. Four short parts: purpose, rules, tests, and what's next.</p>`,
-{t:'match',id:'md',about:"what goes in a project's CLAUDE.md",q:"Where does each line go in CLAUDE.md?",to:["Purpose","Rules","Tests","Next"],items:[
-["A one-page site that gets clinic owners to contact me",0,"Who it's for, and what it should do."],
-["Never show a real customer's name",1,"It must stay true whatever changes."],
-["Send the form, and check the email arrives",2,"It's how anyone can tell the site still works."],
-["Add the client 2 case study on day 14",3,"It's the next job, so tomorrow starts quickly."],
-["Must be easy to use on a phone",1,"It applies to every change you'll make."]],
-why:"Keep it under a page. It guides Claude Code, and doesn't force it, so you still check."},
+{t:'choice',id:'stick',about:'making a correction last',key:1,q:"Claude Code put a customer's real name on your page. You told it to take the name out, and it did. Tomorrow you'll start a new session. What stops it happening again?",o:[
+["A line in CLAUDE.md: never show a real customer's name","It reads that file at the start of every session. You still check, because it guides Claude Code and doesn't force it."],
+["Nothing more is needed, because it has learned from being corrected today","A new session doesn't remember today's chat."],
+["Checking every page yourself each time, since it can't be told in advance","You should check. You can also tell it once, where it will be read every day."]],again:{t:'choice',q:"You explain at the start of every session that the site is for clinic owners and must work on a phone. What do you do?",o:[
+["Put both in CLAUDE.md, once","It's read every time, so you stop repeating yourself."],
+["Keep one long chat open for the whole project","Long chats lose track of early details, and one day you'll need a new one."],
+["Save the message somewhere so that it's quick to paste in","That works until the day you forget."]]}},
 {t:'choice',id:'ask',about:'asking for a plan before any code',q:"What do you send Claude Code first?",o:[
 ["\"Read CLAUDE.md. Propose a plan and the files you'd make. Don't change anything yet.\"","You find misunderstandings while they're still free to fix."],
 ["\"Build the whole site from CLAUDE.md, and tell me when it's ready for me to look at.\"","You'd get 300 lines at once. If something's off, it's hard to see where."],
@@ -1378,13 +1368,22 @@ strong:"The problem: your desk answers about 25 repeat questions a day, 3 minute
 `<p>Theo gave you ten real questions, with the names taken out. This program sorts them and adds up the time, so your numbers come from evidence. Read it from top to bottom before you run anything.</p>`,
 {t:'files'},
 `<p>Six words are enough to read most programs:</p><ul><li><strong>Variable:</strong> a name that holds something. <code>MINUTES</code> holds 3.</li><li><strong>List:</strong> several things in order, like <code>messages</code>.</li><li><strong>Object:</strong> things you look up by name. <code>counts["guests"]</code> finds one number.</li><li><strong>Loop:</strong> <code>for (const message of messages)</code> repeats the lines inside <code>{ }</code> for each one.</li><li><strong>If:</strong> runs its lines only when something is true.</li><li><strong>Import:</strong> borrows code someone else wrote.</li></ul>`,
-{t:'match',id:'words',about:'variables, lists, objects and loops',q:"What is each of these?",to:["Variable","List","Object","Loop","If"],items:[
-["`const MINUTES = 3;`",0,"One name, one value."],
-["`messages`, after `split(\"\\n\")`",1,"The text is cut at each new line, into a list."],
-["`counts`, which starts as `{}`",2,"It's empty, ready to store a number under each topic's name."],
-["`for (const topic in counts)`",3,"It goes through every topic that was counted."],
-["`if (row.person) people = people + 1;`",4,"It only adds one when a person is needed."]],
-why:"You don't need to remember how to write them. You need to recognise them."},
+{t:'predict',id:'longones',about:'following a loop with an if in it',key:1,q:"What does this print?",code:`const minutes = [4, 10, 3];
+let long = 0;
+for (const m of minutes) {
+  if (m > 3) long = long + 1;
+}
+console.log(long);`,o:[
+["2","4 and 10 are more than 3. The last one is exactly 3, so it isn't counted. Theo's program counts the messages that need a person in the same way."],
+["3","That's how many numbers are in the list. The if skips any that aren't more than 3."],
+["17","That would be a total of minutes. This adds 1 each time."]],again:{t:'predict',q:"What does this print?",code:`const prices = { fob: 20, towel: 5 };
+const wanted = ["fob", "towel", "fob"];
+let total = 0;
+for (const item of wanted) total = total + prices[item];
+console.log(total);`,o:[
+["45","20, then 5, then 20 again. The loop looks up a price for each thing in the list."],
+["25","That's one of each. The list asks for two fobs."],
+["3","That's how many things are in the list. The loop adds up their prices."]]}},
 {t:'order',id:'flow',about:'following a program from top to bottom',q:"What happens to one message? Put it in order.",items:["The loop picks up the next message","The model fills in `topic` and `person`","The code checks that a row came back","One is added to that topic's count","The row is printed on the screen"],why:"The model does one step. Ordinary code does the rest.",tip:"Everything in the loop happens again for each message.",
 again:{t:'choice',q:"There are ten messages. How many times does the program call the model?",o:[["10","The call is inside the loop, so it runs once for each message."],["1","It would be 1 if the call were outside the loop."],["5, once for each topic","The topics are values it chooses from. They don't cause calls."]]}},
 {t:'choice',id:'split',about:'what the model does and what code does',q:"Why doesn't the model add up the minutes too?",o:[
@@ -2678,14 +2677,10 @@ parts:[
 ]},
 {id:'p-method',title:'One method, five parts',mins:30,body:[
 `<p>The same five parts work for your business and for any client's:</p><ol><li><strong>Who.</strong> One kind of customer.</li><li><strong>Words.</strong> What they say about the problem, exactly as they said it.</li><li><strong>Proof.</strong> A result you can show.</li><li><strong>Place.</strong> One or two places they already look.</li><li><strong>Next step.</strong> One small thing to do.</li></ol>`,
-{t:'match',id:'five',about:'the five parts of good marketing',q:"Which part is each of these?",to:["Who","Words","Proof","Place","Next step"],items:[
-["Owners of dental clinics with one receptionist",0,"One kind of customer, that you could make a list of."],
-["\"I'm still doing bookings at 9pm\"",1,"It's a real sentence from a real owner."],
-["24 of 24 test questions right, with the report to show",2,"Anyone can check it."],
-["The local business owners' breakfast",3,"They're already there."],
-["\"Send me five emails you've answered. I'll show you what a draft would look like.\"",4,"It's small, clear and free."]],
-why:"Most weak marketing skips the first three, and starts by asking AI for posts.",
-again:{t:'choice',q:"An AI writes you a post. It would still make sense with a competitor's name on it. What's missing?",o:[
+{t:'choice',id:'silent',about:'why a good post gets no replies',key:1,q:"Your post quotes a real clinic owner and shows a real test result. 200 owners read it, and nobody replies. It ends, \"Get in touch to learn more.\" What do you change first?",o:[
+["The ending: \"Send me one email you've answered, and I'll show you a draft\"","The post did its job. The next step was vague, and this one is small, clear and free."],
+["The quote, because people may be bored of reading what other owners say","It's the part a clinic owner recognises. Keep it."],
+["The place, because clinic owners clearly aren't reading posts there","200 of them read it. You're in the right place."]],again:{t:'choice',q:"An AI writes you a post. It would still make sense with a competitor's name on it. What's missing?",o:[
 ["Something only you know: a customer's words, a real result, a lesson","That's what AI can't supply."],
 ["A stronger headline, one that makes people stop scrolling and read it","It would be a stronger headline for your competitor as well."],
 ["More hashtags","They don't make it yours."]]}},
@@ -2855,14 +2850,13 @@ parts:[
 ]},
 {id:'p-learn',title:'Three steps, three prices',mins:30,body:[
 `<p>Offer three steps, and let each one earn the next:</p><ol><li><strong>Check-up.</strong> A small fixed price. You look at one part of their week, and write one page: what's worth fixing, what isn't, and what it might save.</li><li><strong>Build.</strong> A fixed price for one job, with tests and a guide.</li><li><strong>Support.</strong> A monthly price to keep it working: checks, small changes and a named reply time.</li></ol>`,
-{t:'match',id:'steps',about:'what belongs in each step of an offer',q:"Where does each piece of work belong?",to:["Check-up","Build","Support"],items:[
-["Timing how long enquiries take, for a day",0,"You can't price a build before you know."],
-["Testing on 20 of their examples",1,"It's part of getting it right."],
-["Changing the fact sheet when prices go up",2,"It never ends, so it needs a monthly price."],
-["Writing \"this one isn't worth automating\"",0,"It's worth paying for, and it earns trust."],
-["Running the tests again when the AI model changes",2,"It'll happen, and you'll be ready."],
-["A guide for the staff",1,"It isn't finished without one."]],
-why:"When something fits two steps, put it in the one where you'd notice if it wasn't paid for."},
+{t:'choice',id:'creep',about:'work that never ends needs a monthly price',key:1,q:"Your build is finished and paid for. Now the client sends new prices every two weeks, and asks you to update the assistant. What do you say?",o:[
+["\"Happy to. That's part of my monthly support, and here's what it costs\"","It will keep coming, so it needs a price that keeps coming."],
+["\"No problem, it only takes me ten minutes, so there's no charge\"","It's ten minutes now. With six clients it's an unpaid job every week."],
+["\"That would be a new project, so I'll send you another fixed quote\"","A quote every two weeks would tire you both out."]],again:{t:'choice',q:"A client asks for a fixed price to \"fix our emails\". You've never seen their emails. What do you offer?",o:[
+["A small, paid look at one week of them first","You can't price a job you haven't measured, and the page you write is worth having by itself."],
+["Your usual build price, with some extra added for safety","You'd be guessing, and they'd pay for your guess."],
+["Monthly support, so that you can fix things as they come up","There's nothing built yet to support."]]}},
 {t:'choice',id:'free',about:'whether to charge for the check-up',q:"Should the check-up be free?",o:[
 ["Free for the first two or three, in return for honest feedback, and then paid","You need the practice now. Later, a price shows that it's worth reading."],
 ["Always free, because it leads to the build, and that's where the money is","You'd do a lot of them for people who never planned to buy."],
