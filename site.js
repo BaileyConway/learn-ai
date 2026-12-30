@@ -2,6 +2,10 @@
 {
 const $=i=>document.getElementById(i);
 const PARTS=['recall','learn','build','explain','log'],DONE={recall:'Finish recall',learn:'Finish learning',build:'Finish this part',explain:'Finish explaining'};
+// The day number fills like water: a wavy line, level 0 to 100.
+const wave=v=>{const p=[];for(let i=0;i<=36;i++)p.push(`${(i/.36).toFixed(1)}% ${(100-v+(v>0&&v<100?Math.sin(i/9*Math.PI)*2.2:0)).toFixed(2)}%`);return`polygon(${p.join(',')},100% 101%,0% 101%)`};
+function water(n,v,text){const e=$('vessel');if(e.dataset.n!=n){e.dataset.n=n;e.innerHTML=`<div aria-hidden="true" class="${n>9?'two':''}"><span>${n}</span><span></span></div><p></p>`;const w=e.querySelectorAll('span')[1];w.textContent=n;w.style.clipPath=wave(v);}
+  e.querySelectorAll('span')[1].style.clipPath=wave(v);e.querySelector('p').textContent=text}
 let open=null,openDay=0,fresh='';
 const SITE=window.COURSE_SITE={
 title:'Learn AI by doing client work',
@@ -15,12 +19,12 @@ planHTML(){const{isDone,current,GATES,esc}=SITE.api,now=current();
 after(v){document.body.dataset.view=v;$('case').hidden=v!=='today';
   if(v!=='today')return;const n=SITE.api.day();const c=$('case');c.src=`img/day-${n}.webp`;c.alt='';
   SITE.top(n);
-  if($('tick-recall'))deck(n);SITE.paint()},
+  const fin=SITE.api.isDone(n);water(n,fin?100:0,fin?'Finished':'');if($('tick-recall'))deck(n);SITE.paint()},
 top(n){
   $('title').textContent=PLAN[n-1][0];
   $('sub').innerHTML=`<b>Day ${n}<span id="count"></span></b><span>${levelText(n)}</span><span class="more">You make: ${SITE.api.esc(PLAN[n-1][1])}. You learn: ${SITE.api.esc(PLAN[n-1][2])}.</span>`;},
 paint(){const dk=$('deck');if(!dk||!$('finish'))return;const n=SITE.api.day(),d=SITE.api.get('day-'+n),k=PARTS.filter(p=>d[p]).length,done=SITE.api.isDone(n);
-  if(!$('count'))SITE.top(n);$('count').textContent=done?', finished':`, ${k} of 5 parts done`;
+  if(!$('count'))SITE.top(n);$('count').textContent=done?', finished':`, ${k} of 5 parts done`;water(n,done?100:k*20,done?'Finished':k===5?'All five parts done':`${k} of 5 parts done`);
   for(const s of dk.querySelectorAll('.s')){const p=s.dataset.part,o=open===p,ok=!!d[p];if(p==='tutor'){s.hidden=!s.querySelector('#tutorslot').childElementCount}
     s.classList.toggle('on',o);s.classList.toggle('ok',ok);s.classList.toggle('new',fresh===p);const b=s.querySelector('.bar');b.setAttribute('aria-expanded',o);b.querySelector('span').innerHTML=ok?'Done<i class="tk"></i>':s.dataset.mins;s.querySelector('.in').hidden=!o;
     const f=s.querySelector('[data-finish]');if(f){f.textContent=ok?'Go to the next part':p==='log'?`Finish day ${n}`:DONE[p];s.querySelector('[data-undo]').hidden=!ok}}
@@ -42,7 +46,7 @@ function deck(n){
   fill('real',find('#f-real-'+n));fill('stretch',find('#stretch'))}
 
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const go=e=>e&&scrollTo({top:e.getBoundingClientRect().top+scrollY-20,behavior:calm?'instant':'smooth'});
+const go=e=>e&&scrollTo({top:e.getBoundingClientRect().top+scrollY-(innerWidth<=760?$('vessel').offsetHeight+12:20),behavior:calm?'instant':'smooth'});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{open:o,finish:f,undo:u}=b.dataset;
   if(o){open=open===o?null:o;fresh='';SITE.paint();if(open)go(b.closest('.s'))}
   else if(f){const c=$('tick-'+f);if(!c.checked){c.checked=true;fresh=f;c.dispatchEvent(new Event('change',{bubbles:true}))}
