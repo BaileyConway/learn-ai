@@ -37,8 +37,10 @@ function write(key,q,s,id){const tr=s.tries||[],l=tr.at(-1),max=q.points.length*
   <button class="btn main" data-qa="mark">${H.own?'Copy for marking':l?'Mark my second try'.replace('second',tr.length>1?'next':'second'):'Mark my answer'}</button><p class="err" data-err aria-live="polite"></p>
   <div data-res aria-live="polite">${l?`<p class="goal${sum(l)===max?' won':''}">${tr.length>1?`${sum(l)} of ${max} now. ${sum(tr[0])} of ${max} on your first try.`:`${sum(l)} of ${max}`}</p>${l.pts.map((p,i)=>`<div class="pt s${p.s}"><b>${PT[p.s]}</b><div><strong>${md(q.points[i])}</strong><p>${esc(p.n)}</p></div></div>`).join('')}${l.fix&&sum(l)<max?`<p class="fb no"><b>Fix this first.</b> ${esc(l.fix)}</p>`:''}`:''}
   ${q.strong&&(l||s.copied)?`<details class="strong"><summary>See a strong example</summary><p>${md(q.strong)}</p></details>`:''}</div>`}
-const html=(key,q)=>`<div class="q${q.t==='step'?' step':''}" data-q="${esc(key)}">${inner(key,q)}</div>`;
-const redraw=key=>{const o=document.querySelector(`[data-q="${CSS.escape(key)}"]`),q=o&&H.find(key);if(!q)return;const f=document.activeElement,i=f&&o.contains(f)?[f.dataset.qa,f.dataset.i]:null;o.innerHTML=inner(key,q);
+const html=(key,q)=>`<div class="q${q.t==='step'?' step':''}" data-q="${esc(key)}">${full(key,q)}</div>`;
+// The private app adds a "Not helpful" button through H.flag. Elsewhere the question stands alone.
+function full(key,q,open){const h=inner(key,q);return H.flag?H.flag(key,h,open):h}
+const redraw=key=>{const o=document.querySelector(`[data-q="${CSS.escape(key)}"]`),q=o&&H.find(key);if(!q)return;const f=document.activeElement,i=f&&o.contains(f)?[f.dataset.qa,f.dataset.i]:null;o.innerHTML=full(key,q,!!o.querySelector('.fd details[open]'));
   if(i){const same=[...o.querySelectorAll(`[data-qa="${i[0]}"]`)].find(x=>x.dataset.i===i[1]&&!x.disabled)||o.querySelector('button:not(:disabled),select:not(:disabled)');if(same)same.focus({preventScroll:true});else{o.tabIndex=-1;o.focus({preventScroll:true})}}};
 // first: right on the first go? That decides what comes back tomorrow.
 function result(key,s,ok){const n=(s.n||0)+1;H.set(key,{...s,n,ok,first:s.first??ok,at:s.at||Date.now()});redraw(key)}

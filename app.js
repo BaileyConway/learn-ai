@@ -33,10 +33,12 @@ const drop=id=>{save(id,null);S.delete(id)};
 const dayStart=(t,add)=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()+add);return d.getTime()};
 // Review holds each day's questions, plus anything missed in a lesson, which returns the next day in a new form.
 function cards(){const out=[];
-  for(const n in LESSONS)if(isDone(n))LESSONS[n].cards.forEach((c,i)=>{if(!c)return;const id=`card-${n}-${i}`,s=get(id);out.push({id,n:+n,q:c[0],a:c[1],x:c[2],box:s.box||0,missed:s.missed||0,due:s.due??get('day-'+n).firstDue??0})});
-  for(const n in QS){const a=get('quiz-'+n).a||{};for(const i in a){const q=QS[n][i],v=a[i];if(!q||q.t==='paste'||q.free||!QUIZ.MARKED.includes(q.t)||!v.at||(v.first!==false&&!q.key))continue;const id=`miss-${n}-${i}`,s=get(id),box=s.box||0;
+  for(const n in LESSONS)if(isDone(n))LESSONS[n].cards.forEach((c,i)=>{const id=`card-${n}-${i}`;if(!c||off('r:'+id))return;const s=get(id);out.push({id,n:+n,q:c[0],a:c[1],x:c[2],box:s.box||0,missed:s.missed||0,due:s.due??get('day-'+n).firstDue??0})});
+  for(const n in QS){const a=get('quiz-'+n).a||{};for(const i in a){const q=QS[n][i],v=a[i];if(!q||off(n+':'+i)||q.t==='paste'||q.free||!QUIZ.MARKED.includes(q.t)||!v.at||(v.first!==false&&!q.key))continue;const id=`miss-${n}-${i}`,s=get(id),box=s.box||0;
     out.push({id,n:+n,q:q.q,x:box%2?q:q.again||q,box,missed:(s.missed||0)+(v.first===false?1:0),due:s.due??dayStart(v.at,v.first===false?1:3)})}}
   return out}
+// Marked not helpful (private app only): left out of the tally and of Review.
+const off=k=>!!SITE?.off?.(k);
 const due=()=>cards().filter(c=>c.due<=today0());
 
 const isGate=n=>GATES.includes(n), passed=n=>!!(get('test-'+n).tries||[]).some(t=>t.pass);
@@ -84,11 +86,11 @@ ${L.client?chatHTML('client'):''}${L.bench?benchHTML():''}<div id="tutorslot"></
 const say=m=>m<60?m+' min':`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`;
 function drawParts(L,d,n,g){
   const item=x=>typeof x==='string'?x:x.t==='due'?(n?`<div class="box"><b>From earlier days</b><p>${n} question${n>1?'s are':' is'} ready for you.</p></div><a class="btn link" href="#review">Answer ${n>1?'them':'it'} now</a>`:''):x.t==='log'?`<div id="autolog"></div>${field('f-unclear-'+day,'One line: what is still unclear, or what would you do differently?',d.unclear)}`:x.t==='test'?testHTML():x.t==='client'||x.t==='present'?chatHTML(x.t):x.t==='bench'?benchHTML():x.t==='files'?filesHTML():x.t==='demo'?demoHTML():QUIZ.html(day+':'+x.id,x);
-  main.innerHTML=L.parts.map(p=>`<section><h2>${esc(p.title)}</h2><p class="mins">${say(p.mins)}</p>${p.body.map(item).join('')}<label class="tick"><input type="checkbox" id="tick-${p.id}" data-step="${p.id}" ${d[p.id]?'checked':''}>Done</label>${p.id==='end'?'<div id="finish"></div>':''}</section>`).join('')+`<div id="tutorslot"></div>${realHTML()}<section id="stretch"><h2>${esc(L.second?.[0]||'Want more?')}</h2><p class="mins">${L.second?.[1]?say(L.second[1]):'Optional'}</p>${L.stretch.map(item).join('')}</section>`;
+  main.innerHTML=L.parts.map(p=>`<section><h2>${esc(p.title)}</h2><p class="mins">${say(p.mins)}</p>${p.body.map(item).join('')}<label class="tick"><input type="checkbox" id="tick-${p.id}" data-step="${p.id}" ${d[p.id]?'checked':''}>Done</label>${SITE?.flagPart?.(day,p.id)||''}${p.id==='end'?'<div id="finish"></div>':''}</section>`).join('')+`<div id="tutorslot"></div>${realHTML()}<section id="stretch"><h2>${esc(L.second?.[0]||'Want more?')}</h2><p class="mins">${L.second?.[1]?say(L.second[1]):'Optional'}</p>${L.stretch.map(item).join('')}${SITE?.flagPart?.(day,'stretch')||''}</section>`;
   drawAuto();drawTutorSlot();drawFinish();drawChat('client');drawChat('present');drawBench();drawTest()}
 // The log writes itself from the day's answers.
-const tally=n=>{const a=get('quiz-'+n).a||{},r=[0,0,[]];for(const i in a){const q=QS[n]?.[i];if(!q||q.t==='paste'||q.free||!QUIZ.MARKED.includes(q.t)||a[i].first==null)continue;r[1]++;a[i].first?r[0]++:r[2].push(q.about||q.q)}return r};
-const writes=n=>Object.entries(get('quiz-'+n).a||{}).filter(([i,v])=>QS[n]?.[i]?.t==='write'&&v.tries?.length).map(([i,v])=>[QS[n][i].about||'Your writing',QUIZ.sum(v.tries.at(-1)),QS[n][i].points.length*2]);
+const tally=n=>{const a=get('quiz-'+n).a||{},r=[0,0,[]];for(const i in a){const q=QS[n]?.[i];if(!q||off(n+':'+i)||q.t==='paste'||q.free||!QUIZ.MARKED.includes(q.t)||a[i].first==null)continue;r[1]++;a[i].first?r[0]++:r[2].push(q.about||q.q)}return r};
+const writes=n=>Object.entries(get('quiz-'+n).a||{}).filter(([i,v])=>QS[n]?.[i]?.t==='write'&&!off(n+':'+i)&&v.tries?.length).map(([i,v])=>[QS[n][i].about||'Your writing',QUIZ.sum(v.tries.at(-1)),QS[n][i].points.length*2]);
 function autoHTML(n){const[k,c,m]=tally(n),w=writes(n);return`<p>You made: ${esc(get('day-'+n).made||PLAN[n-1][1])}.</p>${c?`<p>${k} of ${c} questions right first time.</p>`:''}${w.map(([l,a,b])=>`<p>${esc(l)}: ${a} of ${b}.</p>`).join('')}${m.length?`<p>Coming back in Review, in a new form: ${esc(m.slice(0,4).join('; '))}${m.length>4?`, and ${m.length-4} more`:''}.</p>`:''}`}
 function drawAuto(){const o=$('autolog');if(o)o.innerHTML=`<div class="box"><b>Your log so far</b>${autoHTML(day)}</div>`}
 // On a gate day the tutor stays away until the test has been marked.
@@ -239,7 +241,7 @@ function rate(ok){const c=pool?cards().find(x=>x.id===pool[0]):due()[0];if(!c)re
 function drawLog(){
   const days=[];for(let n=30;n;n--){const d=get('day-'+n);if(d.made||d.unclear||(partsOf(n)&&isDone(n)))days.push([n,d])}
   const weak=cards().filter(c=>c.missed).sort((a,b)=>b.missed-a.missed).slice(0,8),fin=PLAN.filter((_,i)=>isDone(i+1)).length;
-  main.innerHTML=`<section><h2>${fin} of 30 days finished</h2>${days.length?days.map(([n,d])=>`<div class="row"><h3 style="margin-top:0">Day ${n}: ${esc(PLAN[n-1][0])}</h3>${partsOf(n)&&tally(n)[1]?autoHTML(n):d.made?`<p>${esc(d.made)}</p>`:''}${d.unclear?`<p class="note">Still unclear: ${esc(d.unclear)}</p>`:''}<button class="btn" data-day="${n}" style="margin-top:0">Open day ${n}</button></div>`).join(''):'<p>Your notes from the end of each day will collect here.</p>'}</section><section><h2>Weak spots</h2>${weak.length?`<ul>${weak.map(c=>`<li>${esc(c.q)} <span class="note">Missed ${c.missed} time${c.missed>1?'s':''}</span></li>`).join('')}</ul>`:'<p>Questions you miss in review will show here.</p>'}</section>`}
+  main.innerHTML=`<section><h2>${fin} of 30 days finished</h2>${days.length?days.map(([n,d])=>`<div class="row"><h3 style="margin-top:0">Day ${n}: ${esc(PLAN[n-1][0])}</h3>${partsOf(n)&&tally(n)[1]?autoHTML(n):d.made?`<p>${esc(d.made)}</p>`:''}${d.unclear?`<p class="note">Still unclear: ${esc(d.unclear)}</p>`:''}<button class="btn" data-day="${n}" style="margin-top:0">Open day ${n}</button></div>`).join(''):'<p>Your notes from the end of each day will collect here.</p>'}</section><section><h2>Weak spots</h2>${weak.length?`<ul>${weak.map(c=>`<li>${esc(c.q)} <span class="note">Missed ${c.missed} time${c.missed>1?'s':''}</span></li>`).join('')}</ul>`:'<p>Questions you miss in review will show here.</p>'}</section>${SITE?.flagLog?.()||''}`}
 
 function drawTutor(){if(OWN){main.innerHTML=SITE.keepHTML(field);return}main.innerHTML=`<section>${field('f-tutor','Instructions',rules())}<button class="btn main" id="savetutor">Save instructions</button><button class="btn" id="resettutor">Restore the original</button><p class="note" id="tutornote" aria-live="polite" style="margin-top:10px"></p></section><section><h2>Try these instructions</h2><p>This sends one message to a fresh tutor using the text above, saved or not.</p>${field('f-try','Test message','','Just give me the answer')}<button class="btn main" id="try">Run the test</button><div id="tryout" aria-live="polite" style="margin-top:14px">${trying?`<p class="say a">${esc(trying)}</p>`:''}</div></section>${SITE?.extras?.(field)||''}`;$('f-tutor').style.minHeight='380px'}
 async function tryIt(){const m=$('f-try').value.trim(),put=(s,c)=>{const o=$('tryout');if(!o)return;const p=document.createElement('p');p.className=c;p.textContent=s;o.replaceChildren(p)};
@@ -248,7 +250,7 @@ async function tryIt(){const m=$('f-try').value.trim(),put=(s,c)=>{const o=$('tr
   if($('try'))$('try').disabled=false}
 
 // Where the question engine keeps answers. Review answers live only until the next question.
-const RA={},H={own:OWN,
+const RA={},H={own:OWN,flag:SITE?.flag,
   find:k=>k.startsWith('r:')?cards().find(c=>'r:'+c.id===k)?.x:QS[k.split(':')[0]]?.[k.slice(k.indexOf(':')+1)],
   get:k=>{if(k.startsWith('r:'))return RA[k];const[n,i]=k.split(':');return get('quiz-'+n).a?.[i]},
   set(k,v){if(k.startsWith('r:')){RA[k]=v;if(v.ok&&$('next'))$('next').hidden=false;return}const[n,i]=k.split(':'),o=get('quiz-'+n);save('quiz-'+n,{...o,a:{...o.a,[i]:v}});if(+n===day){drawAuto();SITE?.paint()}},
@@ -286,7 +288,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
     case'practice':startPractice();if(view()==='review')return draw();location.hash='review';return;
     case'saverun':{Object.keys(drafts).forEach(keep);const o=get('bench-'+day),q=benchTests();if(!q.length)return;save('bench-'+day,{res:q.map(x=>({q:x,ok:false})),past:pastOf(o)});return drawBench()}
     case'backup':{const o={};S.forEach((v,k)=>{if(!k.startsWith('time-'))o[k]=v});if(SITE?.time)o.time=SITE.time();return copyOut('backup',JSON.stringify(o),'Copied. Paste it somewhere safe, such as a note.')}
-    case'restore':{let o;let tm;try{o=JSON.parse($('f-restore').value);tm=o.time;delete o.time}catch{}if(!o||typeof o!=='object'||Array.isArray(o)||!Object.entries(o).every(([k,v])=>/^(day|card|test|bench|tutor|quiz|miss|chat|client|present|marker)(-|$)/.test(k)&&v&&typeof v==='object')){$('restoreerr').textContent='That does not look like a copy from this site.';return}if(SITE&&begun()&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Replace my progress';$('restoreerr').textContent=`You already have progress ${OWN?'in this browser':'here'}. Press again to replace anything that matches.`;return}delete drafts['f-restore'];if(tm)SITE?.addTime?.(tm);for(const k in o)save(k,o[k]);day=current();$('restoreerr').textContent='Restored.';head();return}case'runhidden':Object.keys(drafts).forEach(keep);return runBench(true);case'runbench':Object.keys(drafts).forEach(keep);return runBench();case'mark':return mark();case'checkwork':Object.keys(drafts).forEach(keep);return checkWork();case'try':return tryIt();
+    case'restore':{let o;let tm;try{o=JSON.parse($('f-restore').value);tm=o.time;delete o.time}catch{}if(!o||typeof o!=='object'||Array.isArray(o)||!Object.entries(o).every(([k,v])=>/^(day|card|test|bench|tutor|quiz|miss|chat|client|present|marker|flag)(-|$)/.test(k)&&v&&typeof v==='object')){$('restoreerr').textContent='That does not look like a copy from this site.';return}if(SITE&&begun()&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Replace my progress';$('restoreerr').textContent=`You already have progress ${OWN?'in this browser':'here'}. Press again to replace anything that matches.`;return}delete drafts['f-restore'];if(tm)SITE?.addTime?.(tm);for(const k in o)save(k,o[k]);day=current();$('restoreerr').textContent='Restored.';head();return}case'runhidden':Object.keys(drafts).forEach(keep);return runBench(true);case'runbench':Object.keys(drafts).forEach(keep);return runBench();case'mark':return mark();case'checkwork':Object.keys(drafts).forEach(keep);return checkWork();case'try':return tryIt();
         case'show':shown=true;return draw();case'next':return rate(!!Object.values(RA)[0]?.first);
     case'done':Object.keys(drafts).forEach(keep);if(get(k).doneAt)return;save(k,{...get(k),doneAt:Date.now(),firstDue:get(k).firstDue||after(1)});head();return drawFinish();
     case'undo':save(k,{...get(k),doneAt:null});head();return drawFinish();
@@ -305,7 +307,7 @@ function onData(snap){
   if(!news)return; // our own save coming back, or only the timer
   // Later updates come from this page or another device: never rebuild while someone is typing or reading a reply.
   const a=document.activeElement;if(Object.values(busyK).some(Boolean)||running||grading||a?.tagName==='TEXTAREA'||Object.keys(drafts).length)return;
-  head();if(view()==='today'){steps(day).forEach(s=>{const t=$('tick-'+s);if(t)t.checked=!!get('day-'+day)[s]});['warm','work','words','made','unclear','inst','real','qs'].forEach(f=>{const t=$(`f-${f}-${day}`);if(t)t.value=get('day-'+day)[f]||''});drawFinish();drawTutorSlot();drawChat('client');drawChat('present');drawBench();drawTest()}
+  SITE?.flagDraw?.();head();if(view()==='today'){steps(day).forEach(s=>{const t=$('tick-'+s);if(t)t.checked=!!get('day-'+day)[s]});['warm','work','words','made','unclear','inst','real','qs'].forEach(f=>{const t=$(`f-${f}-${day}`);if(t)t.value=get('day-'+day)[f]||''});drawFinish();drawTutorSlot();drawChat('client');drawChat('present');drawBench();drawTest()}
 }
 function offline(t){if(loaded)return;loaded=true;day=day||current();warn(t);draw()}
 function start(d){
@@ -321,7 +323,7 @@ function start(d){
     const c=db.collection('progress');col=c;c.onSnapshot(s=>{clearTimeout(slow);onData(s)},()=>{clearTimeout(slow);if(!loaded){col=null;offline('Your saved progress could not be loaded, so changes now will not be saved. Reload to try again.')}else warn('Lost touch with your saved progress. Reload the page.')})
   }).catch(()=>{clearTimeout(slow);offline('Progress is not being saved. Reload to try again.')});
 }
-if(SITE)SITE.api={steps,partsOf,say,get,isDone,current,passed,day:()=>day,STEPS,esc,GATES,S,save,ready:()=>loaded,ai:()=>sample,why,NOAI,
+if(SITE)SITE.api={steps,partsOf,say,get,isDone,current,passed,day:()=>day,STEPS,esc,GATES,S,save,drop,find:H.find,refresh:()=>{head();drawAuto()},skip:id=>{if(pool)pool=pool.filter(x=>x!==id);for(const k in RA)delete RA[k];draw()},ready:()=>loaded,ai:()=>sample,why,NOAI,
   score:async(n,t)=>{const c=LESSONS[n].test.sets[t.set].length;return readScores(await sample.json(gradePrompt(n,t)+gradeAsk(c),{cache:false,modelTier:DEEP}),c)}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({drafts,day}));
 hot?.ready?hot.ready(start):start(hot?.data);
