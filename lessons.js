@@ -1,7 +1,7 @@
 // The course. PLAN holds all 30 days: title, what you make, what you learn, and the real-client step.
 // LESSONS holds the full lessons written so far.
 const PLAN = [
-["Brief your first app","A one-page brief, and a small app built from it","What a language model does, and how to specify work","Write down every business owner you know, however loosely. One of them could be your first conversation."],
+["Build a small tool and take it apart","A Chrome extension you have changed, broken, fixed and extended yourself","How a model writes, how to brief work, and what the files in an app do","Write down every business owner you know, however loosely. One of them could be your first conversation."],
 ["Use AI to research and check","A preparation sheet for your first client call, with every source opened","Research, checking sources, and getting honest criticism","Pick one person from your list. Look at their business for ten minutes, and note one question you'd like to ask them."],
 ["Client 1: the first call","Discovery notes from a practice call with a tour operator","Finding the real problem behind what a client asks for","List 10 local businesses you'd like to help. Beside each, write one job they probably repeat."],
 ["Client 1: choose the job, scope and price","A one-page proposal, presented to the client","Which jobs suit AI, value, pricing and handling pushback","Message one owner you know and ask for 15 minutes about a job they repeat. Don't pitch anything."],
@@ -83,24 +83,244 @@ Private facts:
 const LESSONS = {
 1:{
 test:BASELINE,mins:{build:75},
-warm:"Nothing to review yet, so guess first. When an AI writes a reply, what do you think it is actually doing? Write one sentence, then see how close you were. Guessing before you learn helps the answer stick.",
-learn:`<p>A language model does one thing: it predicts what text comes next. It reads everything in front of it, picks a likely next piece, adds that piece, and repeats. Each piece is called a <strong>token</strong>, and it is often a word or part of a word.</p>
-<p>It learned those predictions from a huge amount of text, then from further training to be useful and to follow instructions. Four things follow from this, and they explain most of what you will see all month.</p>
-<h3>It works from what is in front of it</h3><p>The text a model can take into account at one time is its <strong>context window</strong>. Your files, your goals and your last chat are not in there unless you, the app or a tool puts them in.</p>
-<h3>Sounding right is not being right</h3><p>Likely text and true text overlap a lot, but not always. A made-up study can be as smoothly written as a real one.</p>
-<h3>The same request can give different answers</h3><p>There is usually more than one likely next token, and the model may pick a different one each time. One good result does not prove your prompt works.</p>
-<h3>A vague request gets the typical answer</h3><p>If you leave a decision out, the model fills it in with something common. A good brief makes the decisions that matter to you.</p>
-<h3>A brief has five parts</h3><p>You'll use this for every client this month. Who it is for and when they use it. The job it does. What it must have. What to leave out. How you will know it is done.</p>
-<div class="two"><div class="box"><b>Weak brief</b><p>Make me a workout tracking app. Make it modern and easy to use.</p></div><div class="box"><b>Strong brief</b><p>I log sets on my phone, one-handed, between sets at a busy gym. Make a page that logs a set in under five seconds. It must show what I lifted last time on that exercise. Leave out accounts and charts. It is done when I can log a 15-set session without scrolling back up.</p></div></div>
-<p>The strong one is not better because it is longer. "Under five seconds" and "one-handed" rule out designs you would hate. "Done when" gives both of you a test. "Modern" and "easy" rule out nothing.</p>
-<p><strong>Check yourself:</strong> which of the five parts does the weak brief include? Decide before you read on.</p>
-<details><summary>Answer</summary><p>Only the job, and only loosely. "Modern and easy to use" looks like a requirement, but you could not test it.</p></details>`,
-build:["Pick a small annoyance from your own week, such as splitting bills or packing for a trip.","Write a brief for an app that fixes it, using all five parts, in the box below.","Ask the tutor what is still unclear in your brief. Fix it yourself.","Paste the brief into Claude, or another AI assistant that can build small apps, and ask it to make it.","Test the result against your own \"done when\". If it fails, write a one-sentence correction that says what you saw and what you expected."],
-goal:"You have a small working app that passes the test you wrote.",
-stretch:"In a fresh chat, ask for the same app in one vague sentence. Compare what each version decided for you.",
-explain:"Explain to a friend at the gym why an AI can sound certain and still be wrong, and what a good brief changes.",
-rubric:"A strong answer says: the model predicts likely next text (tokens) rather than looking up truth; likely and true usually overlap but can differ; it only works from its context; a brief supplies missing decisions and a test for done. It should not claim a good brief guarantees correct facts.",
-cards:[["What does a language model do at each step?","It predicts a likely next token from the text so far, adds it, and repeats."],["What is a context window?","The text a model can take into account at one time. If something is not in it, the model cannot use it."],["Why can a fluent answer be wrong?","The model produces likely text. Likely and true often overlap, but not always."],["Name the five parts of a brief.","Who it is for and when, the job, must-haves, what to leave out, and how you know it is done."]]},
+parts:[
+{id:'p-model',title:'How a model writes',mins:15,body:[
+{t:'choice',id:'guess',about:'what a model does when it answers',q:"Guess before you learn. You ask an AI for a dinner idea and it writes three sentences. What is it doing?",o:[
+["Picking a likely next piece of text, adding it, and repeating","Every answer is built this way, one small piece at a time."],
+["Searching its database for a saved answer","There's no store of finished answers. It builds each reply as it goes, which is why the same question can get different replies."],
+["Reading the web, then summarising it","Only if a search tool is switched on. The writing itself still works the same way."],
+["Working out the true answer, then putting it into words","It feels like this, and that's the trap. Nothing in the process checks for truth."]]},
+`<h3>One piece at a time</h3><p>A language model reads all the text in front of it, picks a likely next piece, adds it, and repeats. Each piece is a <strong>token</strong>: often a word, or part of one.</p><p>It learned what's likely from a huge amount of text, then from more training to be useful and follow instructions. Likely text and true text overlap a lot, but not always.</p>`,
+{t:'choice',id:'fluent',about:'why a confident answer can be wrong',q:"An AI names a 2019 study, with authors and a journal. You search, and the study doesn't exist. What happened?",o:[
+["It wrote a likely-looking study, because that's what usually follows","Names, dates and journals have a familiar shape. The model can produce that shape with nothing behind it."],
+["It was trained on old information","Old training explains missing or outdated facts. It doesn't explain a study that never existed."],
+["It was trying to please you","Models do lean towards agreeing, as you'll see on day 2. Here it needed no motive: a made-up study is simply likely text."],
+["Your request wasn't polite or detailed enough","A better request can lower the odds, but no wording makes the output true. You have to check."]],
+again:{t:'choice',q:"An AI gives you a phone number for a local café. It's in the right format and the area code is correct. How sure can you be?",o:[
+["Not sure at all until you check it","The right format is exactly what a likely guess looks like."],
+["Fairly sure, because the area code is right","The area code is the easy part to predict. The other digits could be invented."],
+["Sure, because a number is either known or not","The model doesn't separate the two for you. It can write a wrong number as smoothly as a right one."]]}},
+`<h3>It only has what's in front of it</h3><p>The text a model can use at one time is its <strong>context window</strong>. Your files, your goals and last week's chat aren't in there unless you, the app or a tool puts them in.</p>`,
+{t:'match',id:'context',about:"what's in a model's context",q:"You start a new chat with no search, files or memory switched on. Does the model have each of these?",to:["Yes, it has it","No, it doesn't"],items:[
+["The message you just typed",0,"It's in this chat, so it's in front of the model."],
+["What you told it in a different chat yesterday",1,"A new chat starts empty. Some apps add notes from old chats, but only if that's switched on."],
+["The app's own hidden instructions",0,"Apps usually put their instructions in front of your message. You can't see them, but the model can."],
+["Today's price of milk at your supermarket",1,"Nothing put it there. It could still guess a price, which is worse than saying it doesn't know."],
+["General knowledge about how shops work",0,"That came from training, so it doesn't need to be in the chat."]],
+why:"If a fact matters and it isn't in front of the model, put it there.",
+again:{t:'choice',q:"You ask an assistant to reply to a customer about your returns policy. It invents a 60-day window. Yours is 14 days. What's the most likely cause?",o:[
+["Your policy was never put in front of it","With nothing to go on, it wrote a common-sounding policy."],
+["It read your policy and got the number wrong","Possible if the policy was there. First check that it was."],
+["The model is too small for the job","A bigger model without your policy would also have to guess."]]}},
+`<h3>It fills the gaps with whatever is typical</h3><p>If you leave a decision out, the model makes it for you and picks something common. There's usually more than one likely next token, so it may also decide differently each time.</p>`,
+{t:'choice',id:'repeat',about:'what one good result proves',q:"You run the same request twice. The first app is perfect. The second is missing a button. What does that tell you?",o:[
+["The button was the model's choice, because your request didn't ask for it","What you don't decide can change every time. If the button matters, write it down."],
+["The second run was a glitch, so ignore it","Different runs normally differ. The second run showed you a gap in your request."],
+["The model got worse between runs","Nothing about it changed. It picked different likely text."],
+["You should always use the first result","The order means nothing. The next first try could be the one with no button."]],
+again:{t:'choice',q:"A prompt worked once, and you want to use it for a client. What should you do next?",o:[
+["Run it several times, on different examples","One good result can be luck. Several in a row start to mean something."],
+["Use it, because it's proven","It worked once. You don't know yet how often it fails."],
+["Ask the model if it will always work","It will write a likely answer, which is probably yes."]]}},
+]},
+{id:'p-brief',title:'What a good brief has',mins:15,body:[
+`<p>A good brief makes the decisions that matter, so the model doesn't have to. You'll use these five parts for every client this month.</p><ol><li><strong>Who and when:</strong> who it's for, and the moment they use it.</li><li><strong>The job:</strong> what it does for them.</li><li><strong>Must have:</strong> the few things it can't work without.</li><li><strong>Leave out:</strong> what version one won't do.</li><li><strong>Done when:</strong> a test that anyone could run.</li></ol>`,
+{t:'match',id:'sort',about:'the five parts of a brief',q:"These lines come from ten different briefs. Which part is each one?",to:["Who and when","The job","Must have","Leave out","Done when"],items:[
+["I use it one-handed on my phone, between sets at the gym",0,"It describes the person and the moment, not the app."],
+["It splits a restaurant bill between friends",1,"It says what the app does for people."],
+["No accounts or logins",3,"It rules something out of version one."],
+["I can log 15 sets without scrolling back up",4,"You could run that and see it pass or fail, so it's a test."],
+["It shows what I lifted last time",2,"The app fails at its job without this one thing."],
+["For a café owner closing up at 10pm, tired and in a hurry",0,"It's a person and a moment. It tells you to keep the screen simple."],
+["Prices are never compared between different-sized packs",2,"It's a rule the app has to follow."],
+["Charts can wait for version two",3,"\"Can wait\" means leave it out for now."],
+["Given last week's receipt, it names the cheaper store for all 12 items",4,"It gives an input and the right result, so it's a test."],
+["It turns a messy enquiry email into one tidy row",1,"It's the work the tool does."]],
+why:"The hardest two to tell apart are must have and done when. A must-have is something the app does. A done-when is how you'd catch it failing.",
+again:{t:'match',q:"Which part of a brief is each line?",to:["Who and when","The job","Must have","Leave out","Done when"],items:[
+["A new staff member finds the right answer in under a minute",4,"You can time it, so it's a test."],
+["No payments in the first version",3,"It's ruled out for now."],
+["For parents packing the car on a Friday night",0,"A person and a moment."],
+["It works with no phone signal",2,"The app must do this to be useful."],
+["It builds a packing list from the weather",1,"That's what it does."]]}},
+{t:'fault',id:'vague',about:"spotting a done-when you can't test",q:"One line in this brief sounds like a test, but nobody could run it. Tap that line.",o:[
+["Who: me, in the supermarket, holding my phone","This says who and when, and it does it well."],
+["Job: shows which store is cheaper for my list","This is the job. It isn't trying to be a test."],
+["Must have: only compares the same size and brand","This is a clear rule. You could check it with one pair of items."],
+["Leave out: accounts, recipes, delivery","This is a clear list of what to skip."],
+["Done when: it's easy to use and looks modern","Easy for whom, compared with what? Two people could look at the same app and disagree."]],k:4,
+again:{t:'choice',q:"Which \"done when\" could somebody else check without asking you?",o:[
+["A 10-item list shows a total for both stores in under 5 seconds","It gives an input, a result and a limit."],
+["The totals feel fast and accurate","Fast and accurate compared with what? Put numbers on both."],
+["I'm happy with it","Only you can check that, and you might change your mind."],
+["It has all the features a shopper needs","Nobody could agree on the full list, so nobody could tick it off."]]}},
+{t:'choice',id:'missing',about:"what's missing from a brief",q:"\"Make an app for me when I plan the weekly shop. It lists my items and shows which store is cheaper. It's done when a list of 12 items gives the right store for each.\" Which part is missing?",o:[
+["What to leave out","So the model decides. It may add logins, charts and a recipe finder you didn't want."],
+["Who and when","It's there: you, planning the weekly shop."],
+["The job","It's there: list items and show the cheaper store."],
+["Done when","It's there: 12 items, with the right store for each."]],
+again:{t:'choice',q:"\"Build a page that turns my notes into an invoice. Leave out payments. It's done when my last three jobs give three correct invoices.\" What's the most important thing missing?",o:[
+["Who uses it, and when","Making invoices on a phone in a van needs a different page from doing it at a desk on Friday."],
+["What to leave out","It says to leave out payments."],
+["Done when","It's there: three past jobs, three correct invoices."]]}},
+`<h3>Can it actually be built?</h3><p>A brief can be clear and still ask for something you can't get. For a price app, the question is where the prices come from.</p><ul><li><strong>You type them in.</strong> This always works, and it's a good version one.</li><li><strong>It reads the page you have open.</strong> A Chrome extension can do this if you allow it to. It breaks when the shop changes its page.</li><li><strong>It collects prices from shops by itself.</strong> This is much harder. Many sites block it or forbid it in their terms.</li></ul>`,
+{t:'choice',id:'source',about:'where an app gets its data',q:"You want a price app that you can trust this weekend. Which first version makes the most sense?",o:[
+["You type prices in, and it does the comparing","It proves the useful part first. If comparing prices doesn't help you, collecting them automatically won't either."],
+["It visits every supermarket's site each night","That's the hardest part, it may break the shops' terms, and you still wouldn't know if the app is useful."],
+["The AI fills in the prices it remembers","Those prices would be likely-looking guesses, not today's prices."],
+["Wait until the supermarkets offer a price feed","They may never do that. You can learn whether the idea works without it."]],
+again:{t:'choice',q:"A client wants an app that shows rivals' live prices. What do you check before you quote for it?",o:[
+["Whether those prices can be collected, and are allowed to be","If you can't get the data, nothing else in the quote matters."],
+["What colours the client likes","It's easy to change later. It can't sink the project."],
+["Whether an AI can write the code","It probably can. Code can't get data that isn't available."]]}},
+]},
+{id:'p-write',title:'Write your brief',mins:20,body:[
+`<p>Pick something small that you'd use this week. A grocery price comparison is a good one, because you'll notice at once when it's wrong. If you've already written a brief and built from it, improve that one.</p>`,
+{t:'write',id:'brief',about:'Your brief',store:'work',q:"Write a five-part brief for a small Chrome extension.",len:"100 to 200 words",points:["Who uses it and the moment they use it","The one job it does","Two to four must-haves, each clear enough to check","At least two things to leave out of version one","A \"done when\" with an example to put in and the result you expect"],guide:["A setting matters, such as in the shop on a phone or at a desk planning. 'Me' alone is 1.","One main job. Several unrelated jobs is 1.","","Must be explicit exclusions, not implied.","A stranger could run it and see pass or fail. No example input is 1 at most."],
+strong:"Who and when: me, at my desk on Sunday, planning the weekly shop.\nJob: tell me which of two stores is cheaper for each thing on my list.\nMust have: I type the item, store, size and price. It only compares the same item in the same size. It keeps my prices when I close it.\nLeave out: accounts, recipes, delivery, and collecting prices automatically.\nDone when: I enter 2 L milk at $4.10 in store A and $3.85 in store B, and it shows store B, 25 cents cheaper. When I enter 1 L milk at $2.20, that result doesn't change."},
+]},
+{id:'p-open',title:'Build it, then open it up',mins:20,body:[
+`<p>If your extension is already installed, skip to the third step.</p>`,
+{t:'step',id:'make',do:"In Claude, start a new chat. Paste your brief, then add the lines below.",code:"Build this as a Chrome extension using manifest version 3.\nUse separate files: manifest.json, popup.html, popup.css and popup.js.\nDon't use any outside libraries or build tools.\nKeep it as short as you can, and give me the folder as a zip.",see:"a zip file with those files in it.",hints:["If you get the code in the chat and no zip, make a folder and save each file into it with exactly the name shown.","No luck? Save the three example files further down into a folder and use that extension for the rest of today."]},
+{t:'step',id:'load',do:"Unzip it. In Chrome, open `chrome://extensions`, switch on **Developer mode**, choose **Load unpacked**, and pick the folder that holds `manifest.json`.",see:"a card with your extension's name. Click the puzzle piece at the top of Chrome to pin it, then open it.",hints:["\"Manifest file is missing\" means you picked the wrong folder. Some zips have a folder inside a folder: pick the inner one.","Keep the folder somewhere permanent, such as Documents. If you move or delete it, the extension stops working."]},
+{t:'step',id:'editor',do:"Open that folder in a code editor. [VS Code](https://code.visualstudio.com) is free, and you'll use it all month. Choose **File**, then **Open Folder**.",see:"your files listed down the left side. Click each one and have a quick look. You don't need to understand it yet.",hints:["Can't find the folder? On `chrome://extensions`, choose **Details** on your extension. **Source** shows where it's kept.","Edit that folder, not a second copy in Downloads. Editing the wrong copy is the most common reason a change does nothing."]},
+`<h3>The same idea in three small files</h3><p>This example is short enough to read in full. The questions below use it, so your own files can look different.</p>`,
+{t:'files'},
+{t:'match',id:'files',about:'what each file in an extension does',q:"What does each file do in an extension?",to:["Tells Chrome what this is and what it may do","What's on the screen","How it looks","What happens when you click"],items:[
+["`manifest.json`",0,"Chrome reads this first. It holds the name, the version, the permissions and which page to open."],
+["`popup.html`",1,"It lists the parts of the page: the heading, the box, the button."],
+["`popup.css`",2,"It holds colours, sizes and spacing."],
+["`popup.js`",3,"It holds the logic: what to do with a click, and how to compare."]],
+why:"Most apps you build this month split up the same way: settings, page, style and logic.",
+again:{t:'match',q:"Which file would you open to make each change?",to:["manifest.json","popup.html","popup.css","popup.js"],items:[
+["Make the button bigger",2,"Size is style."],
+["Change the words on the button",1,"The words are on the page."],
+["Show the dearest store instead of the cheapest",3,"That's a rule, so it's logic."],
+["Ask for permission to save data",0,"Permissions are listed where Chrome looks first."]]}},
+{t:'predict',id:'run1',about:'following code to its result',q:"In the example, someone types `Milk 2L` and clicks Find. What appears?",o:[
+["Store B: $3.85","It keeps the two milk rows, sorts them by price with the lowest first, then takes the first one."],
+["Store A: $4.10","That's the first milk row in the list, but the code sorts by price before it picks."],
+["Store A: $4.10, Store B: $3.85","It finds both, but `matches[0]` returns only one."],
+["3.85","Look at the last line. It joins the store, a dollar sign and the price."]],
+again:{t:'predict',q:"What does this show?",code:'const names = ["Mia", "Tom", "Ana"];\nnames.sort();\nshow(names[0]);',o:[
+["Ana","It sorts into alphabetical order first. Counting starts at 0, so `names[0]` is the first."],
+["Mia","Mia was first before the sort."],
+["Tom","`names[0]` is the first item, not the last, and Tom is last after sorting."]]}},
+]},
+{id:'p-change',title:'Change it three times',mins:40,body:[
+`<p>Now change your own extension by hand, with no AI. Predict first each time. The guess is the part that teaches you.</p><h3>Change 1: the name</h3>`,
+{t:'predict',id:'c1',about:'when a manifest change shows up',q:"You change `name` in `manifest.json` and save. You don't touch Chrome. What name does the card on `chrome://extensions` show?",o:[
+["The old name, until you press reload on the card","Chrome read the manifest when it loaded the extension. It won't read it again until you tell it to."],
+["The new name straight away","Chrome isn't watching the file. It keeps what it read when the extension was loaded."],
+["An error, because the name changed","Changing the name is fine. An error comes from breaking the file's format."]],
+again:{t:'predict',q:"You add a new permission to `manifest.json` and save. The extension still acts as if it isn't there. What's the likely reason?",o:[
+["You haven't reloaded the extension","The manifest is only read when the extension loads."],
+["Permissions can't be added later","They can. Change the manifest, then reload."],
+["The popup needs its own copy of the permission","Permissions are only listed in the manifest."]]}},
+{t:'step',id:'do1',do:"Do it. Change the name, and change `version` to a higher number. Save, look at the card, then press the round reload arrow on it.",see:"the new name and version, but only after you reload.",hints:["Keep the quote marks around the name, and the comma at the end of the line.","If the version isn't shown, choose **Details**."]},
+{t:'paste',id:'man1',q:"Paste your whole `manifest.json` to check it's still well formed.",ph:'{ "manifest_version": 3, ... }',ok:"It's well formed, and it has everything Chrome needs.",test:t=>{let j;try{j=JSON.parse(t)}catch(e){return "It isn't valid yet. Look for a missing comma or quote mark, or a comma after the last item. The browser says: "+e.message}if(j.manifest_version!==3)return 'It should say "manifest_version": 3.';if(!j.name||!j.version)return 'It needs both a name and a version.';if(!j.action?.default_popup)return "It works, but it has no \"default_popup\", so clicking the icon opens nothing. If yours opens another way, that's fine, and you can move on.";return null}},
+`<h3>Change 2: the words on the screen</h3>`,
+{t:'predict',id:'c2',about:'when a popup change shows up',q:"You change the heading in `popup.html` and save. You don't press reload. You close the popup and open it again. What do you see?",o:[
+["The new heading","The popup's page is read from the folder each time it opens, so it doesn't need a reload."],
+["The old heading, until you press reload","That's true for the manifest. The popup is a page, and Chrome reads it afresh each time you open it."],
+["A blank popup","A blank popup means something is broken in the page. Changing words doesn't do that."]],
+again:{t:'choice',q:"Which change needs you to press reload on `chrome://extensions`?",o:[
+["The version number in `manifest.json`","The manifest is read once, when the extension loads."],
+["The colour of a button in `popup.css`","The popup's files are read each time it opens."],
+["The text in `popup.html`","Close the popup and open it again. That's enough."]]}},
+{t:'step',id:'do2',do:"Do it. In `popup.html`, find the heading you can see on screen and change its words. Save, then close and open the popup.",see:"your new words, with no reload.",hints:["Search the file for the exact words you see on screen. In VS Code, that's Ctrl+F, or Cmd+F on a Mac.","Not in the HTML? Then the logic writes it. Search `popup.js` instead."]},
+`<h3>Change 3: a rule</h3><p>The first two changed what people see. This one changes what the tool decides.</p>`,
+{t:'predict',id:'c3',about:'changing the rule in a sort',q:"In the example, you swap one line to `matches.sort((a, b) => b.price - a.price);` and search for `Milk 2L`. What appears?",o:[
+["Store A: $4.10","`a - b` puts the smallest first. `b - a` puts the largest first, so now it finds the dearest."],
+["Store B: $3.85","The swap reverses the order, so the first one is now the dearest."],
+["An error","It's still valid code. That's what makes this kind of mistake dangerous: nothing complains, and the answer is wrong."]],
+again:{t:'predict',q:"What does this show?",code:"const times = [30, 5, 12];\ntimes.sort((a, b) => b - a);\nshow(times[0]);",o:[
+["30","`b - a` puts the largest first."],["5","That's what `a - b` would give."],["12","12 is in the middle either way."]]}},
+{t:'step',id:'do3',do:"Find one rule in your own `popup.js`: how it picks the cheapest, sorts a list, rounds a price or matches a name. Write down what will happen if you change it. Then change it, save, and test.",see:"a different answer. If you guessed right, you understood the line. If not, work out why before you go on.",hints:["Look for `<`, `>`, `sort`, `===` or `toFixed`. Those are usually where the decisions are.","Can't find one? Ask Claude: \"Which line in this file decides which store is cheaper? Point to it, and don't change anything.\"","Put the original line back when you've finished."]},
+]},
+{id:'p-break',title:'Break it and fix it',mins:25,body:[
+`<p>Things will break all month. The skill is reading what went wrong instead of guessing. Break yours on purpose now, while you know the cause.</p><h3>Break 1: one missing comma</h3>`,
+{t:'step',id:'b1',do:"In `manifest.json`, delete the comma at the end of the `version` line. Save, then press reload on the card.",see:"a red message that says the manifest isn't valid JSON, with a line number.",hints:["Is `version` the last line in the file? Then it has no comma. Delete one from a line higher up.","No message? Check you saved the file and pressed reload."]},
+{t:'fault',id:'comma',about:"why an error can point to the line after the mistake",q:"Chrome says: \"expected `,` or `}` at line 5\". Tap the line you need to fix.",o:[
+["{","This opens the file, and it's fine."],
+['  "manifest_version": 3,',"This line ends with its comma."],
+['  "name": "Basket Check",',"This line ends with its comma."],
+['  "version": "1.0"',"The comma is missing here, at the end of line 4. Chrome only noticed when it reached line 5 and found a new item instead. When a line looks fine, check the one above."],
+['  "description": "Compare prices",',"This is where Chrome noticed. The line itself is fine, so look at the one above it."],
+["}","This closes the file, and it's fine."]],k:3,
+again:{t:'fault',q:"The error says \"expected `,` or `}` at line 4\". Which line needs fixing?",o:[
+["{","This is fine."],['  "store": "Store A",',"This line has its comma."],['  "item": "Eggs"',"There's no comma here. It was noticed on the next line."],['  "price": 9.20',"This is the last item, so it doesn't need a comma. Look at the line above."],["}","This is fine."]],k:2}},
+{t:'step',id:'f1',do:"Put the comma back and reload.",see:"the red message goes, and the extension opens again."},
+`<h3>Break 2: a name that doesn't match</h3>`,
+{t:'step',id:'b2',do:"In `popup.js`, find a `getElementById(\"...\")`. Add one extra letter inside the quote marks and save. Open the popup and try to use it.",see:"no message at all. It looks normal, but something has stopped working.",hints:["If yours uses `querySelector(\"#...\")`, change a letter after the `#`. It does the same job.","Did it all still work? You may have changed a part you haven't used yet. Try each button."]},
+{t:'choice',id:'where',about:'where a popup hides its errors',q:"The popup opens, the button does nothing, and there's no message. Where do you look first?",o:[
+["Right-click the popup, choose Inspect, then Console","The page writes its errors there, with the file and line number."],
+["Ask an AI to rewrite the extension","It might replace a one-letter mistake with 100 new lines you've never read. Find the message first, then ask about that."],
+["Reinstall Chrome","The fault is in your file, so it would still be there."],
+["Read every file from the top","That works, but slowly. The console gives you the line number."]],
+again:{t:'choice',q:"A client says, \"I click the button and nothing happens.\" What do you do first?",o:[
+["Click it yourself with the console open","You need to see it fail and read the message before you change anything."],
+["Send a new version and hope","You wouldn't know if you'd fixed the cause."],
+["Ask if they've tried another browser","That could be useful later. First see whether it fails for you."]]}},
+{t:'step',id:'con',do:"Right-click inside the popup, choose **Inspect**, then the **Console** tab.",see:"a red line such as \"Cannot read properties of null\", with `popup.js` and a line number beside it.",hints:["Empty? Leave the console open and click the broken button again.","You can also press **Errors** on the extension's card."]},
+{t:'paste',id:'err',q:"Copy the red message and paste it here.",ph:"Uncaught TypeError: ...",ok:"That's a real error message. The first line says what went wrong, and the file and line number say where.",test:t=>/error|cannot|can't|undefined|null|not defined|unexpected|violat/i.test(t)?null:"That doesn't look like an error message. It's usually red, and starts with Uncaught."},
+{t:'choice',id:'null',about:"what \"properties of null\" means",q:"\"Cannot read properties of null (reading 'addEventListener')\". In plain words, what went wrong?",o:[
+["The code looked for something on the page, and it wasn't there","`null` means nothing was found. The code then tried to use that nothing."],
+["The button is broken","The button is fine. The code asked for it by the wrong name."],
+["The internet connection dropped","Nothing here uses the internet."],
+["`addEventListener` is misspelled","It's spelled correctly. The message says what it was trying to do when it hit the nothing."]],
+again:{t:'fault',q:"The page has `<button id=\"save\">`. The console says \"Cannot read properties of null\". Which line caused it?",o:[
+['const list = [];',"This makes an empty list, and it's fine."],
+['const box = document.getElementById("item");',"Finding nothing doesn't cause an error by itself. The error comes when you use it, and `box` isn't used here."],
+['document.getElementById("Save").addEventListener("click", add);',"`Save` and `save` are different names to a computer, so it found nothing."],
+['function add() { list.push("x"); }',"This only runs after a click."]],k:2}},
+{t:'step',id:'f2',do:"Fix it, using the line number from the message. Test the button again.",see:"it works, and the console stays empty."},
+]},
+{id:'p-solo',title:'Add something by yourself',mins:25,body:[
+`<p>Add one small feature with no steps from me. A total for each store is a good one. So is removing an item, or showing how much you'd save.</p><p>You can ask Claude for the code. Ask for the smallest change, read it, and paste it in yourself, so you know which file changed and why.</p>`,
+{t:'num',id:'total',about:'working out the right answer before you test',q:"Decide the right answer before you run anything. Store B has milk at $3.85 a bottle and eggs at $9.40 a carton. You buy two bottles of milk and one carton of eggs. What total should it show for Store B?",unit:"$",k:17.1,tol:.001,how:"2 × 3.85 = 7.70, and 7.70 + 9.40 = 17.10. If your app shows anything else, you've caught a fault before a client did.",near:[[13.25,"That's only one bottle of milk. You're buying two."],[26.5,"That doubles both. Only the milk is doubled."],[22.65,"That's one milk and two cartons of eggs. It's the other way round."]],tip:"Multiply the milk by 2 first, then add the eggs."},
+{t:'write',id:'solo',about:'Your feature',code:true,q:"Paste three things: your \"done when\", the code you added or changed, and what happened when you tested it.",len:"As long as it needs to be",points:["A \"done when\" with an example and the exact result you expect","Code that would pass that test","It copes with an empty box or an item that isn't there","The change is small, with nothing extra"],guide:["","Trace the code with the example by hand. If the pasted code is only part of the file, judge what is there and don't penalise missing parts.","Reward any sensible handling, including one they tested and described.","Only judge what they pasted."],min:60,ph:"Done when: ...\n\nCode:\n...\n\nWhat happened: ...",
+strong:"Done when: with milk $3.85 × 2 and eggs $9.40 × 1 in Store B, it shows \"Store B total: $17.10\". With no items, it shows $0.00.\n\nCode, in popup.js:\nfunction total(store) {\n  return prices\n    .filter(p => p.store === store)\n    .reduce((sum, p) => sum + p.price * p.quantity, 0);\n}\n\nWhat happened: it showed $17.10. Empty showed $0.00. My first version showed 3.853.859.4, because the prices were text and not numbers. I fixed that with Number(p.price)."},
+]},
+{id:'end',title:'Quick quiz',mins:10,body:[
+`<p>No looking back. Anything you miss comes back tomorrow in a new form.</p>`,
+{t:'choice',id:'stat',about:'checking a statistic before you use it',q:"An AI says 62% of small clinics lose bookings to slow replies, and gives a link. What should you do first?",o:[
+["Open the link and find the sentence that says it","The number may be missing, or about something else. You can't tell until you find the sentence."],
+["Ask the AI whether it's sure","It will write a likely answer, and that's often yes. Its confidence isn't evidence."],
+["Check it for sensitive information","Worth doing with client data, but the risk here is that the number is wrong or about something else. Open the link and find the sentence."],
+["Use it, because it has a source","A link shows where to look. It doesn't show that the page agrees."]],
+again:{t:'choice',q:"You open an AI's link. The page is real, and it's about hotels in the US. Your client runs a clinic in New Zealand. What do you do with the claim?",o:[
+["Leave it out, or ask the client about their own bookings","The source is real, but it doesn't support this claim. The client's own numbers are worth more."],
+["Use it, because the source is real","Real isn't the same as relevant."],
+["Use it, and say \"studies show\"","That hides the weakness from your client."]]}},
+{t:'order',id:'fix',about:'the steps for fixing a fault',q:"Something stopped working. Put these in the best order.",items:["Make it fail again, and watch what happens","Read the error message and the line number","Say what you think the cause is","Change one thing","Test it again with the same example"],why:"If you change one thing at a time, you know which change fixed it.",tip:"You can't read a message until you've seen it fail.",
+again:{t:'choice',q:"You changed four things at once, and the fault went away. What's the problem?",o:[
+["You don't know which change fixed it, or whether the others broke something","One change at a time gives you an answer you can trust."],
+["Nothing, because it works","It works on the example you tried. Three unexplained changes are still in there."],
+["Four is too few","More changes would make it harder to understand."]]}},
+{t:'choice',id:'small',about:'asking AI for a small change',q:"Which request is most likely to give you a change you can understand?",o:[
+["\"In popup.js, change how the cheapest is picked so ties show both stores. Change nothing else, and show me only the lines that changed.\"","It names the file, the result and the limit."],
+["\"Improve the comparison.\"","Improve how? You'd get many changes, and most would be the model's own choices."],
+["\"Rewrite the app with better code.\"","Everything would be new, and your tests would have to start again."]],
+again:{t:'choice',q:"You asked for a new button. You got a new button, new colours and a different layout. What was missing from your request?",o:[
+["A limit, such as \"change nothing else\"","Without one, extra changes look helpful to the model."],
+["The word \"please\"","Politeness doesn't set limits."],
+["A longer description of the button","The button was fine. The rest was the problem."]]}},
+{t:'log'},
+]}],
+second:["Second build: read the page you're on",90],
+stretch:[`<p>Make a second version that reads a price from the page you have open, so you don't have to type it. It's a real step up: the extension now looks at somebody else's page, and that page can change.</p><p>Use it only on pages you open yourself, one at a time. Don't collect prices automatically, and check the shop's terms first.</p>`,
+{t:'step',id:'s-brief',do:"Write a short brief for it. Your \"done when\" should name one product page and the exact price it should find."},
+{t:'step',id:'s-build',do:"Ask Claude to add it using `activeTab` and `scripting`, the two permissions that let an extension read the page you're on after you click it. Ask it to explain which file does the reading.",see:"your extension fills in the price from that page.",hints:["Reload the extension after the manifest changes.","If it finds nothing, right-click the price on the page and choose **Inspect**. Give Claude that piece of the page and ask what the code should look for."]},
+{t:'step',id:'s-break',do:"Try three different products, then a page that has no price. Fix what goes wrong, one change at a time.",see:"the right price each time, or a clear message when it can't find one."}],
+goal:"You have changed your own extension three times, fixed two faults, and added one feature by yourself.",
+files:[["manifest.json", "{\n  \"manifest_version\": 3,\n  \"name\": \"Basket Check\",\n  \"version\": \"1.0\",\n  \"description\": \"Find the cheaper store for one item.\",\n  \"action\": { \"default_popup\": \"popup.html\" }\n}"], ["popup.html", "<!doctype html>\n<html>\n<head><link rel=\"stylesheet\" href=\"popup.css\"></head>\n<body>\n  <h1>Basket Check</h1>\n  <input id=\"item\" placeholder=\"Item, such as Milk 2L\">\n  <button id=\"find\">Find</button>\n  <p id=\"result\"></p>\n  <script src=\"popup.js\"></script>\n</body>\n</html>"], ["popup.css", "body { width: 240px; font-family: sans-serif; }\nbutton { background: purple; color: white; }"], ["popup.js", "const prices = [\n  { item: \"Milk 2L\", store: \"Store A\", price: 4.10 },\n  { item: \"Milk 2L\", store: \"Store B\", price: 3.85 },\n  { item: \"Eggs 12\", store: \"Store A\", price: 9.20 }\n];\n\nfunction cheapest(item) {\n  const matches = prices.filter(p => p.item === item);\n  matches.sort((a, b) => a.price - b.price);\n  return matches[0];\n}\n\ndocument.getElementById(\"find\").addEventListener(\"click\", () => {\n  const item = document.getElementById(\"item\").value;\n  const best = cheapest(item);\n  document.getElementById(\"result\").textContent =\n    best.store + \": $\" + best.price.toFixed(2);\n});"]],
+cards:[
+["What does a language model do at each step?","It predicts a likely next token from the text so far, adds it, and repeats.",{t:'choice',q:"Which of these best describes a token?",o:[["A small piece of text, often a word or part of one","The model writes one of these at a time."],["A secret password for using an AI","You'll meet keys like that on day 10. A token here is a piece of text."],["A saved answer that the model looks up","There are no saved answers. It builds each one."]]}],
+["What is a context window?","The text a model can take into account at one time. If something is not in it, the model cannot use it.",{t:'choice',q:"Yesterday you told an assistant your opening hours. Today, in a new chat with memory off, it gets them wrong. Why?",o:[["The hours aren't in this chat's context","A new chat starts empty. Paste the hours in, or save them where the app adds them for you."],["It needs a day to learn new facts","It doesn't learn from your chats like that."],["It decided your hours were wrong","It never saw them in this chat."]]}],
+["Why can a fluent answer be wrong?","The model produces likely text. Likely and true often overlap, but not always.",{t:'choice',q:"Two AI answers disagree. One is well written and sure of itself. The other is short and says \"I'm not certain\". Which do you trust?",o:[["Neither yet: check both against a source","How it's written tells you nothing about whether it's true."],["The confident one","Confidence is a writing style. A wrong answer can have it too."],["The uncertain one","It might be more honest, but it can still be wrong."]]}],
+["Name the five parts of a brief.","Who it is for and when, the job, must-haves, what to leave out, and how you know it is done.",{t:'match',q:"Which part of a brief is each line?",to:["Who and when","The job","Must have","Leave out","Done when"],items:[["For guides standing in the rain at 7am",0,"A person and a moment."],["Tells them who has paid",1,"It's the work it does."],["Works without a signal",2,"It can't do its job without this."],["No chat feature yet",3,"It's ruled out for now."],["Given Friday's list, it shows the 3 unpaid guests",4,"An example and an exact result."]]}]
+]},
 2:{
 warm:"Before you learn: think of the last time an AI told you something surprising. Did you check it? Write down how you could have checked it in two minutes.",
 mins:{build:90},
