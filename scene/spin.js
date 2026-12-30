@@ -23,16 +23,15 @@ export async function spin(canvas,{onDay,onFrame,still}){
   const sun=new T.DirectionalLight('#fff3e6',2.5);sun.position.set(-6,7.5,11);sun.castShadow=true;sun.shadow.mapSize.setScalar(innerWidth<760?1024:2048);Object.assign(sun.shadow.camera,{left:-7,right:7,top:6,bottom:-6,near:1,far:32});sun.shadow.bias=-.0006;sun.shadow.normalBias=.012;sun.shadow.radius=3;scene.add(sun);
   const rr=(w,h,r,s=new T.Shape())=>{const x=w/2,y=h/2;s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);s.lineTo(-x+r,y);s.quadraticCurveTo(-x,y,-x,y-r);s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);return s};
   const ex=(s,d,b=0)=>new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelSegments:2,curveSegments:6});
-  const W=4.72,H=4.3,D=.84,ringS=rr(W,H,.12);ringS.holes.push(rr(W-.2,H-.2,.06,new T.Path()));
-  const G={tray:ex(rr(W-.12,H-.12,.08),.06,.01),ring:ex(ringS,D-.08,.03),lid:ex(rr(W,H,.12),.03,.02),spine:new T.BoxGeometry(.3,4,.5),hit:new T.BoxGeometry(W,H,D)};
-  {const p=[],n=[];for(let k=-9;k<10;k++){const b=new T.BoxGeometry(.05,.05,.52).toNonIndexed(),q=b.attributes.position.array;for(let i=0;i<q.length;i+=3)p.push(q[i],q[i+1]+k*.2,q[i+2]);n.push(...b.attributes.normal.array)}G.ribs=new T.BufferGeometry();G.ribs.setAttribute('position',new T.Float32BufferAttribute(p,3));G.ribs.setAttribute('normal',new T.Float32BufferAttribute(n,3))}
-  const M={paper:new T.MeshStandardMaterial({vertexColors:true,roughness:.85}),tray:new T.MeshStandardMaterial({color:'#2a0a2e',roughness:.5}),
+  const W=4.1,H=4.1,D=.8,ringS=rr(W,H,.12);ringS.holes.push(rr(W-.07,H-.07,.02,new T.Path()));
+  const G={tray:ex(rr(W-.12,H-.12,.08),.06,.01),ring:ex(ringS,D-.1,.015),lid:ex(rr(W,H,.12),.03,.02),hit:new T.BoxGeometry(W,H,D)};
+  const M={paper:new T.MeshStandardMaterial({vertexColors:true,roughness:.85}),tray:new T.MeshStandardMaterial({color:'#7a2466',roughness:.6}),
     clear:new T.MeshPhysicalMaterial({color:'#c9558f',transparent:true,opacity:.26,roughness:.12,envMap:env,envMapIntensity:2.2,depthWrite:false}),
     glare:new T.MeshBasicMaterial({blending:T.AdditiveBlending,transparent:true,depthWrite:false}),
-    spine:new T.MeshStandardMaterial({color:'#1d0621',roughness:.4,envMap:env,envMapIntensity:.3}),hit:new T.MeshBasicMaterial({visible:false})};
+    hit:new T.MeshBasicMaterial({visible:false})};
   // the shine on each lid is a pair of soft diagonal bands that slide as the case turns
   const cv=document.createElement('canvas');cv.width=512;cv.height=8;const cx=cv.getContext('2d'),gr=cx.createLinearGradient(0,0,512,0);for(const[p,a]of[[0,0],[.36,0],[.4,.2],[.52,.13],[.54,0],[.58,0],[.6,.14],[.64,.1],[.655,0],[1,0]])gr.addColorStop(p,`rgba(255,232,240,${a})`);cx.fillStyle='#000';cx.fillRect(0,0,512,8);cx.fillStyle=gr;cx.fillRect(0,0,512,8);
-  const shine=new T.CanvasTexture(cv);shine.colorSpace=T.SRGBColorSpace;const lidGeo=()=>{const g=new T.PlaneGeometry(W-.1,H-.1),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*.62+u.getY(i)*.34,.5);return g};G.lid=lidGeo();
+  const shine=new T.CanvasTexture(cv);shine.colorSpace=T.SRGBColorSpace;const lidGeo=()=>{const g=new T.PlaneGeometry(W,H),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*.62+u.getY(i)*.34,.5);return g};G.lid=lidGeo();
   const paper=(layers,pal)=>{const pos=[],nor=[],col=[],c=new T.Color(),n=layers.length,t=.082;
     const add=(g,z,hex)=>{c.set(hex);const p=g.attributes.position.array,q=g.attributes.normal.array;for(let i=0;i<p.length;i+=3){pos.push(p[i],p[i+1],p[i+2]+z);nor.push(q[i],q[i+1],q[i+2]);col.push(c.r,c.g,c.b)}g.dispose()};
     const ring=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push(new T.Vector2(a[i],a[i+1]));return o};
@@ -42,9 +41,8 @@ export async function spin(canvas,{onDay,onFrame,still}){
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));return g};
   const cases=[],hits=[];
   const make=i=>{const g=new T.Group(),k=kind(i+1),add=(geo,m,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o};
-    add(G.tray,M.tray,0,0,-.42);const p=add(paper(covers[i],PAL[k]),M.paper,.2,0,-.34);p.castShadow=p.receiveShadow=true;
-    add(G.spine,M.spine,-W/2+.27,0,-.08);add(G.ribs,M.tray,-W/2+.43,0,-.08);
-    const a=add(G.ring,M.clear,0,0,-.38),gm=M.glare.clone(),b=add(G.lid,gm,0,0,.44);gm.map=shine.clone();g.userData.map=gm.map;a.renderOrder=2;b.renderOrder=3;const h=add(G.hit,M.hit,0,0,0);h.userData.i=i;hits.push(h);scene.add(g);cases[i]=g};
+    add(G.tray,M.tray,0,0,-.4);const p=add(paper(covers[i],PAL[k]),M.paper,0,0,-.34);p.castShadow=p.receiveShadow=true;
+    const a=add(G.ring,M.clear,0,0,-.38),gm=M.glare.clone(),b=add(G.lid,gm,0,0,.38);gm.map=shine.clone();g.userData.map=gm.map;a.renderOrder=2;b.renderOrder=3;const h=add(G.hit,M.hit,0,0,0);h.userData.i=i;hits.push(h);scene.add(g);cases[i]=g};
   let t=0,goal=0,u=0,ug=0,w=1,h=1,phone=false,lift=0,alive=false,raf=0,mx=0,my=0,tx=0,ty=0,shown=-1,was=0,need=true;
   const size=()=>{w=canvas.clientWidth;h=canvas.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R.setSize(w,h,false);phone=w<760;cam.aspect=w/h;const vh=2*Math.tan(Math.PI/12);const need=phone?5.5:9.6;cam.position.set(0,0,Math.max(phone?0:15.4,need/(vh*cam.aspect)));cam.updateProjectionMatrix();lift=phone?cam.position.z*vh*.13:.75;wake()};
   const P=new T.Vector3,E=new T.Euler,Q=new T.Quaternion,Y=new T.Quaternion,TQ=new T.Quaternion().setFromEuler(new T.Euler(.66,0,-.07)),tp=new T.Vector3;
