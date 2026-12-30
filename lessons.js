@@ -8,14 +8,14 @@ const PLAN = [
 ["Client 1: teach the assistant","Reply instructions that pass tests, including some you haven't seen","Standing instructions, examples and fair testing","Hold that 15-minute conversation, or fix a time for it. Use the four discovery headings."],
 ["Client 1: sort every enquiry","A sorter that turns messy emails into clean rows","Structured output, and choosing a tool by its cost","Write down what you've heard from real owners, in their exact words. No conversation yet? Ask a second owner."],
 ["Client 1: connect it safely","A working automation with approval, and five faults found and fixed","Triggers, connected apps, human approval and finding faults","Look at your notes and list. Circle the problem you've heard or suspect most often. It becomes your offer on day 9."],
-["First gate, then rest","A test without AI, a demo and case study one","What you can already do alone","Reply to anyone who has answered you. Nothing else today."],
-["Launch your website","Your site online, with your offer and three projects","Positioning, Git, and directing Claude Code with a plan file","Send your site to two people you know. Ask who they know with the problem in your first line."],
-["Start real conversations","Your first real offer, sent to three businesses","The AI check-up, outreach, spam rules and privacy","Contacting your first three businesses is today's main task."],
-["Client 2: a harder call","A priced scope for a doubtful gym owner","Rushed, doubtful and vague clients","Contact three more businesses. Hold any calls you've been offered."],
-["Client 2: answer from documents","An assistant that answers from the gym's own policies","Using documents, retrieval and sources","Contact two or three more. Improve your first line using something an owner actually said."],
-["Client 2: find what fails","A 30-question test and a half-page results report","Why AI fails, and reporting quality honestly","Contact two or three more. Follow up once with anyone from day 10 who hasn't replied."],
-["Client 2: demo and hand over","A demo page, a handover and case study two","Changing code safely, and handling extra requests","Hold a real discovery call, or book one for this week. Follow up once with your day 11 contacts."],
-["Second gate, then rest","A test without AI, and your chosen real client","What you can already do alone","Choosing the most promising business is part of today's work."],
+["First gate, then rest","A short test and a build, both without help","What you can already do alone","Reply to anyone who has answered you. Nothing else today."],
+["Launch your website","Your site online, with your offer and a contact form that works","Positioning, putting a site online, and checking what AI built","Send your site to two people you know. Ask who they know with the problem in your first line."],
+["Outreach, then your first AI program","An offer sent to three businesses, and a program that calls an AI model","Reaching out fairly, and using an AI model from your own code","Contacting your first three businesses is this morning's work."],
+["Client 2: call, scope and code","A priced scope for a doubtful gym owner, and a program you've changed","Rushed and doubtful clients, then reading and changing code","Contact three more businesses. Hold any calls you've been offered."],
+["Client 2: answer from documents","A small app that answers from the gym's own policies","Using documents, finding the right part, and showing the source","Contact two or three more. Improve your first line using something an owner actually said."],
+["Client 2: find what fails","A script that runs your 30 tests, and a half-page results report","Why AI fails, testing with code, and reporting quality honestly","Contact two or three more. Follow up once with anyone from day 10 who hasn't replied."],
+["Client 2: put it online","A live AI app, with its key kept private and a spending limit","Servers, secrets and limits","Hold a real discovery call, or book one for this week. Follow up once with your day 11 contacts."],
+["Second gate, then rest","A broken app, fixed by you alone","What you can already do alone","Choosing the most promising business is part of today's work."],
 ["Client 3: call and technical plan","Discovery, and a plan for quotes that arrive as PDFs and photos","Turning messy files, images and data into small technical steps","Hold a second call with your chosen business. Start counting: how often, how long, what goes wrong."],
 ["Client 3: read, run and change code","A working program that reads quote requests, changed by you","Reading code, using an AI model from a program, and cost per job","Finish recording the \"before\" numbers. Then draft the pilot scope: one job, one week, one number that shows it worked."],
 ["Client 3: give it a tool","A model that looks up products and prices","Tool use, from a full worked example","Decision day. If no business has agreed, choose a friend, family member or community group."],
@@ -1016,228 +1016,838 @@ cards:[["What two questions decide where a person must approve?", "How bad is a 
 ["What three things do you plan for each step that could fail?", "What happens, who notices, and how they carry on by hand.",{t:'choice',q:"You've planned what happens if a step fails, and how to carry on by hand. What's missing?",o:[["Who will notice","A plan is no use if nobody knows it's needed."],["What it will cost","That's worth knowing, but it won't rescue the day."],["Which AI model it uses","It makes no difference to someone answering by hand."]]}],
 ["A client says \"Just let it send the emails itself.\" How do you answer?", "Start with drafts, track how often staff change them, and automate only low-risk types once the evidence is there.",{t:'choice',q:"What evidence would let one type of reply send itself?",o:[["Staff sent the last 200 of that type without changing them","Real use, counted, for one low-risk type."],["It passed 8 tests","It's a good start, but it's a small number."],["The client is in a hurry","That's a reason to want it, not evidence that it's safe."]]}]]
 },
-8:{
-gate:true,mins:{learn:10,build:60},
-warm:"Look back at your day 1 answers on the Skills page. Which one would you answer most differently now?",
-learn:`<p>This is a light day: a test, a short demo, any repairs, then rest. Take the test first, with no AI, no notes and no lessons open. It's the only way to know what you can do alone.</p>
-<p>You pass when every answer scores at least 2 out of 3. If you don't pass, reread the day behind each weak answer, practise that part, then take the second version. Missing one isn't a setback. It tells you exactly what to spend an hour on.</p>
-<h3>How to demo</h3><p>Show the problem, then the result, then how it stays safe. Three minutes is plenty. Leave out how clever the technology is, because Mara is buying evenings back.</p>
-<h3>How to write it up</h3><p>A case study has five short parts. Here is the dental clinic's:</p>
-<div class="box"><p><strong>Problem:</strong> 20 rescheduling requests a day, 5 minutes each.</p><p><strong>What I built:</strong> an assistant that drafts a reply for staff to approve.</p><p><strong>How I tested it:</strong> 20 sample emails, with pass rules written first.</p><p><strong>Result:</strong> 18 of 20 passed. Estimated saving: 60 minutes a day.</p><p><strong>What I'd do next:</strong> fix the two failures, both about shared family bookings.</p></div>
-<p>Naming the two failures makes the 18 believable.</p>`,
-build:["Take the test below with everything else closed.","Repair anything that scored under 2.","Record a three-minute demo on your phone, as if Mara were watching: an email arrives, the draft appears, you approve it.","Write case study one in the notes box, using the five parts. Label it as a practice project for a made-up business.","Save a client 1 kit in one folder: your discovery questions, proposal, instructions, test emails and guide. Take out anything that only fits Mara. The next similar job will be faster.","Stop. Rest is part of the plan."],
-goal:"You've passed the gate, and client 1 has a demo, a case study and a reusable kit.",
-stretch:"If you feel fresh, hold Mara's day 3 call again without your notes. Compare the feedback with your first attempt.",
-explain:"In two minutes, explain what you built for Mara to someone who has never heard of AI agents, prompts or automations.",
-rubric:"A strong answer uses no jargon, starts from Mara's problem, says what now happens differently, says a person approves replies, and marks savings as estimates.",
-cards:[["What are the five parts of a case study?","Problem, what you built, how you tested it, the result, and what you'd do next."],["A potential client asks if your tour company client is real. What do you say?","That it's a practice project for a made-up business, and what the tests on it really showed."],["What order works for a short demo?","The problem, the result, then how it stays safe."]],
-test:{intro:"Close the lesson, your notes and every AI tool. Allow about 40 minutes.",
-checks:["I answered without AI, notes or lessons","I recorded a demo where an email becomes a draft and a person approves it"],
+8:{gate:true,
+parts:[
+{id:'p-warm',title:'Before you start',mins:10,body:[
+{t:'due'},
+`<p>This is a light day: one practical task, a short written test, then rest. Do the first three parts with no AI, no notes and no earlier lessons. It's the only way to know what you can do alone.</p><p>You pass when every written answer scores at least 2 out of 3 and the practical task works. If something fails, practise that one thing and take the second version. There's no limit on tries.</p>`,
+]},
+{id:'p-sort',title:'Practical: sort for a new client',mins:25,body:[
+`<p>Harbour Bikes fixes and sells bikes. The owner wants every email turned into these four lines:</p><div class="box"><p><strong>Type:</strong> repair, question, complaint, other<br><strong>Ebike:</strong> yes, no<br><strong>Day:</strong> the day they want to come in, or not given<br><strong>Staff:</strong> yes, no</p><p>Staff is yes for anything about an e-bike, any complaint, and anything that sounds unsafe to ride. Junk mail is other.</p></div>`,
+{t:'step',id:'b1',do:"Write the instructions below and run the four practice emails. Improve them until all four pass.",see:"four rows, each marked field by field."},
+{t:'bench'},
+{t:'step',id:'b2',do:"Now run the six hidden emails, once.",see:"your score. Five or six out of six is a pass.",hints:["Below five? Find the rule that's missing, fix it, run the practice emails again, and then the hidden ones. Write down that it took two goes."]},
+]},
+{id:'p-fix',title:'Practical: fix a broken app',mins:30,body:[
+`<p>Harbour Bikes also has a small page for adding up the day's sales. It has three faults. Find and fix them yourself.</p>`,
+{t:'files'},
+{t:'step',id:'f1',do:"Save the two files in a new folder called `till`, open `index.html` in Chrome, and use it. Add \"Brake pads\" at 15, then \"Tube\" at 20, then refresh.",hints:["Look at the console first. It names one of the faults and the line it's on.","Check what each `id` is called in both files."]},
+{t:'num',id:'tot',about:'adding numbers that arrive as text',q:"With both sales added, what total should a working page show?",unit:"dollars",k:35,tol:0,how:"15 + 20 = 35.",near:[[1520,"That's the fault. What you type in a box arrives as text, so \"15\" + \"20\" makes \"1520\". `Number(...)` turns it into a number."]],tip:"If your page shows something else, that's one of the three faults.",
+again:{t:'predict',q:"What does this show?",code:'const a = "2";\nconst b = "3";\nshow(a + b);',o:[
+["23","Both are text, so + joins them end to end."],
+["5","Only if they were numbers. The quotes make them text."],
+["An error","Joining two pieces of text is allowed."]]}},
+{t:'paste',id:'sales',q:"When it works, refresh the page, open the console, type `localStorage.getItem(\"sales\")`, press Enter, and paste the answer.",ph:'[{"item":"Brake pads", ...}]',ok:"Both sales are saved under the right name, and they're still there after a refresh.",test:t=>{let s=t.trim().replace(/^['"`]|['"`]$/g,'').replace(/\\"/g,'"');if(/^null$/i.test(s))return "Nothing is saved under that name. Compare the name used to save with the name used to read.";try{const a=JSON.parse(s);if(!Array.isArray(a))return "It should be a list, starting with [ and ending with ].";if(a.length<2)return "There should be two sales in the list. Add both, refresh, and try again.";if(!a.some(x=>+x.price===15)||!a.some(x=>+x.price===20))return "I can't see prices of 15 and 20.";return null}catch{return "That isn't a list yet. Copy the whole answer, from [ to ]."}}},
+{t:'match',id:'why',about:'telling three faults apart by what you see',q:"Match what you saw to its cause.",to:["The code looks for an id the page doesn't have","It saves under one name and reads another","It joins text instead of adding numbers"],items:[
+["Clicking Add does nothing",0,"The page has `save`, and the code asked for `add`. It got `null`, and stopped there."],
+["The sales vanish on refresh",1,"It saved to `sale` and read from `sales`."],
+["The total is 01520",2,"0 + \"15\" + \"20\", joined together as text."]],
+why:"Three different faults, and each one shows itself in a different way. That's why you look before you change anything."},
+]},
+{id:'p-test',title:'The written test',mins:30,body:[{t:'test'}]},
+{id:'p-case',title:'Turn client 1 into a case study',mins:20,body:[
+`<p>The test is over, so notes are fine again. Tomorrow you launch your website, and this goes on it. Short and exact beats long. This is one for the dental clinic:</p><div class="box"><p><strong>Problem:</strong> 20 rescheduling requests a day, 5 minutes each.</p><p><strong>What I built:</strong> an assistant that drafts a reply for staff to approve.</p><p><strong>How I tested it:</strong> 20 sample emails, with pass rules written first.</p><p><strong>Result:</strong> 18 of 20 passed. Estimated saving: 60 minutes a day.</p><p><strong>What I'd do next:</strong> fix the two failures, both about shared family bookings.</p></div>`,
+{t:'choice',id:'fail',about:'why a case study names its failures',q:"Why does it name the two failures?",o:[
+["It makes the other 18 easier to believe","A reader knows nothing is perfect. Saying where it falls short shows you looked."],
+["To protect you if they complain later","It isn't a contract. It's there to earn trust."],
+["Every case study needs five parts","The five parts help, but they aren't why this works."]],
+again:{t:'choice',q:"A potential client asks if your tour company client is real. What do you say?",o:[
+["\"It's a practice project for a made-up business. The test results are real.\"","True, and it tells them what they can rely on."],
+["\"Yes, and they're very happy with it\"","One question about it, and nothing else you say will be believed."],
+["\"I can't discuss my clients\"","It avoids the question, and suggests something that isn't true."]]}},
+{t:'write',id:'case',about:'Case study 1',store:'work',q:"Write client 1's case study, one line for each of the five parts.",len:"70 to 130 words",points:["The problem in numbers, from Mara's call","What you built, without technical words","How you tested it, and your real scores","The saving marked as an estimate, and a clear label that it's a practice project"],guide:["About 35 emails a day in summer, several minutes each.","","Real scores from days 5 and 6, including the hidden emails.",""],
+strong:"Practice project for a made-up tour company.\n\nProblem: 35 enquiries a day in summer, about 6 minutes each, answered at night by the owner.\n\nWhat I built: a tool that sorts each email into a sheet and writes a draft reply. The owner checks and sends every one.\n\nHow I tested it: 8 emails with the right answers written first, then 5 I hadn't seen.\n\nResult: 8 of 8, and 4 of 5 on the new ones. Estimated saving: about two hours a day.\n\nWhat I'd do next: teach it about dogs on tours, which is the one it missed."},
+]},
+{id:'end',title:'Finish, then rest',mins:5,body:[
+`<p>Save a client 1 kit in one folder: your call questions, proposal, instructions, test emails and Mara's guide. Take out anything that only fits Mara. From client 2 on, you start from this instead of an empty page.</p><p>Then stop. Rest is part of the plan.</p>`,
+{t:'log'},
+]}],
+second:["If you feel fresh: hold Mara's call again",30],
+stretch:[
+{t:'step',id:'x1',do:"Open day 3 and hold Mara's call again without your notes. Compare the feedback with your first go."}],
+goal:"You've passed the written test, sorted a new client's emails, and fixed an app nobody helped you with.",
+key:"Till faults: getElementById(\"add\") should be \"save\"; price needs Number(...); setItem uses \"sale\" and getItem uses \"sales\".",
+files:[["index.html", "<!doctype html>\n<html>\n<head>\n  <title>Till</title>\n</head>\n<body>\n  <h1>Today's sales</h1>\n  <input id=\"item\" placeholder=\"Item\">\n  <input id=\"price\" type=\"number\" placeholder=\"Price\">\n  <button id=\"save\">Add</button>\n  <p id=\"total\"></p>\n  <ul id=\"list\"></ul>\n  <script src=\"app.js\"></script>\n</body>\n</html>\n"], ["app.js", "const sales = JSON.parse(localStorage.getItem(\"sales\")) || [];\n\nfunction draw() {\n  const list = document.getElementById(\"list\");\n  list.innerHTML = \"\";\n  let total = 0;\n  for (const sale of sales) {\n    const row = document.createElement(\"li\");\n    row.textContent = sale.item + \": $\" + sale.price;\n    list.append(row);\n    total = total + sale.price;\n  }\n  document.getElementById(\"total\").textContent = \"Total: $\" + total;\n}\n\ndocument.getElementById(\"add\").addEventListener(\"click\", () => {\n  const item = document.getElementById(\"item\").value;\n  const price = document.getElementById(\"price\").value;\n  sales.push({ item: item, price: price });\n  localStorage.setItem(\"sale\", JSON.stringify(sales));\n  draw();\n});\n\ndraw();\n"]],
+bench:{task:"Sort this email using the instructions. Write only the fields, one per line, in plain text.",ph:"Read the email and write only these four lines:\nType:\nEbike:\nDay:\nStaff:",
+tests:["Hi, my gears keep slipping. Could I drop it in on Thursday?","How much is a basic service?","I picked my bike up yesterday and the chain is still broken. Really not happy.","My e-bike won't charge. Can you look at it Monday?"],
+expect:[{Type:['repair'],Ebike:['no'],Day:['thu'],Staff:['no']},{Type:['question'],Ebike:['no'],Day:[''],Staff:['no']},{Type:['complaint'],Ebike:['no'],Day:[''],Staff:['yes']},{Type:['repair'],Ebike:['yes'],Day:['mon'],Staff:['yes']}],
+hidden:["Boost your bike shop's Google ranking today!! Reply YES","Do you sell helmets for kids?","Front brake does nothing when I pull it. Is it OK to ride in on Friday so you can fix it?","Can electric bikes go on the back of a car rack?","This is the second time you've lost my booking.","Puncture on the back wheel. I'm free Tuesday."],
+hiddenExpect:[{Type:['other'],Staff:['no']},{Type:['question'],Ebike:['no'],Day:[''],Staff:['no']},{Type:['repair'],Ebike:['no'],Day:['fri'],Staff:['yes']},{Type:['question'],Ebike:['yes'],Staff:['yes']},{Type:['complaint'],Staff:['yes']},{Type:['repair'],Ebike:['no'],Day:['tue'],Staff:['no']}]},
+cards:[["What are the five parts of a case study?","Problem, what you built, how you tested it, the result, and what you'd do next.",{t:'order',q:"Put a case study in order.",items:["The problem, in numbers","What you built","How you tested it","The result, with estimates marked","What you'd do next"],why:"The reader meets their own problem first, and your work second.",tip:"Start with the client, and end with the future."}],
+["A potential client asks if your tour company client is real. What do you say?","That it's a practice project for a made-up business, and what the tests on it really showed.",{t:'choice',q:"Which line belongs at the top of your practice case study?",o:[["\"Practice project for a made-up tour company\"","Say it once, clearly, before anyone has to ask."],["\"Client: Ridgeline Day Tours\"","A reader will think it's a real business."],["\"Names changed to protect the client\"","That says there's a real client behind it, and there isn't."]]}],
+["What order works for a short demo?","The problem, the result, then how it stays safe.",{t:'choice',q:"You have two minutes to show a café owner what you built. What do you show first?",o:[["The problem it solves, using one real email","They'll recognise their own day in it."],["Which AI model it uses","They're not buying a model."],["How the parts connect","It matters to you. They want to know what changes for them."]]}],
+["A page's total shows 01520 instead of 35. Why?","The numbers were still text, so + joined them. Turn them into numbers first.",{t:'choice',q:"A quantity box holds 3. The code adds 1 and shows 31. What's the fix?",o:[["Turn the box's value into a number before adding","`Number(box.value) + 1` gives 4."],["Add 1 twice","You'd get 311."],["Change the box to a bigger size","The box is fine. Its value arrives as text."]]}]],
+test:{intro:"No AI, notes or lessons. Four questions, in about 30 minutes. Each one says exactly what to write. What the marker looks for appears after you submit.",
+checks:["I answered without AI, notes or lessons","My sorter got at least 5 of the 6 hidden emails right","The sales page adds up, and keeps its data after a refresh"],
 sets:[[
-{s:0,q:"A café owner says: \"I need an app.\" Write your first four questions in order. Say what each one is for.",key:"Questions should be open and about real events, not pitching. They should cover what happens today (ideally the last time), cost in time, volume or money, what must not go wrong, and how they'll decide. A 3 has all four areas with purposes. A 1 asks about app features."},
-{s:1,q:"A physio gets 15 booking emails a day at 4 minutes each. Your tool would cut that to 1 minute. Staff time costs $30 an hour, 5 days a week, 48 weeks a year. Show the yearly saving, say what is estimated, then set a pilot price and defend it in two sentences.",key:"15 x 3 minutes = 45 minutes a day; 240 days = 180 hours; x $30 = $5,400 a year. Must label estimates (saved time isn't automatically cash). Any price is fine if it is defended using value and own hours. A 2 allows one small slip. Wrong method or no price scores 1."},
-{s:2,q:"Write instructions for an assistant that drafts email replies for a bike shop. Facts: a basic service is $80 and takes 2 days; the shop is closed on Mondays; staff must check anything about e-bikes.",key:"Needs a goal, only these facts, what to do when the answer isn't there (say staff will confirm), hand e-bike questions to staff, ideally with a reason, and tone or an example. A 1 is generic, such as 'be helpful and accurate'."},
-{s:3,q:"Your assistant passes 8 of 8 tests. The client asks: \"So it's always right?\" Answer in under 80 words.",key:"Honest no: eight tests cover known cases, replies vary, new situations happen. Says what protects them: approval, hand-offs, ongoing checks. Plain and reassuring without promising. Claiming certainty scores 0."},
-{s:9,q:"An AI tells you \"most cafés lose 20% of orders to missed calls\", with a link. You want to use it in a proposal. Write what you do, step by step.",key:"Open the link, find the sentence, check country, trade, date and who measured it. If supported, cite it with its limits; if not, leave it out or ask the client for their own number. Asking the AI whether it's sure isn't enough."}],[
-{s:0,q:"A hotel manager says: \"We need AI for our reviews.\" Write your first four questions in order. Say what each one is for.",key:"Open questions about real events, not pitching. Cover what happens today, cost or volume, what must not go wrong, and how they'll decide. A 3 has all four areas with purposes."},
-{s:1,q:"A language school gets 24 enquiries a day at 5 minutes each. Your tool would cut that to 2 minutes. Staff time costs $28 an hour, 5 days a week, 50 weeks a year. Show the yearly saving, say what is estimated, then set a pilot price and defend it in two sentences.",key:"24 x 3 = 72 minutes a day = 1.2 hours; 250 days = 300 hours; x $28 = $8,400. Must label estimates. Any price is fine if defended using value and own hours."},
-{s:2,q:"Write instructions for an assistant that drafts replies for a dog groomer. Facts: small dogs $60, large dogs $90; dogs must be vaccinated; the owner phones back about any dog that bites.",key:"Needs a goal, only these facts, what to do when the answer isn't there, hand biting dogs to the owner, ideally with a reason, and tone or an example. Shouldn't guess the price of a medium dog."},
-{s:3,q:"You changed three lines of your instructions, and the score went from 5 to 7 out of 8. A colleague says all three changes helped. What do you say, and what do you do next?",key:"You can't tell which helped; one may even have hurt, and replies vary between runs. Go back, change one at a time, re-run all tests, repeat runs. A 3 mentions both isolating changes and variation."},
-{s:9,q:"You ask an AI, \"Is my proposal good?\" and it says it's excellent. Why is that weak evidence? Write two better questions.",key:"Models tend to side with the user and the question invites praise. Better questions hide the opinion, ask for the weakest points in order, or take the client's side; a new chat helps. A 3 has the reason and two usable questions."}]]}},
+{s:0,q:"A café owner says: \"I need an app.\" Write your first four questions, in the order you'd ask them. After each one, add a few words on what you'll learn from it.",look:["Four open questions about real events","One about what happens now, one about its cost in time or money, one about what must not go wrong, one about how they'll decide","A reason for each"],key:"Questions should be open and about real events, not pitching. They should cover what happens today (ideally the last time), cost in time, volume or money, what must not go wrong, and how they'll decide. A 3 has all four areas with purposes. A 1 asks about app features."},
+{s:1,q:"A physio gets 15 booking emails a day, at 4 minutes each. Your tool would cut that to 1 minute. Staff time costs $30 an hour, and they work 5 days a week, 48 weeks a year. Write three things: the saving per year with your working, one sentence on what is an estimate, and a price for a four-week trial with two sentences defending it.",look:["45 minutes a day, 180 hours, $5,400 a year","Saved time isn't automatically saved money","A price tied to the value and to your own hours"],key:"15 x 3 minutes = 45 minutes a day; 240 days = 180 hours; x $30 = $5,400 a year. Must label estimates (saved time isn't automatically cash). Any price is fine if it is defended using value and own hours. A 2 allows one small slip. Wrong method or no price scores 1."},
+{s:3,q:"Your assistant passes 8 of 8 tests. The client asks: \"So it's always right?\" Write your answer to them, in under 80 words.",look:["An honest no","Why 8 tests can't show that","What protects them when it's wrong"],key:"Honest no: eight tests cover known cases, replies vary, new situations happen. Says what protects them: approval, hand-offs, ongoing checks. Plain and reassuring without promising. Claiming certainty scores 0."},
+{s:9,q:"An AI tells you \"most cafés lose 20% of orders to missed calls\", and gives a link. You'd like to use it in a proposal. List what you do, step by step, until you either use it or drop it.",look:["Open the link and find the sentence","Check who measured it, where and when","Use it with its limits, or leave it out"],key:"Open the link, find the sentence, check country, trade, date and who measured it. If supported, cite it with its limits; if not, leave it out or ask the client for their own number. Asking the AI whether it's sure isn't enough."}],
+[{s:0,q:"A hotel manager says: \"We need AI for our reviews.\" Write your first four questions, in the order you'd ask them. After each one, add a few words on what you'll learn from it.",look:["Four open questions about real events","What happens now, its cost, what must not go wrong, and how they'll decide","A reason for each"],key:"Open questions about real events, not pitching. Cover what happens today, cost or volume, what must not go wrong, and how they'll decide. A 3 has all four areas with purposes."},
+{s:1,q:"A language school gets 24 enquiries a day, at 5 minutes each. Your tool would cut that to 2 minutes. Staff time costs $28 an hour, and they work 5 days a week, 50 weeks a year. Write three things: the saving per year with your working, one sentence on what is an estimate, and a price for a four-week trial with two sentences defending it.",look:["72 minutes a day, 300 hours, $8,400 a year","Saved time isn't automatically saved money","A price tied to the value and to your own hours"],key:"24 x 3 = 72 minutes a day = 1.2 hours; 250 days = 300 hours; x $28 = $8,400. Must label estimates. Any price is fine if defended using value and own hours."},
+{s:3,q:"You changed three lines of your instructions, and the score went from 5 to 7 out of 8. A colleague says all three changes helped. Write what you'd say to them, and what you'd do next.",look:["You can't tell which one helped","One at a time, running every test each time","Replies vary between runs"],key:"You can't tell which helped; one may even have hurt, and replies vary between runs. Go back, change one at a time, re-run all tests, repeat runs. A 3 mentions both isolating changes and variation."},
+{s:9,q:"You ask an AI, \"Is my proposal good?\" It says it's excellent. In one or two sentences, say why that's weak evidence. Then write two better questions to ask it.",look:["It tends to agree with you, and your question invited praise","Two questions that ask for weak points, or take the client's side"],key:"Models tend to side with the user and the question invites praise. Better questions hide the opinion, ask for the weakest points in order, or take the client's side; a new chat helps. A 3 has the reason and two usable questions."}]]}
+},
 9:{
-warm:"Before you learn: finish this sentence for a stranger. \"I help ___ to ___.\" You'll improve it today.",
-mins:{build:90},
-learn:`<p>Today you go public. By tonight you'll have a website with your first two projects on it, and a safe way to change it without fear.</p>
-<h3>Your first line is your offer</h3><p>A visitor decides in seconds whether you're for them. Say who you help and what changes, in words they'd use.</p>
-<div class="two"><div class="box"><b>About you</b><p>AI automation specialist passionate about innovative solutions.</p></div><div class="box"><b>About them</b><p>I help clinics answer every booking email the same day, without extra staff.</p></div></div>
-<p>It's a rough offer, and it's supposed to be. Real conversations will improve it faster than another hour of rewriting.</p>
-<h3>Git: save points for a whole project</h3><p><strong>Git</strong> records versions of a folder. Each saved version is a <strong>commit</strong>, with a note on what changed. The tracked folder is a <strong>repository</strong>. Sending your commits to GitHub is a <strong>push</strong>. Commit whenever something works, so a bad change costs you minutes.</p>
-<h3>Directing Claude Code</h3><p>On day 1 you built an app by asking for it. For client work, use a tighter loop:</p>
-<ol><li><strong>Plan.</strong> Ask it to look first and propose a plan without changing anything.</li><li><strong>Question.</strong> Ask what it will touch, and what could break.</li><li><strong>Change.</strong> One small piece.</li><li><strong>Check.</strong> Look at it yourself, on your phone too.</li><li><strong>Commit.</strong> Then go again.</li></ol>
-<h3>Keep one plan file</h3><p>Claude Code starts each session without remembering the last one. It does read a file called <strong>CLAUDE.md</strong> in your project folder <a href="https://code.claude.com/docs/en/memory">at the start of every session</a>. Give yours four short parts, which grow out of your brief:</p>
-<div class="box"><p><strong>Purpose:</strong> who it's for and what changes for them.</p><p><strong>Rules:</strong> what must stay true, such as "works on a phone" or "never show real customer names".</p><p><strong>Tests:</strong> how to check it still works.</p><p><strong>Next:</strong> the one or two things to do now.</p></div>
-<p>Keep it under a page, and update Next when you stop work. It guides Claude Code rather than forcing it, so still check the result. Make one for every project from now on.</p>
-<h3>Where it lives</h3><p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">GitHub Pages</a> hosts sites free from a public repository. It isn't meant for online shops or for running a software business, so it suits a portfolio, not a client's product. Public means anyone can read every file and every old version, so never commit passwords, keys or anyone's private details.</p>
-<p><strong>Check yourself:</strong> you commit a file with a password in it, then delete it in the next commit. Are you safe?</p>
-<details><summary>Answer</summary><p>No. The old version still holds it, and it may already have been copied. Change the password straight away. Deleting the file isn't enough.</p></details>`,
-build:["Write your first line: who you help and what changes. Base it on the problem you've heard or suspect most.","Write a five-part brief for a one-page site: your line, two projects and a way to contact you. Turn it into a CLAUDE.md with the four parts. Then ask Claude Code for a plan before any code.","Build it in small steps. Commit when the first version works. Then break something on purpose, and undo it with Git.","Write two short case studies: your day 1 app and client 1. For your own app, the user is you, so say what changed for you. Use made-up data in any screenshots.","Publish it, open the link on your phone, and fix the worst thing you see."],
-goal:"Your site opens on your phone from a public link, shows two projects, and you've undone a change with Git.",
-stretch:"Ask Claude Code to walk you through your site's code one file at a time. After each, say in your own words what it does before it confirms. Then change one thing by hand, without asking for it.",
-explain:"Explain to a friend why you save versions with Git, using the thing you broke today as the example.",
-rubric:"A strong answer explains commits as save points with notes, describes undoing a real change, and says why small frequent commits help. Bonus: mentions that old versions stay visible, so secrets must never be committed.",
-key:"Offer line pattern: I help [specific customer] [get a result], [without a cost they fear]. Git basics: git init, git add, git commit -m, git log, git restore for uncommitted changes, git revert for a committed one, git push. Pages: public repository, Settings, Pages, deploy from the main branch. Common mistakes: a headline about AI rather than the customer, one giant change with no commit, private data in screenshots, presenting Ridgeline as a real client.",
-cards:[["What is a commit?","A saved version of your project, with a note on what changed."],["You find a password in an old commit of a public project. What do you do first?","Change the password. Deleting the file leaves it in the old versions."],["What four parts go in a project's plan file?","Purpose, rules, tests and what to do next."],["What should you ask Claude Code for before a big change?","A plan, without changing anything, including what it will touch and what could break."],["Improve this headline: \"AI solutions for modern businesses.\"","Name a customer and a result, such as \"I help clinics answer every booking email the same day.\""]]},
+parts:[
+{id:'p-warm',title:'Warm up',mins:10,body:[
+{t:'due'},
+{t:'choice',id:'five',about:'what a visitor needs to see first',q:"A clinic owner lands on your website and gives it five seconds. What do they most need to find out?",o:[
+["Whether this is for a business like theirs","If the answer isn't there in the first line, they leave."],
+["That you know a lot about AI","They'll assume anyone selling it does. It doesn't tell them what changes."],
+["How long you've been doing this","It comes later, if they've decided you might help."]]},
+]},
+{id:'p-line',title:'Your first line',mins:20,body:[
+`<p>Your headline is your offer: who you help, and what changes for them. A pattern that works: <em>I help [these people] [get this result], without [the thing they dread].</em></p>`,
+{t:'match',id:'heads',about:'headlines about the customer, not you',q:"Which headlines are about the customer?",to:["About the customer","About you"],items:[
+["Every booking email answered the same day",0,"It's a result a busy owner can picture."],
+["AI automation specialist, passionate about innovation",1,"The owner isn't in it anywhere."],
+["Tour operators: get your evenings back in summer",0,"It names who it's for, and what they get."],
+["Unlocking the power of AI for modern business",1,"It could be about anyone, so it's about no one."],
+["No more retyping quotes for your suppliers",0,"It names the job they hate."]],
+why:"Try it on your own line: could a visitor finish it with \"...and that's me\"?",
+again:{t:'choice',q:"Which is the best first line for a site aimed at gyms?",o:[
+["\"Your front desk, without the same 25 questions a day\"","It's a number and a pain they'd recognise."],
+["\"Cutting-edge AI for the fitness industry\"","It says what you use, not what they get."],
+["\"Welcome to my portfolio\"","It says where they are, not why they should stay."]]}},
+{t:'write',id:'line',about:'Your headline',q:"Write your first line, and one sentence to go under it.",len:"Up to 35 words",min:20,points:["Names a kind of business or person","Says what changes for them, in their own words","Has no AI buzzwords, and no claim you can't back up"],ph:"I help ...",
+strong:"I help tour operators answer every enquiry the same day in the busy season, without hiring.\n\nI build small tools that write the first draft, and you approve every one before it's sent."},
+`<p>It's a rough offer, and it's meant to be. Real conversations will improve it faster than another hour of rewriting.</p>`,
+]},
+{id:'p-plan',title:'Direct the build',mins:20,body:[
+`<p>You could ask Claude Code for "a nice portfolio website" and get one that looks like everyone else's. Client work needs a tighter loop: <strong>plan, question, change, check, save point</strong>.</p><p>It also helps to keep one file called <code>CLAUDE.md</code> in the project folder. Claude Code <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">reads it at the start of every session</a>, so you don't explain the project again each day. Four short parts: purpose, rules, tests, and what's next.</p>`,
+{t:'match',id:'md',about:"what goes in a project's CLAUDE.md",q:"Where does each line go in CLAUDE.md?",to:["Purpose","Rules","Tests","Next"],items:[
+["A one-page site that gets clinic owners to contact me",0,"Who it's for, and what it should do."],
+["Never show a real customer's name",1,"It must stay true whatever changes."],
+["Send the form, and check the email arrives",2,"It's how anyone can tell the site still works."],
+["Add the client 2 case study on day 14",3,"It's the next job, so tomorrow starts quickly."],
+["Must be easy to use on a phone",1,"It applies to every change you'll make."]],
+why:"Keep it under a page. It guides Claude Code, and doesn't force it, so you still check."},
+{t:'choice',id:'ask',about:'asking for a plan before any code',q:"What do you send Claude Code first?",o:[
+["\"Read CLAUDE.md. Propose a plan and the files you'd make. Don't change anything yet.\"","You find misunderstandings while they're still free to fix."],
+["\"Build the whole site from CLAUDE.md\"","You'd get 300 lines at once. If something's off, it's hard to see where."],
+["\"What do you think of my idea?\"","You'd get an opinion, and probably a kind one."]],
+again:{t:'choice',q:"Claude Code's plan includes \"add a login page\". You didn't ask for one. What do you do?",o:[
+["Tell it to take that out before it starts","A line in a plan costs nothing to delete. A login page would cost hours."],
+["Let it build it, in case it's useful","It's more to test, more to break, and nobody asked for it."],
+["Start again with a new chat","The rest of the plan may be fine. Just correct it."]]}},
+{t:'step',id:'p1',do:"Make a folder called `site`. Write its `CLAUDE.md`, then ask Claude Code for a plan for one page: your line, three projects and a contact form. Correct the plan before you say yes.",see:"a short list of files and steps, with nothing in it you didn't ask for.",hints:["For three projects, use client 1, the leads list from day 4, and your day 1 extension or anything else you've built.","For the leads list and the extension, the user is you. Say what changed for you."]},
+]},
+{id:'p-build',title:'Build it',mins:45,body:[
+{t:'step',id:'b1',do:"Build it in this order: the words, the layout, then the phone view. Look at each one yourself, and commit before you start the next.",see:"at least three commits, each with a note that says what changed.",hints:["For the phone view, right-click the page, choose **Inspect**, then the phone and tablet icon at the top.","For the projects, start from yesterday's case study. For the others, give Claude Code your notes and ask for the same five lines, then correct them."]},
+{t:'fault',id:'claim',about:'claims on your own site you can prove',q:"Claude Code filled in some text for you. Tap the line that has to go.",wrap:true,o:[
+["I help tour operators answer every enquiry the same day.","It's an offer, and you can show how."],
+["Practice project for a made-up tour company.","It's honest and clear."],
+["8 of 8 test emails passed, and 4 of 5 new ones.","These are your real scores."],
+["Trusted by over 50 happy businesses.","It isn't true. AI tools often add lines like this because other sites have them."],
+["You approve every reply before it's sent.","That's how you built it."]],k:3,
+again:{t:'choice',q:"AI has written you a testimonial from \"Sarah J., café owner\". You don't know a Sarah. What do you do?",o:[
+["Delete it, and ask your first real contact for one","One real sentence is worth more than ten invented ones."],
+["Keep it until you have a real one","It's a lie while it's up, and in most countries a fake review breaks the law too."],
+["Change the name to someone you know","They didn't say it either."]]}},
+{t:'step',id:'b2',do:"Put it online. Make a free [GitHub](https://github.com) account if you need one, then ask Claude Code to help you publish the folder with GitHub Pages. Open the link on your phone.",see:"your site at an address anyone can visit.",hints:["GitHub Pages needs a public repository. In the repository, it's under **Settings**, then **Pages**, and you deploy from the **main** branch.","The first time can take a few minutes."]},
+{t:'choice',id:'secret',about:'secrets in a public repository',q:"Your repository is public. You commit a file with a password in it, then delete it in the next commit. Are you safe?",o:[
+["No. The old version is still there, so change the password now","Git keeps every version, and anyone can read them. Deleting the file only hides it from the front page."],
+["Yes, because the file has gone","It's gone from the latest version only."],
+["Yes, because nobody knows about your site yet","Programs search new public code for secrets within minutes."]],
+again:{t:'choice',q:"Which of these is fine in a public repository?",o:[
+["The words and code of your website","It's what visitors see anyway."],
+["A list of the businesses you're contacting","Those are other people's details. Keep it private."],
+["A key for a service you pay for","Anyone could use it, and you'd get the bill."]]}},
+]},
+{id:'p-form',title:'A contact form that works',mins:40,body:[
+`<p>GitHub Pages hands out files. It can't receive anything. So a form needs somewhere to send what people type. <a href="https://formspree.io" target="_blank" rel="noopener">Formspree</a> does that, and passes each message on to your email. Its free plan takes <a href="https://help.formspree.io/articles/account-management/account-limits" target="_blank" rel="noopener">50 messages a month</a>.</p>`,
+{t:'step',id:'f1',do:"Make a form at Formspree and copy its address. It looks like `https://formspree.io/f/` followed by a short code. Put this on your page, with your address in the first line.",code:'<form action="https://formspree.io/f/YOUR-CODE" method="POST">\n  <label for="email">Your email</label>\n  <input id="email" name="email" type="email" required>\n\n  <label for="message">What would you like help with?</label>\n  <textarea id="message" name="message" required></textarea>\n\n  <button type="submit">Send</button>\n</form>',see:"your message in your inbox, once you've published it and sent a test."},
+{t:'match',id:'parts',about:'what each part of a form does',q:"What does each part do?",to:["Says where the message goes","Names the answer, so you know what it is","Stops an empty or broken answer"],items:[
+["`action=\"https://...\"`",0,"It's the address the browser sends everything to."],
+["`name=\"email\"`",1,"The answer arrives labelled \"email\"."],
+["`required`",2,"The browser won't send the form until it's filled in."],
+["`type=\"email\"`",2,"The browser checks it looks like an address."]],
+why:"The label is for people. The name is for whoever receives the message."},
+{t:'predict',id:'noname',about:'a form box with no name',q:"Now break it. Take `name=\"message\"` out of the textarea, publish, and send another test. What arrives?",o:[
+["An email with the address and no message","A box with no name is left out. The visitor sees a normal thank-you, so nobody would know."],
+["Nothing, and the visitor sees an error","The form still sends. That's what makes this fault hard to notice."],
+["The message, labelled \"message\"","The label comes from `name`, and you've removed it."]],
+again:{t:'choice',q:"A client's form sends emails with everything except the phone number. What do you check first?",o:[
+["Whether the phone box has a `name`","No name, no answer. It's a common one after a redesign."],
+["Whether people are typing their phone number","Possible, but not every single time."],
+["Whether the email service is down","The rest arrives, so it's working."]]}},
+{t:'step',id:'f2',do:"Try it for real and compare with your prediction. Then put the name back, publish, and test again."},
+`<h3>On your own</h3><p>Add one more box to the form by hand, without AI: the name of their business. It should be labelled, required, and arrive in your email.</p>`,
+{t:'paste',id:'html',q:"Paste your whole form, from `<form` to `</form>`.",ph:'<form action=...',ok:"Every box has a label, a name and somewhere to go. Now send one last test and check the business name arrives.",test:t=>{const d=new DOMParser().parseFromString(t,'text/html'),f=d.querySelector('form');if(!f)return "I can't see a form. Paste everything from <form to </form>.";if((f.getAttribute('method')||'').toLowerCase()!=='post')return 'The form needs method="POST", or the answers end up in the address bar.';if(!/^https:\/\/.+/.test(f.getAttribute('action')||''))return "The form's action should be the full address you copied, starting with https://.";if(/YOUR-CODE/i.test(f.getAttribute('action')))return "The action still says YOUR-CODE. Put your own form's address there.";const b=[...f.querySelectorAll('input,textarea,select')].filter(x=>!/^(hidden|submit|button)$/i.test(x.type));if(b.length<3)return `I can see ${b.length} box${b.length===1?'':'es'}. There should be three: email, message and the business name.`;const n=b.find(x=>!x.getAttribute('name'));if(n)return "One of your boxes has no name, so its answer won't arrive.";const l=b.find(x=>!(x.id&&[...f.querySelectorAll('label')].some(y=>y.htmlFor===x.id))&&!x.closest('label'));if(l)return `The box called "${l.getAttribute('name')}" has no label. The label's "for" must match the box's "id".`;const q=b.find(x=>!x.hasAttribute('required'));if(q)return `The box called "${q.getAttribute('name')}" isn't required, so people could send it empty.`;return null}},
+]},
+{id:'end',title:'Quick quiz',mins:15,body:[
+{t:'choice',id:'pages',about:'what GitHub Pages can and can\'t do',q:"A client wants customers to log in and see their own orders. Can GitHub Pages do that?",o:[
+["No. It hands out the same files to everyone","You'd need a server that knows who's asking, and a database. You'll build both soon."],
+["Yes, with a password box on the page","The orders would be in the page's files, so anyone could read them."],
+["Yes, if the repository is private","The site itself would still show everyone the same thing."]],
+again:{t:'choice',q:"Which of these can a site made only of files do by itself?",o:[
+["Show your projects and prices","It's the same for every visitor, so files are enough."],
+["Remember what a customer ordered last month","That needs a place to keep data."],
+["Send you an email","It needs another service to receive the message, like Formspree."]]}},
+{t:'order',id:'loop',about:'the loop for directing a build',q:"Put the loop in order.",items:["Ask for a plan, with no changes","Correct the plan","Let it make one small change","Check the result yourself","Commit, with a note"],why:"The first two steps are the cheapest place to catch a mistake.",tip:"The plan comes before any code.",
+again:{t:'choice',q:"Claude Code says the site works on phones. What do you do?",o:[["Open it on a phone","You're the one whose name is on it."],["Ask if it's sure","It'll say yes again."],["Move on, because it can test things","It may have only read the code."]]}},
+{t:'step',id:'send',do:"Send your link to two people you know. Ask one question: \"What do you think I do, and for whom?\"",see:"answers that match your first line. If they don't, change the line."},
+{t:'log'},
+]}],
+second:["Second build: a page for each project",75],
+stretch:[
+{t:'step',id:'x1',do:"Give client 1's case study its own page, with a picture of a draft reply made from invented emails. Link to it from the front page."},
+{t:'step',id:'x2',do:"Make the form say thank you on your own page, instead of sending people to Formspree's. Ask Claude Code for a plan, then ask it to explain each line it adds.",see:"a thank-you if it worked, and a clear message if it didn't.",hints:["To test the failure, turn off your wifi and press Send."]},
+{t:'step',id:'x3',do:"Ask Claude Code to read your page as a doubtful clinic owner and list the three things that would stop them getting in touch. Fix the one you agree with most."}],
+goal:"Your site is online, someone else can tell who it's for, and a message sent through your form reaches your inbox.",
+key:"Forms need method POST, an action address, and a name on each box. Common mistakes: a headline about AI, invented testimonials, secrets in a public repository, not sending a real test message.",
+cards:[["What is a commit?","A saved version of your project, with a note on what changed.",{t:'choice',q:"Which commit note will help you most in a month?",o:[["\"Add business name to the contact form\"","It says what changed, so you can find it."],["\"Update\"","Every commit is an update."],["\"Final version\"","It never is, and it doesn't say what's in it."]]}],
+["You find a password in an old commit of a public project. What do you do first?","Change the password. Deleting the file leaves it in the old versions.",{t:'order',q:"A key was pushed to a public repository an hour ago. Put these in order.",items:["Cancel the key and make a new one","Check whether anyone used the old one","Move the new key out of the project's files","Tidy up the old commits"],why:"Cancelling it makes every copy useless, wherever it went.",tip:"Stop the damage first."}],
+["What four parts go in a project's plan file?","Purpose, rules, tests and what to do next.",{t:'choice',q:"Claude Code keeps changing a colour your client chose. What do you do?",o:[["Add it to the rules in CLAUDE.md","It's read at the start of every session, so you say it once."],["Remind it each time","You'll forget one day."],["Change the colour back by hand after each session","It's extra work, and easy to miss."]]}],
+["What should you ask Claude Code for before a big change?","A plan, without changing anything, including what it will touch and what could break.",{t:'choice',q:"You want to redesign the menu on a client's live site. What's your first message?",o:[["\"Which files does the menu use, and what else uses them? Don't change anything.\"","You learn what could break before anything does."],["\"Redesign the menu\"","You'll find out what it touched afterwards."],["\"Make a copy of the whole site\"","A commit does that already."]]}],
+["Improve this headline: \"AI solutions for modern businesses.\"","Name a customer and a result, such as \"I help clinics answer every booking email the same day.\"",{t:'choice',q:"Which one would make a café owner keep reading?",o:[["\"Stop missing orders when the phone rings at lunch\"","It's their problem, in their words."],["\"Smart AI for hospitality\"","It's a category, not a result."],["\"Automation, simplified\"","Nobody wakes up wanting automation."]]}],
+["Why does a form box need a name?","Its answer is sent under that name. Without one, it's left out and nobody is told.",{t:'fault',q:"One of these answers will never arrive. Tap the line.",o:[["<input id=\"email\" name=\"email\" type=\"email\">","It has a name, so it arrives."],["<input id=\"phone\" type=\"tel\">","It has an id for the label, but no name."],["<textarea id=\"note\" name=\"note\"></textarea>","It has a name, so it arrives."]],k:1}]]
+},
 10:{
-warm:"Before you learn: think of a message from a stranger selling something that you deleted straight away. What made you delete it?",
-mins:{build:80},
-learn:`<p>You start talking to real businesses now, with nearly three weeks left for replies. Your aim is a conversation, not a sale.</p>
-<h3>Your first offer: an AI check-up</h3><p>A build is a big yes. A check-up is a small one. You spend 45 minutes with an owner, list the jobs they repeat, and send one page the next day. You can deliver it well today, because it's discovery plus day 4's four questions.</p>
-<div class="box"><b>The one page, for the dental clinic</b><p><strong>Good jobs for AI:</strong> drafting replies about appointments. About 20 a day, and easy to check.</p><p><strong>Not for AI:</strong> judging pain, and adding up accounts. One needs a dentist. The other needs the software they already have.</p><p><strong>Start here:</strong> a two-week trial on rescheduling only.</p><p><strong>Free fix:</strong> put the cancellation policy on the bookings page.</p></div>
-<p>Do the first three free, and say why: you'd like honest feedback. After that, set a small price. The page has to be useful even if they never hire you.</p>
-<h3>A message people answer</h3><p>It has three parts: something specific you noticed, a question about the problem, and a small ask. Keep it under 80 words.</p>
-<div class="two"><div class="box"><b>Deleted</b><p>Hi! I'm an AI expert offering cutting-edge automation to transform your business. Book a free strategy call today!</p></div><div class="box"><b>Answered</b><p>Hi Sam, your clinic's site says to email for bookings. How long does answering those take in a normal week? I'm new to this and doing three free AI check-ups for local clinics: 45 minutes with you, then one page on what's worth doing and what isn't. Would a quick call on Tuesday suit, to see if it's useful?</p></div></div>
-<p>The second one admits you're new. That is honest, and it's a fair reason for someone to help you. Walking in or phoning often works better than email for small local businesses, so mix them.</p>
-<h3>Expect silence</h3><p>Most people won't reply, and that says little about you. Contact two or three a day, follow up once after a few days, then leave it.</p>
-<h3>Stay inside the rules</h3><p>Every country has its own rules on marketing messages and privacy, so look yours up before you send anything. The examples here are from New Zealand. New Zealand's <a href="https://www.dia.govt.nz/Spam-Three-Steps">spam law</a> covers business emails. A business address published on a website can count as consent, if there's no notice saying otherwise and your message relates to that person's role. Say who you are, include how to contact you, and give an easy way to say no more.</p>
-<h3>Before you touch anyone's data</h3><p>Real customer emails contain real people. Agree these with the business first:</p>
-<ul><li>What data do I actually need? Could made-up examples do the job?</li><li>Which tools will it pass through, and is the owner happy with that?</li><li>Who can see it, and when will I delete it?</li><li>Do the customers need to be told? New Zealand has had a <a href="https://www.privacy.org.nz/resources-and-learning/a-z-topics/ipp3a/">rule on information collected indirectly</a> since May 2026.</li></ul>
-<p>Before a paid pilot, have your terms checked by someone qualified. This lesson isn't legal advice.</p>
-<p><strong>Check yourself:</strong> an owner is keen and forwards you 50 customer emails. What do you do?</p>
-<details><summary>Answer</summary><p>Don't paste them into any tool. Thank them, explain that you'd rather start with a few made-up or anonymised examples, and agree in writing how real data would be handled. Then delete what they sent. It also shows them you can be trusted.</p></details>`,
-build:["Make a simple contact sheet: business, person, where you found them, date contacted, reply and next step. Add your list from day 3.","Write a blank version of the one-page check-up, with the four headings above. Then fill it in for client 1, to see that it works.","Write three messages, each with something specific you noticed and the check-up as your offer. Read them aloud, and cut anything you wouldn't say in person.","Practise the live version with Bex below. They are busy and not in the mood.","Send your three messages, or visit or phone.","Write your one-page data checklist. You'll use it on every real job."],
-goal:"Three real businesses have heard about your check-up, and your one-page template and data checklist are ready before anyone says yes.",
-stretch:"Visit two businesses in person. Ask one question about a job they repeat, then listen. Write down their exact words, because those belong on your website.",
-explain:"Explain why you admit you're still learning when you contact a business, and why that can work in your favour.",
-rubric:"A strong answer says honesty builds trust and lowers pressure, gives a believable reason for asking, and that a small ask for a conversation is easier to accept than a sale. It also avoids claims that can't be backed up.",
-key:"Check-up page: good jobs, not for AI, start here, free fix. The first three are free in return for feedback. Good outreach: specific observation, problem question, small ask, under 80 words, clear sender and an easy opt-out. Data checklist: minimum data, tools used, who has access, where it's stored, deletion date, whether customers must be told, who owns the accounts. Common mistakes: pitching AI, sending the same message to everyone, long introductions, no follow-up, accepting real customer data too early.",
-cards:[["What three parts does a good first message have?","Something specific you noticed, a question about the problem, and a small ask."],["What does an AI check-up give the owner?","One page: jobs that suit AI, jobs that don't, where to start, and something they can fix for free."],["You've had no reply after four days. What do you do?","Follow up once, briefly, then leave it and contact others."],["An owner sends you a spreadsheet of real customers before you've agreed anything. What do you do?","Don't use it. Ask for made-up examples, agree how data will be handled, and delete the file."],["When can a business's published email address count as consent in New Zealand?","When there's no notice refusing such messages and yours relates to that person's role."]],
-client:{name:"Bex",role:"manager of a busy holiday park",about:"You've walked in during a quiet moment. You have about two minutes to earn a proper conversation. Bex is a practice client played by AI.",open:"Hi. If you're selling something, we're fine, thanks. We get someone in here every week.",
-facts:`You manage a holiday park with 60 sites and 12 cabins. It's peak season.
-Private facts:
-- You're short with salespeople because most waste your time.
-- Guests ask the same things all day: wifi, checkout time, where the kitchen is, late arrival.
-- Late arrivals ring your personal phone at night, about four times a week. You hate it.
-- You tried a tablet kiosk last year. Guests ignored it, and you paid for 12 months.
-- You'd give 15 minutes to someone who listens, or 45 for a free check-up if they explain what you'd get, on a Tuesday or Wednesday after 2pm.
-- The owner decides on spending over $500. You can approve less.`,
-rules:"The person walked in without an appointment. Be brisk and doubtful. Say you're busy at least once. If they talk about AI or themselves, get colder. If they ask a specific, easy question about your day, answer briefly and warm up slightly. Mention the kiosk only if they ask what you've tried or why you're doubtful. Mention night calls only if they ask what's most annoying or what happens after hours. Agree to a chat or a check-up only if they've listened and asked for something small. If they push for a sale, end the conversation politely.",
-judge:["respecting the time, and saying quickly why they came","being honest that they're learning, or not overclaiming","asking an easy, specific question about the day","uncovering what annoys Bex most","learning what was tried before","asking for a small next step with a day and time"]}},
+parts:[
+{id:'p-warm',title:'Warm up',mins:5,body:[
+{t:'due'},
+{t:'choice',id:'spam',about:'why most sales messages get deleted',q:"Think of a sales email you deleted without reading. What usually gives it away?",o:[
+["It could have been sent to anyone","Nothing in it shows they've looked at you. That's the thing to beat."],
+["It's too short","Short helps. Most bad ones are long."],
+["It mentions a price","Most don't, and hide it until you ask."]]},
+]},
+{id:'p-reach',title:'Your offer, and who hears it',mins:30,body:[
+`<p>You're nearly three weeks from the end, so replies have time to arrive. You're after a conversation, not a sale.</p><p>A build is a big yes. An <strong>AI check-up</strong> is a small one: 45 minutes with an owner, then one page the next day. It says which jobs suit AI, which don't, where to start, and one thing they can fix for free. You could do one well today, because it's day 3's call plus what you've learned since. Do the first three free, in return for honest feedback.</p>`,
+{t:'match',id:'page',about:'sorting jobs for an AI check-up',q:"You've done a check-up for a dental clinic. Where does each finding go?",to:["Good job for AI","Not for AI","Free fix"],items:[
+["Drafting replies about appointments, 20 a day",0,"It happens often, it's words, and it's easy to check."],
+["Deciding whether a pain is serious",1,"It needs a dentist."],
+["Putting the cancellation policy on the bookings page",2,"It stops the question being asked at all."],
+["Adding up the day's payments",1,"They already have software that does this exactly right."],
+["Turning notes from calls into tidy records",0,"It's messy words into neat ones, and a person can glance over it."]],
+why:"The page should be useful even if they never hire you. That's why people pass your name on."},
+{t:'fault',id:'msg',about:'what weakens a first message',q:"This message is nearly good. Tap the line that hurts it most.",wrap:true,o:[
+["Hi Sam, your clinic's site says to email for bookings.","It's specific, and shows you looked."],
+["How long does answering those take in a normal week?","It's an easy question about their day."],
+["We use cutting-edge AI to transform businesses like yours.","It could be sent to anyone, and it turns a conversation into a pitch."],
+["I'm new to this, and doing three free AI check-ups for local clinics.","It's honest, and explains why it's free."],
+["Would a quick call on Tuesday suit, to see if it's useful?","It's a small ask, with a day."]],k:2,
+again:{t:'choice',q:"Which line makes the best opening to a stranger who runs a café?",o:[
+["\"Your Google page says you're closed on Sundays, but your door says open.\"","Specific, useful, and only true of them."],
+["\"I hope this email finds you well.\"","Everyone writes this, so it says nothing."],
+["\"Did you know AI can save cafés 10 hours a week?\"","It's a claim you'd struggle to prove, and it isn't about them."]]}},
+{t:'choice',id:'law',about:'when you may email a business',q:"You find a café owner's address on their website and want to email them. In New Zealand, what matters most?",o:[
+["No notice there says no sales emails, your message fits their role, and you say who you are and how to opt out","A published business address [can count as consent](https://www.dia.govt.nz/Spam-Three-Steps) under those conditions. Other countries differ, so check yours."],
+["Nothing, because the address is public","Public doesn't mean anything goes. The spam law covers business emails too."],
+["You may never email a stranger","You can, within the rules. Calling in or phoning is often better anyway."]],
+again:{t:'choice',q:"Someone you emailed replies, \"No thanks.\" What do you do?",o:[
+["Thank them, and never email them about this again","It's the law, and it's good manners. Note it in your sheet."],
+["Send one more, with a better offer","They've said no."],
+["Add them to a monthly newsletter","That needs a yes, and you've just had a no."]]}},
+{t:'write',id:'msg1',about:'Your first real message',store:'work',q:"Write a message to one real business from your list. Leave out the owner's name and contact details here.",len:"50 to 80 words",min:80,points:["One specific thing you noticed about this business","One easy question about their day","The free check-up, and why it's free","A small ask, with a day"],guide:["Could not be sent to a different business unchanged.","","Says they're new or want feedback, honestly.",""],
+strong:"Hi, I saw your tours page asks people to email for dates, and that you reply to every review yourself. How many emails is that in a busy week?\n\nI'm learning to build small AI tools, and doing three free check-ups for local tour operators: 45 minutes with you, then one page on what's worth doing and what isn't. I'd just like honest feedback. Would Wednesday after 3 suit for a quick call?"},
+{t:'step',id:'send',do:"Send yours, then change it for two more businesses. Walk in or phone if you can. Keep a sheet with: business, where you found them, date, reply, next step.",see:"three businesses contacted. Most won't reply, and that says little about you. Follow up once in a few days, then leave it."},
+]},
+{id:'p-call',title:'Practise walking in',mins:20,body:[
+`<p>Bex manages a holiday park, and gets someone selling something every week. Keep each message short. You have about two minutes.</p>`,
+{t:'client'},
+{t:'step',id:'c1',do:"Finish the call, get your feedback, then have one more go at the weakest part."},
+]},
+{id:'p-first',title:'Your first program that uses AI',mins:45,body:[
+`<p>So far you've used AI through someone else's screen. A program can talk to a model directly, through an <strong>API</strong>: a way for one program to use another. It's how every AI product you've ever used works, and it's what you'll sell.</p>`,
+{t:'step',id:'s1',do:"Install [Node.js](https://nodejs.org), choosing the version marked LTS. It runs JavaScript outside the browser. Then open VS Code's **Terminal** and check it.",code:'node --version',see:"a number starting with v24 or higher.",hints:["\"Command not found\"? Close VS Code and open it again after installing."]},
+{t:'step',id:'s2',do:"Make a folder called `ask`, open it in VS Code, and run this in the terminal. It fetches Anthropic's code for talking to Claude.",code:'npm init -y\nnpm install @anthropic-ai/sdk',see:"a `node_modules` folder and a `package.json` file."},
+{t:'step',id:'s3',do:"Make an account at the [Claude Console](https://platform.claude.com), which is separate from your Claude plan. Add a small amount of credit, leave auto-reload off, and create an API key. US$5 should be plenty for the course.",see:"a key that starts with `sk-ant-`. You'll only see it once.",hints:["On a Max or Team plan? You may have [API credit included](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans) each month.","Set a monthly limit too, under [Spend limits](https://platform.claude.com/spending/spend-limits)."]},
+{t:'step',id:'s4',do:"In your folder, make a file called `.env` with one line: `ANTHROPIC_API_KEY=` and then your key. Make another called `.gitignore` with these two lines.",code:'.env\nnode_modules',see:"`.env` greyed out in VS Code, which means Git will leave it alone."},
+{t:'choice',id:'key',about:'keeping an API key secret',q:"The program won't work, so you want help from an AI chat. What do you paste?",o:[
+["The code and the full error, but never the `.env` file","The key is money. Whoever has it can spend your credit."],
+["Everything, so it has the full picture","That includes your key. If that ever happens, delete the key and make a new one."],
+["Only \"it doesn't work\"","It has nothing to go on."]],
+again:{t:'choice',q:"You notice your key in a screenshot you sent to a friend last week. What do you do?",o:[
+["Delete that key in the Console and make a new one","It takes a minute, and then the old one is worthless."],
+["Ask your friend to delete the picture","It may be in backups you'll never see."],
+["Nothing, because you trust them","It isn't about them. It's about everywhere that picture has been."]]}},
+`<p>Here's the program. Read all of it before you run it. The numbered notes tell you what each part is for.</p>`,
+{t:'files'},
+{t:'match',id:'read',about:'reading a short AI program',q:"Which part of the program would you change?",to:["1. Read the email","2. The request to the model","3. Take out the words","4. What it used"],items:[
+["The clinic raised its price to $110",1,"The facts are in `system`, inside the request."],
+["The emails are now in a file called `inbox.txt`",0,"That's the name `readFileSync` opens."],
+["You want to try a cheaper model",1,"`model` is part of the request."],
+["You want to see the cost in dollars",3,"The token counts are there, ready to multiply."]],
+why:"You haven't written any code yet, and you already know where four changes go."},
+{t:'step',id:'s5',do:"Save the two files in your folder and run it.",code:'node --env-file=.env ask.mjs',see:"a reply that says $95, and that they're closed on Sunday, or that someone will confirm. Then two token counts.",hints:["\"Could not resolve authentication method\" means it didn't find your key. Check that the file is called exactly `.env`, and that you typed `--env-file=.env`.","\"invalid x-api-key\" means it found a key, but it's wrong. Copy it again.","A message about your credit balance means the account has no credit yet."]},
+]},
+{id:'p-apart',title:'Take it apart',mins:30,body:[
+{t:'predict',id:'p1',about:'what stops a long AI reply',q:"You change `max_tokens` from 4000 to 20 and run it. What happens?",o:[
+["The reply is cut short or empty, and it says it stopped because of `max_tokens`","20 tokens is about 15 words, and any thinking the model does first counts too."],
+["The model writes a shorter, complete reply","It doesn't plan around the limit. It just gets cut off."],
+["You get an error","It isn't an error, so a program that doesn't check would send half a reply."]],
+again:{t:'choice',q:"Your client's tool sometimes sends replies that stop in the middle of a sentence. What do you check first?",o:[
+["Whether it stopped because of `max_tokens`","It's easy to check, and it explains exactly this."],
+["Whether the customer's email was too long","A long email costs more. It doesn't cut the reply."],
+["Whether the key has expired","Then there'd be no reply at all."]]}},
+{t:'step',id:'a1',do:"Try it, compare, then put 4000 back."},
+{t:'predict',id:'p2',about:'what an API call remembers',q:"You run it once. Then you change `email.txt` to \"Is that the price for children too?\" and run it again. What does the model think \"that\" means?",o:[
+["It doesn't know, because each run starts with nothing","It only sees what you send in `messages`. A chat app sends the whole conversation every time."],
+["The $95 check-up from the last run","It has no memory of the last run. It may guess from the facts, though."],
+["It asks the Console for the earlier message","There's nothing it can look up."]],
+again:{t:'choice',q:"You're building a chat for a client. How does the model know what was said two messages ago?",o:[
+["Your program sends the earlier messages again each time","So long chats cost more per message."],
+["The model remembers each customer","It remembers nothing between requests."],
+["It reads the page the customer is on","It only sees what your program sends."]]}},
+{t:'step',id:'a2',do:"Break it on purpose: change one letter of your key in `.env`, and run it. Read the error from the top.",see:"a line with 401 and \"invalid x-api-key\". Put the key back."},
+{t:'num',id:'cost',about:'working out the cost of one AI request',q:"One run used 200 tokens in and 300 tokens out. The model costs US$4 per million in, and US$20 per million out. What do 1,000 runs cost?",unit:"US dollars",k:6.8,tol:.05,how:"In: 200 × $4 ÷ 1,000,000 = $0.0008. Out: 300 × $20 ÷ 1,000,000 = $0.006. Together $0.0068 a run, so $6.80 for 1,000.",near:[[.0068,"That's one run. Multiply by 1,000."],[2,"That charges everything at the price for input. Output costs more."],[10,"That charges everything at the price for output."]],tip:"Work out in and out separately, then add them.",
+again:{t:'num',q:"A run uses 1,000 tokens in and 500 out, at US$4 and US$20 per million. What do 1,000 runs cost?",unit:"US dollars",k:14,tol:.05,how:"$0.004 plus $0.01 is $0.014 a run, so $14 for 1,000.",near:[[.014,"That's one run. Multiply by 1,000."],[6,"That charges everything at the price for input."]],tip:"Work out in and out separately, then add them."}},
+{t:'step',id:'a3',do:"Change the model to `claude-haiku-5-5` and run the same email three times. Compare the replies and the tokens. [Check today's prices](https://platform.claude.com/docs/en/about-claude/pricing), because they change.",see:"a much cheaper run. Is the reply as good?"},
+`<h3>On your own</h3><p>Make it save the reply to a file called <code>draft.txt</code>, so a person can check it before it's sent. If the reply was cut off, it must save nothing and say so.</p>`,
+{t:'write',id:'solo',about:'Saving a safe draft',code:true,q:"Paste the lines you added or changed, and what happened in both cases: a normal run, and a run with `max_tokens` at 20.",len:"As long as it needs to be",min:60,points:["Writes the reply to draft.txt","Checks stop_reason before it saves","Tested both cases, and says what happened"],guide:["writeFileSync or similar.","Compares reply.stop_reason with \"end_turn\" or \"max_tokens\".",""],
+strong:"import { readFileSync, writeFileSync } from \"node:fs\";\n\nif (reply.stop_reason === \"end_turn\") {\n  writeFileSync(\"draft.txt\", text);\n  console.log(\"Saved to draft.txt\");\n} else {\n  console.log(\"Not saved. It stopped because of\", reply.stop_reason);\n}\n\nNormal run: draft.txt had the whole reply. With max_tokens at 20: it said \"Not saved\", and draft.txt still had the old reply. That could fool someone, so next I'd delete the old draft first."},
+]},
+{id:'end',title:'Quick quiz',mins:10,body:[
+{t:'fault',id:'leak',about:'spotting a key in the wrong place',q:"You're about to commit this. Tap the line that must not go in.",o:[
+['import Anthropic from "@anthropic-ai/sdk";',"It borrows Anthropic's code. That's fine."],
+['const client = new Anthropic({ apiKey: "sk-ant-..." });',"The key is in the code, so it would be in every copy and every old version. Use `new Anthropic()`, which reads it from the environment."],
+['const MODEL = "claude-opus-5-6";',"A model name isn't a secret."],
+['console.log(reply.usage);',"It shows token counts, which are harmless."]],k:1},
+{t:'choice',id:'bigask',about:'handling real customer data too early',q:"An owner loves the idea, and sends you 50 real customer emails to try. What do you do?",o:[
+["Don't use them. Ask for a few made-up ones, and agree in writing how real data would be handled","Then delete what they sent. It also shows them you can be trusted."],
+["Run them through your program, because the API is private","The customers never agreed to that, and neither has the owner, really."],
+["Take the names out and carry on","Emails are full of other clues. And you still haven't agreed anything."]],
+again:{t:'choice',q:"What do you agree with a business before you touch real customer data?",o:[
+["What you need, which tools it passes through, who sees it, and when you delete it","Four short answers, in writing."],
+["That they trust you","It's nice to hear, and it answers none of the questions."],
+["The price","Yes, but it doesn't protect their customers."]]}},
+{t:'log'},
+]}],
+second:["Second build: a folder of emails at once",75],
+stretch:[
+{t:'step',id:'x1',do:"Make the program read every file in a folder called `inbox`, and save a draft for each in a folder called `drafts`. Write the \"done when\" first. Ask Claude Code for a plan, and read the diff."},
+{t:'step',id:'x2',do:"Add one empty file, and one that's just a photo renamed to `.txt`. Predict what happens to the others.",see:"every good email still gets a draft, and a clear note about the ones that didn't."},
+{t:'step',id:'x3',do:"Print the total cost of the run at the end. Work it out by hand for one email, to check the sum."}],
+goal:"Three real businesses have heard from you, and a program you can explain writes a draft reply using your own key.",
+key:"The program must read the key from .env through --env-file, never from the code. stop_reason end_turn means complete; max_tokens means cut off. Opus 5.6 is US$4 in and US$20 out per million tokens, Haiku 5.5 is US$0.10 and US$0.50, as of December 2026.",
+files:[["ask.mjs", "import Anthropic from \"@anthropic-ai/sdk\";\nimport { readFileSync } from \"node:fs\";\n\n// 1. Read the email from a file\nconst email = readFileSync(\"email.txt\", \"utf8\");\n\n// 2. Send it to the model, with standing instructions\nconst client = new Anthropic();\nconst reply = await client.messages.create({\n  model: \"claude-opus-5-6\",\n  max_tokens: 4000,\n  system: \"You draft replies for a dental clinic. Use only these facts: a check-up is $95, and we open Monday to Saturday. If the answer isn't here, say a team member will confirm.\",\n  messages: [{ role: \"user\", content: email }],\n});\n\n// 3. Take out the words and show them\nconst text = reply.content.filter((part) => part.type === \"text\").map((part) => part.text).join(\"\");\nconsole.log(text);\n\n// 4. Show what this run used\nconsole.log(\"Stopped because:\", reply.stop_reason);\nconsole.log(\"Tokens in:\", reply.usage.input_tokens, \"Tokens out:\", reply.usage.output_tokens);\n"], ["email.txt", "Hi, how much is a check-up, and are you open this Sunday?\nThanks, Priya\n"]],
+client:{"name":"Bex","role":"manager of a busy holiday park","about":"You've walked in during a quiet moment. You have about two minutes to earn a proper conversation. Bex is a practice client played by AI.","open":"Hi. If you're selling something, we're fine, thanks. We get someone in here every week.","facts":"You manage a holiday park with 60 sites and 12 cabins. It's peak season.\nPrivate facts:\n- You're short with salespeople because most waste your time.\n- Guests ask the same things all day: wifi, checkout time, where the kitchen is, late arrival.\n- Late arrivals ring your personal phone at night, about four times a week. You hate it.\n- You tried a tablet kiosk last year. Guests ignored it, and you paid for 12 months.\n- You'd give 15 minutes to someone who listens, or 45 for a free check-up if they explain what you'd get, on a Tuesday or Wednesday after 2pm.\n- The owner decides on spending over $500. You can approve less.","rules":"The person walked in without an appointment. Be brisk and doubtful. Say you're busy at least once. If they talk about AI or themselves, get colder. If they ask a specific, easy question about your day, answer briefly and warm up slightly. Mention the kiosk only if they ask what you've tried or why you're doubtful. Mention night calls only if they ask what's most annoying or what happens after hours. Agree to a chat or a check-up only if they've listened and asked for something small. If they push for a sale, end the conversation politely.","judge":["respecting the time, and saying quickly why they came","being honest that they're learning, or not overclaiming","asking an easy, specific question about the day","uncovering what annoys Bex most","learning what was tried before","asking for a small next step with a day and time"]},
+cards:[["What three parts does a good first message have?","Something specific you noticed, a question about the problem, and a small ask.",{t:'choice',q:"Your message has something you noticed and a small ask. What's missing?",o:[["An easy question about their day","It gives them something simple to answer."],["A list of your services","It turns a conversation into a brochure."],["A link to your website","Nice to have at the end. It won't get a reply by itself."]]}],
+["What does an AI check-up give the owner?","One page: jobs that suit AI, jobs that don't, where to start, and something they can fix for free.",{t:'choice',q:"Why does a check-up page list jobs that don't suit AI?",o:[["It shows you'll tell them the truth, even when it doesn't pay","That's what makes them believe the rest."],["To fill the page","A shorter page would be better than a padded one."],["To offer those jobs later","They're not coming back as AI jobs."]]}],
+["You've had no reply after four days. What do you do?","Follow up once, briefly, then leave it and contact others.",{t:'choice',q:"You followed up last week and heard nothing. What now?",o:[["Leave it, and contact someone new","Two messages is enough. Silence is an answer for now."],["Follow up again with more detail","A third message rarely helps, and it can annoy."],["Call their personal phone","That would lose you any chance you had."]]}],
+["An owner sends you a spreadsheet of real customers before you've agreed anything. What do you do?","Don't use it. Ask for made-up examples, agree how data will be handled, and delete the file.",{t:'order',q:"A client sends real customer data out of the blue. Put these in order.",items:["Don't open it any further, or paste it anywhere","Reply, thank them, and ask for made-up examples","Agree in writing how real data would be handled","Delete the file, and tell them you have"],why:"You protect the customers first, and keep the client's trust while you do it.",tip:"The first thing is what you don't do."}],
+["When can a business's published email address count as consent in New Zealand?","When there's no notice refusing such messages and yours relates to that person's role.",{t:'choice',q:"A gym's contact page says \"No sales emails, please.\" You'd like to offer a check-up. What do you do?",o:[["Don't email. Walk in, or ask someone to introduce you","The notice takes away the consent."],["Email, and call it a free offer","It's still a sales message."],["Email a different address at the same gym","The notice covers the business, not one address."]]}],
+["An AI reply stops halfway through a sentence. What do you check?","The stop reason. If it says max_tokens, the reply hit its limit.",{t:'choice',q:"Which check belongs in every program before it uses a model's reply?",o:[["That the reply finished normally","`stop_reason` should be `end_turn`. Anything else needs a person or another try."],["That the reply is over 100 words","A good reply can be short."],["That the model's name is right","A wrong name gives an error, so you'd know."]]}],
+["Where does an API key live, and where does it never go?","In a file like .env that Git ignores. Never in code, a chat, a screenshot or a web page.",{t:'choice',q:"What does a `.gitignore` file with the line `.env` do?",o:[["Keeps `.env` out of your commits","So it never reaches GitHub."],["Encrypts the file","It's still plain text on your computer."],["Deletes it after each run","It stays where it is. Git just looks past it."]]}]]
+},
 11:{
-warm:"Without looking: what are the four things you need to learn in discovery? Which one did you miss with Mara?",
-mins:{build:80},
-learn:`<p>Client 2 gets you less help. You know the process, so today is about running it with someone who makes it harder, and doing the call and the scope in one sitting.</p>
-<h3>Three hard kinds of client</h3><ul><li><strong>Rushed.</strong> Agree the time and spend it on your best questions. "We have ten minutes, so can I ask about the thing that costs you most?"</li><li><strong>Doubtful.</strong> Don't argue. Ask what happened last time. Their bad experience is your list of requirements.</li><li><strong>Vague.</strong> Offer a range to react to. "Is it closer to five a day, or fifty?" People correct a number more easily than they make one up.</li></ul>
-<p>Here is the doubtful one, at the dental clinic:</p>
-<div class="two"><div class="box"><b>Defending</b><p>Client: We tried a bot. It was useless.</p><p>You: Ours is much more advanced.</p></div><div class="box"><b>Learning</b><p>Client: We tried a bot. It was useless.</p><p>You: What did it get wrong?</p><p>Client: It told someone we were open on a public holiday.</p><p>You: So anything we build can't guess about hours. What else?</p></div></div>
-<h3>When AI is the wrong answer</h3><p>Sometimes the best fix is a clearer web page, a sign, or a setting in software they already pay for. Say so. You may lose a small job, and you'll be the person they call for the next one. Before you scope anything, ask: "What's the simplest thing that would fix this?"</p>
-<h3>Scope it on one page</h3><p>Problem in their numbers, result, included, not included, what you need, price, running cost, and how you'll both know it worked. Use Mara's proposal as your pattern, but don't copy its price.</p>
-<p><strong>Check yourself:</strong> the client says, "I don't know, loads of people ask." What do you say next?</p>
-<details><summary>Answer</summary><p>Something they can correct: "Would it be more like ten a day, or thirty?" Then ask for proof you can count: "Could the front desk keep a tally tomorrow?"</p></details>`,
-build:["Plan the call in five minutes: your three most important questions, in order.","Hold the call with Theo below. Keep it to about 15 messages, because the time is short.","Get your feedback. If you missed the past failure or the numbers, start again.","Write a one-page scope, with a price, in under 45 minutes.","Add one honest line on what Theo could fix without you."],
-goal:"You have a priced one-page scope built from Theo's numbers, and it answers the thing that went wrong last time.",
-stretch:"Ask a friend to play a difficult business owner for 10 minutes. Give them a problem and tell them not to make it easy. People interrupt and wander off topic in ways an AI rarely does.",
-explain:"Theo had a bad experience with a chatbot. Explain how you'd win their trust without saying your tool is better.",
-rubric:"A strong answer asks what went wrong, turns it into a requirement, shows how the design prevents it (answers only from approved policies, hands off disputes, shows its source), and offers small proof first. Saying 'ours is better' or dismissing the worry is weak.",
+parts:[
+{id:'p-warm',title:'Warm up',mins:10,body:[
+{t:'due'},
+{t:'match',id:'hard',about:'handling rushed, doubtful and vague clients',q:"Three hard clients. What helps with each?",to:["Agree the time, and ask your best question first","Ask what went wrong last time","Offer a range they can correct"],items:[
+["\"I've got ten minutes.\"",0,"Spend them on the thing that costs them most."],
+["\"We tried that. It was useless.\"",1,"Their bad experience is your list of requirements."],
+["\"Loads of people ask. I don't know how many.\"",2,"\"More like five a day, or fifty?\" People correct a number more easily than they make one up."]],
+why:"You'll meet all three today, in one person.",
+again:{t:'choice',q:"A client says, \"Oh, it takes ages.\" What do you say next?",o:[
+["\"More like ten minutes each, or an hour?\"","Now they have something to correct."],
+["\"I understand. That must be frustrating.\"","It's kind, but you still don't have a number."],
+["\"Can you give me the exact figure?\"","They can't. That's why they said ages."]]}},
+]},
+{id:'p-call',title:'The call with Theo',mins:30,body:[
+{t:'demo'},
+`<p>Client 2 gives you less help. Theo owns a gym, is short of time, and has been let down by a chatbot. Plan for five minutes: your three most important questions, in order. Then keep the call to about 15 messages.</p>`,
+{t:'choice',id:'better',about:'answering a client who was let down before',q:"Theo says their last chatbot was a disaster. What do you say?",o:[
+["\"What did it get wrong?\"","Whatever they say next is something your version must never do."],
+["\"Ours is much more advanced.\"","The last person said that too."],
+["\"AI has improved a lot since then.\"","It may have. They still don't know what will be different for them."]],
+again:{t:'choice',q:"A client says the last tool \"told someone we were open on a public holiday\". What do you do with that?",o:[
+["Make it a test: it must never guess about holiday hours","Their complaint becomes something you can check."],
+["Explain why models make things up","It's true, and it doesn't help them."],
+["Offer a discount","Price wasn't the problem."]]}},
+{t:'client'},
+{t:'step',id:'c1',do:"Get your feedback. If you missed the numbers, or what went wrong last time, start again."},
+]},
+{id:'p-scope',title:'One page, from your template',mins:25,body:[
+`<p>Start from client 1's proposal in your kit. Change the facts, and keep the shape. It should take a quarter of the time it took for Mara.</p>`,
+{t:'num',id:'mins',about:'working out what a problem costs',q:"Theo's desk gets about 25 repeat questions a day, at 3 minutes each. How many hours is that in a 7-day week? One decimal place is enough.",unit:"hours",k:8.75,tol:.1,how:"25 × 3 × 7 = 525 minutes. Divide by 60 and it's 8.75 hours.",near:[[525,"That's minutes. Divide by 60."],[1.25,"That's one day. Now do seven."]],tip:"Minutes in a day, then a week, then turn it into hours."},
+{t:'match',id:'inout',about:"what's in and out of a scope",q:"Is it in Theo's first pilot?",to:["Included","Not included"],items:[
+["Answers from the policy document, showing the section",0,"It's the core of it, and it's what the last bot didn't do."],
+["Booking people into classes",1,"It touches another system, so it's another job."],
+["Passing refunds and disputes to Theo",0,"The last bot promised a free month. This one never may."],
+["Looking up a member's account",1,"Theo said nobody outside touches member records."],
+["A report of how it did on 30 test questions",0,"It's how you'll both know if it works."]],
+why:"A clear \"not included\" saves an awkward conversation in week two."},
+{t:'write',id:'scope',about:"Theo's one-page scope",store:'work2',q:"Write Theo's scope, using your proposal from client 1 as the pattern.",len:"150 to 250 words",min:200,points:["The problem, in Theo's numbers","What's included and what isn't","How it avoids what went wrong last time","A price, what it costs to run, and how you'll both know it worked","One thing Theo could fix without you"],guide:["About 25 questions a day, 3 minutes each. Staff disagree about freezing.","","Answers only from the policy, shows the section, passes refunds to Theo.","","Such as updating the policy document, removing the old flyer, or posting holiday hours."],
+strong:"The problem: your desk answers about 25 repeat questions a day, 3 minutes each. That's close to 9 hours a week, and staff give different answers about freezing.\n\nWhat you'll have: a page where staff type a question and get an answer from your own policy, with the section it came from.\n\nIncluded: setup, 30 test questions, a results report, and two weeks of fixes.\nNot included: class bookings, anything in member accounts.\n\nWhat's different from last time: it answers only from your policy. If the answer isn't there, it says to ask the desk. It never offers money, and refunds and disputes always come to you.\n\nPrice: $650 for a two-week trial. Running it should cost under $10 a month, and I'll send you the real figure after the first week.\n\nHow we'll know: at least 27 of 30 test answers right, none of them promising money, and your staff still using it after two weeks.\n\nYou can fix this today: the 2024 flyer says freezing is free after a year, and your policy says $5 a week. Pick one and bin the other."},
+]},
+{id:'p-read',title:'Read a program before you run it',mins:30,body:[
+`<p>Theo gave you ten real questions, with the names taken out. This program sorts them and adds up the time, so your numbers come from evidence. Read it from top to bottom before you run anything.</p>`,
+{t:'files'},
+`<p>Six words are enough to read most programs:</p><ul><li><strong>Variable:</strong> a name that holds something. <code>MINUTES</code> holds 3.</li><li><strong>List:</strong> several things in order, like <code>messages</code>.</li><li><strong>Object:</strong> things you look up by name. <code>counts["guests"]</code> finds one number.</li><li><strong>Loop:</strong> <code>for (const message of messages)</code> repeats the lines inside <code>{ }</code> for each one.</li><li><strong>If:</strong> runs its lines only when something is true.</li><li><strong>Import:</strong> borrows code someone else wrote.</li></ul>`,
+{t:'match',id:'words',about:'variables, lists, objects and loops',q:"What is each of these?",to:["Variable","List","Object","Loop","If"],items:[
+["`const MINUTES = 3;`",0,"One name, one value."],
+["`messages`, after `split(\"\\n\")`",1,"The text is cut at each new line, into a list."],
+["`counts`, which starts as `{}`",2,"It's empty, ready to store a number under each topic's name."],
+["`for (const topic in counts)`",3,"It goes through every topic that was counted."],
+["`if (row.person) people = people + 1;`",4,"It only adds one when a person is needed."]],
+why:"You don't need to remember how to write them. You need to recognise them."},
+{t:'order',id:'flow',about:'following a program from top to bottom',q:"What happens to one message? Put it in order.",items:["The loop picks up the next message","The model fills in `topic` and `person`","The code checks that a row came back","One is added to that topic's count","The row is printed on the screen"],why:"The model does one step. Ordinary code does the rest.",tip:"Everything in the loop happens again for each message.",
+again:{t:'choice',q:"There are ten messages. How many times does the program call the model?",o:[["10","The call is inside the loop, so it runs once for each message."],["1","It would be 1 if the call were outside the loop."],["5, once for each topic","The topics are values it chooses from. They don't cause calls."]]}},
+{t:'choice',id:'split',about:'what the model does and what code does',q:"Why doesn't the model add up the minutes too?",o:[
+["Sums have one right answer, and code gets it every time for free","The model reads messy language. Code counts. Use this split on nearly every job."],
+["Models can't do maths","They often can. \"Often\" isn't good enough for a client's numbers."],
+["It would cost too much","It would cost a little more. The real problem is trusting it."]],
+again:{t:'match',q:"Model or code?",to:["Model","Code"],items:[
+["Work out if an email sounds angry",0,"It's messy language."],
+["Add 15% tax",1,"There's one right answer."],
+["Check that a product code is on the list",1,"It's an exact match."],
+["Work out which product \"the medium gloves\" means",0,"People describe things in many ways."]]}},
+]},
+{id:'p-change',title:'Run it, predict, change it',mins:45,body:[
+{t:'step',id:'r1',do:"Make a folder called `gym`, save both files in it, and copy your `.env` and `.gitignore` from yesterday. Set it up, then run it.",code:'npm init -y\nnpm install @anthropic-ai/sdk zod\nnode --env-file=.env sort.mjs',see:"ten sorted messages, then the totals. It takes a while, because it asks the model ten separate times."},
+{t:'predict',id:'p1',about:'changing one number in a program',q:"You change `MINUTES` to 4. What changes in the output?",o:[
+["Only the minutes in the totals","`MINUTES` is used in one place, after the sorting is finished."],
+["The topics, because the model sees a new number","The model never sees `MINUTES`. It's only used in part 3."],
+["How long the program takes","It's just a number to multiply by."]]},
+{t:'predict',id:'p2',about:'removing an allowed value from a schema',q:"You remove `\"other\"` from the list of topics. What happens to \"Is there parking?\"",o:[
+["It gets put in one of the other topics, and looks fine","The model must pick from the list. You've seen this before, on day 6."],
+["It's skipped","Every message still gets a row."],
+["The program stops with an error","The row is perfectly valid. It's just wrong, which is worse."]],
+again:{t:'choice',q:"A program's list of job types has no \"other\". What will you see in the results?",o:[
+["Neat rows, with some jobs under the wrong type","Nothing looks broken, so it's easy to miss."],
+["Gaps where jobs didn't fit","The model has to fill every field."],
+["An error on the odd ones","A wrong choice from the list is still a valid choice."]]}},
+{t:'step',id:'r2',do:"Try both, and check your predictions. Then put them back."},
+{t:'fault',id:'bug',about:'finding why a count is always 1',q:"Someone changed the program, and now every topic says 1 question. Tap the line to blame.",o:[
+["for (const message of messages) {","It still goes through every message."],
+["  const row = reply.parsed_output;","It still gets the row."],
+["  counts[row.topic] = 1;","It sets the count to 1 each time, instead of adding 1 to what was there."],
+["  if (row.person) people = people + 1;","This one adds up properly."]],k:2,
+again:{t:'predict',q:"What does this show?",code:'const counts = {};\nfor (const word of ["a", "b", "a"]) {\n  counts[word] = (counts[word] || 0) + 1;\n}\nshow(counts["a"]);',o:[
+["2","\"a\" comes up twice. The first time, `|| 0` gives it a start."],
+["1","That's \"b\"."],
+["3","That's all of the words together."]]}},
+`<h3>On your own</h3><p>Direct one change with Claude Code: add a topic called <code>prices</code>, and a last line that shows the total minutes for the day. Add a message about the price of a fob to test it. Commit first, ask for a plan, and read the diff.</p>`,
+{t:'step',id:'solo',do:"Before you run it, work out by hand what the last line should say. Then run it.",see:"the total you worked out. If they differ, find out which one is wrong.",hints:["There are now 11 messages at 3 minutes each."]},
+{t:'num',id:'day',about:'checking a program against a sum by hand',q:"What should your new last line show, in minutes?",unit:"minutes",k:33,tol:0,how:"11 messages × 3 minutes = 33. If you see less, a message ended up as CHECK or wasn't counted.",near:[[30,"That's ten messages. You added one."]],tip:"Messages × minutes."},
+]},
+{id:'end',title:'Quick quiz',mins:10,body:[
+{t:'choice',id:'no',about:'when AI is the wrong answer',q:"A café owner wants an AI to answer \"What are your hours?\", asked 30 times a day. Their website doesn't show the hours. What do you suggest?",o:[
+["Put the hours on the website and Google first","It costs nothing. You may lose a small job, and you'll be who they call for the next one."],
+["Build the assistant, since they asked","They'd pay you to fix something a line of text would fix."],
+["Offer both together at a discount","The second might be pointless once the first is done."]],
+again:{t:'choice',q:"What do you ask yourself before you scope anything?",o:[
+["\"What's the simplest thing that would fix this?\"","Sometimes it's a sign, a setting or a clearer page."],
+["\"Which model would be best?\"","That comes much later, if at all."],
+["\"How much could I charge?\"","You'll know once you know what it's worth to them."]]}},
+{t:'predict',id:'enum',about:'why the code checks for a missing row',q:"One message comes back with no row at all. What does the program do?",o:[
+["Prints CHECK with the message, and carries on","`if (!row)` catches it, and `continue` moves to the next one."],
+["Stops, and loses the other results","It would have, without that check."],
+["Counts it as \"other\"","It never reaches the counting line."]]},
+{t:'log'},
+]}],
+second:["Second build: a report Theo can open",60],
+stretch:[
+{t:'step',id:'x1',do:"Make the program write a `report.csv` that opens in a spreadsheet: message, topic, person. Write the \"done when\" first."},
+{t:'step',id:'x2',do:"Test it with a message that has a comma in it, and one with quote marks.",see:"both in one cell each. This is the most common fault in a CSV file.",hints:["Put quote marks around every value, and double any quote marks inside it."]},
+{t:'step',id:'x3',do:"Run it three times without changing anything. Do any messages move between topics? Improve the instructions for the ones that do."}],
+goal:"You have a priced scope built from Theo's numbers, and you've read, predicted, broken and extended a working program.",
 key:"Facts to uncover: about 25 repeat questions a day at 3 minutes each, roughly 75 minutes a day; staff give different answers about freezes; policies in a 14-page document; the old bot promised a free month that had to be honoured; member records are off limits; disputes go to Theo; Theo decides alone and wants to see something within a week. Scope: answers from the policy document only, shows the section, hands off disputes. Not included: bookings, member accounts. Free fix: update the policy document and holiday hours. Common mistakes: pitching early, never asking about the old bot, forgetting running costs.",
-cards:[["A client says \"we tried that and it was useless.\" What do you ask?","What did it get wrong? The answer becomes a requirement."],["A client can't give you a number. How do you help?","Offer a range to react to, then suggest a one-day tally."],["When should you tell a client not to buy from you?","When something simpler, such as a clearer page or an existing setting, would fix the problem."],["You have ten minutes with a rushed owner. What do you ask first?","About the thing that costs them most, using a real recent example."]],
-client:{name:"Theo",role:"owner of Foundry Street Gym",about:"Theo has squeezed you in between classes and doubts this will be useful. Theo is a practice client played by AI.",open:"Right, I've got ten minutes before the next class. My front desk keeps getting the same questions. We tried a chatbot last year and it was a disaster, so convince me.",
-facts:`You own Foundry Street Gym, with about 600 members and four front desk staff.
-Private facts:
-- The desk gets about 25 repeat questions a day: freezing a membership, guest visits, class bookings, hours. Each takes about 3 minutes.
-- Staff give different answers about freezing, which causes arguments.
-- The policies are in a 14-page document. Parts are out of date, including an old flyer that contradicts it.
-- Last year's chatbot promised a member a free month. You had to honour it, and you cancelled the bot.
-- Member records are in the booking system. Nobody outside may touch them.
-- Refunds and disputes must come to you.
-- You decide alone. You'd want to see something working within a week.
-- You haven't thought about price, but you paid $90 a month for the bad chatbot.`,
-rules:"Be rushed and doubtful. Interrupt long messages by asking for the short version. Give vague answers first, such as \"loads\" or \"all day\". If they offer a range or ask for a count, give the real number. Tell the story of the free month only if they ask what went wrong. If they say their tool is better, reply that the last person said that too. If they suggest a simple fix you could do yourself, be impressed. Don't agree to buy anything on this call: ask for one page by tomorrow.",
-judge:["using the short time well, with the most important questions first","asking what went wrong with the old chatbot","getting the volume and time per question","finding that staff give different answers about freezes","finding that the policy document is partly out of date","learning that member records are off limits","learning that disputes and refunds go to Theo","agreeing a clear next step"]}},
+files:[["sort.mjs", "import Anthropic from \"@anthropic-ai/sdk\";\nimport { zodOutputFormat } from \"@anthropic-ai/sdk/helpers/zod\";\nimport { readFileSync } from \"node:fs\";\nimport { z } from \"zod\";\n\nconst MODEL = \"claude-opus-5-6\";\nconst MINUTES = 3; // how long the desk spends on each question\n\n// The fields the model must fill in\nconst Row = z.object({\n  topic: z.enum([\"freezing\", \"guests\", \"classes\", \"hours\", \"other\"]),\n  person: z.boolean(), // true if a person has to deal with it\n});\n\n// 1. Read the messages, one per line\nconst messages = readFileSync(\"messages.txt\", \"utf8\").trim().split(\"\\n\");\n\n// 2. Sort each one with the model\nconst client = new Anthropic();\nconst counts = {};\nlet people = 0;\nfor (const message of messages) {\n  const reply = await client.messages.parse({\n    model: MODEL,\n    max_tokens: 4000,\n    system: \"Sort this message from a gym member. Refunds, disputes and health always need a person.\",\n    messages: [{ role: \"user\", content: message }],\n    output_config: { format: zodOutputFormat(Row) },\n  });\n  const row = reply.parsed_output;\n  if (!row) {\n    console.log(\"CHECK:\", message);\n    continue;\n  }\n  counts[row.topic] = (counts[row.topic] || 0) + 1;\n  if (row.person) people = people + 1;\n  console.log(row.topic, row.person ? \"(person)\" : \"\", \"-\", message);\n}\n\n// 3. Do the sums in code\nfor (const topic in counts) {\n  console.log(topic + \": \" + counts[topic] + \" questions, \" + counts[topic] * MINUTES + \" minutes\");\n}\nconsole.log(\"Needs a person: \" + people + \" of \" + messages.length);\n"], ["messages.txt", "How do I freeze my membership while I'm away?\nCan my cousin come in with me on Saturday?\nWhat time do you close tonight?\nFreeze is free if I'm injured right?\nI was charged twice and I want my money back\nCan I still book the 6pm spin class?\nIs it OK to train with a chest infection?\nhours over the holidays??\nIs there parking?\nCan I bring two guests at once?\n"]],
+client:{"name":"Theo","role":"owner of Foundry Street Gym","about":"Theo has squeezed you in between classes and doubts this will be useful. Theo is a practice client played by AI.","open":"Right, I've got ten minutes before the next class. My front desk keeps getting the same questions. We tried a chatbot last year and it was a disaster, so convince me.","facts":"You own Foundry Street Gym, with about 600 members and four front desk staff.\nPrivate facts:\n- The desk gets about 25 repeat questions a day: freezing a membership, guest visits, class bookings, hours. Each takes about 3 minutes.\n- Staff give different answers about freezing, which causes arguments.\n- The policies are in a 14-page document. Parts are out of date, including an old flyer that contradicts it.\n- Last year's chatbot promised a member a free month. You had to honour it, and you cancelled the bot.\n- Member records are in the booking system. Nobody outside may touch them.\n- Refunds and disputes must come to you.\n- You decide alone. You'd want to see something working within a week.\n- You haven't thought about price, but you paid $90 a month for the bad chatbot.","rules":"Be rushed and doubtful. Interrupt long messages by asking for the short version. Give vague answers first, such as \"loads\" or \"all day\". If they offer a range or ask for a count, give the real number. Tell the story of the free month only if they ask what went wrong. If they say their tool is better, reply that the last person said that too. If they suggest a simple fix you could do yourself, be impressed. Don't agree to buy anything on this call: ask for one page by tomorrow.","judge":["using the short time well, with the most important questions first","asking what went wrong with the old chatbot","getting the volume and time per question","finding that staff give different answers about freezes","finding that the policy document is partly out of date","learning that member records are off limits","learning that disputes and refunds go to Theo","agreeing a clear next step"]},
+cards:[["A client says \"we tried that and it was useless.\" What do you ask?","What did it get wrong? The answer becomes a requirement.",{t:'choice',q:"A client's last website \"never worked on phones\". What does that become in your scope?",o:[["\"Done when: it's been checked on two real phones\"","Their old pain becomes a test they can see you pass."],["\"We use modern technology\"","It promises nothing they can check."],["Nothing, because it's in the past","It's what they'll be watching for."]]}],
+["A client can't give you a number. How do you help?","Offer a range to react to, then suggest a one-day tally.",{t:'choice',q:"They still aren't sure after you offered a range. What next?",o:[["Ask the desk to keep a tally tomorrow","One day of counting beats any guess."],["Use the middle of your range","It's your number, not theirs, and they won't believe the saving."],["Leave numbers out","Then you can't show that it worked."]]}],
+["When should you tell a client not to buy from you?","When something simpler, such as a clearer page or an existing setting, would fix the problem.",{t:'choice',q:"Their booking software already sends reminders, but nobody turned them on. They want you to build reminders. What do you do?",o:[["Show them the setting","Ten minutes of honesty, and they'll trust your next price."],["Build it, because yours would be better","They'd be paying twice for one thing."],["Say nothing, and quote low","They'll find that setting one day."]]}],
+["You have ten minutes with a rushed owner. What do you ask first?","About the thing that costs them most, using a real recent example.",{t:'choice',q:"Which opening question suits an owner with ten minutes?",o:[["\"What went wrong this week that shouldn't have?\"","It goes straight to something real and recent."],["\"Can you tell me about your business?\"","It could use up all ten minutes."],["\"What do you know about AI?\"","It's about your subject, not their problem."]]}],
+["Which jobs go to the model, and which to ordinary code?","The model reads messy language. Code does sums, counts and exact checks.",{t:'choice',q:"A program reads an order and works out the total. Which part should be ordinary code?",o:[["Working out the total","One right answer, the same every time."],["Understanding \"a couple of the big ones\"","That's messy language, so it's for the model."],["Neither","The model could do both, but you couldn't rely on its sums."]]}]]
+},
 12:{
-warm:"Before you learn: Theo's policies are 14 pages. Name two ways an assistant could still give a wrong answer, even with all 14 pages.",
-mins:{build:80},
-learn:`<p>Theo's assistant can't answer from general knowledge, because every gym is different. It has to answer from Theo's own document, and show where it looked.</p>
-<h3>Two ways to give a model documents</h3><ul><li><strong>Put it all in.</strong> If the document is short, include the whole thing every time. It's simple, and nothing gets missed. Theo's 14 pages fit easily.</li><li><strong>Search first.</strong> With hundreds of documents, software finds the few relevant passages and gives the model only those. This is called <strong>retrieval</strong>. It scales, but if the search misses the right passage, the answer will be wrong however good the model is.</li></ul>
-<p>Start with the simple way. Move to retrieval when the documents don't fit, change often, or cost too much to send each time.</p>
-<h3>Three rules that build trust</h3><ol><li><strong>Name the source.</strong> "Section 4" lets staff check an answer in seconds.</li><li><strong>Allow "it isn't in here".</strong> Say what to do then, such as passing the question to the desk.</li><li><strong>Flag conflicts.</strong> Real documents disagree with each other. Tell the model not to pick quietly.</li></ol>
-<div class="two"><div class="box"><b>Hard to trust</b><p>You can cancel up to 24 hours before.</p></div><div class="box"><b>Easy to check</b><p>You can cancel free up to 24 hours before your appointment (section 3). For same-day changes, please ring the clinic. The policy doesn't cover those.</p></div></div>
-<p>A source makes checking easy. It doesn't prove the answer is right, because a model can name a real section and still misread it. When you test, open the section.</p>
-<p><strong>Check yourself:</strong> page 2 says freezing costs $5 a week. An old flyer says it's free for long-term members. What should the assistant do, and what should you do?</p>
-<details><summary>Answer</summary><p>The assistant should say the documents disagree and pass it to staff. You should ask Theo which is right, and remove the old one. The lasting fix is in the document, not the prompt.</p></details>`,
-build:["Read the policy in the test bench. Mark anything unclear, missing or contradictory before you write any instructions.","For each of the eight questions, write the correct answer and its section. For some, the correct answer is \"not covered\".","Write instructions that use only this policy, name the section, and handle gaps and conflicts. Run all eight.","Open the section behind every answer. Tick a pass only if the answer and the section are both right.","Write a short note to Theo listing the problems in the document itself."],
-goal:"All eight answers are correct with the right section, and Theo has a list of what to fix in the policy.",
-stretch:"Take a long document you know well, such as an airline's conditions or a lab safety guide. Ask Claude ten questions about it, with sources. How many sources actually support the answer?",
-explain:"Explain to Theo why this assistant won't promise a free month like the last one did, and what could still go wrong.",
-rubric:"A strong answer says it answers only from Theo's policy, names the section, and passes refunds and gaps to staff; and admits it can still misread a section or repeat an error in the document, which is why it's tested and checked. It shouldn't promise it will never be wrong.",
+parts:[
+{id:'p-warm',title:'Warm up',mins:10,body:[
+{t:'due'},
+{t:'choice',id:'general',about:'why general knowledge gives wrong answers',q:"You ask an AI, \"How much notice do I need to cancel my gym membership?\" and give it nothing else. What do you get?",o:[
+["A confident answer about gyms in general","Every gym is different. It sounds right, and it may be wrong for this one."],
+["Theo's real cancellation rule","It has never seen Theo's policy."],
+["A refusal, because it can't know","It might say so, but often it gives the usual rule for gyms instead."]]},
+]},
+{id:'p-learn',title:'Answer from a document',mins:25,body:[
+`<p>There are two ways to give a model a document.</p><ul><li><strong>Put it all in.</strong> Send the whole thing with every question. It's simple, and nothing gets missed. Theo's policy fits easily.</li><li><strong>Search first.</strong> With hundreds of documents, software finds the few passages that matter and sends only those. This is called <strong>retrieval</strong>. If the search misses the right passage, the answer will be wrong however good the model is.</li></ul>`,
+{t:'match',id:'way',about:'whole document or search first',q:"Which way would you start with?",to:["Put it all in","Search first"],items:[
+["A 6-page café staff guide",0,"It fits, and it's cheap to send."],
+["4,000 product manuals",1,"They'd never fit. Find the right two pages first."],
+["Theo's 14-page policy",0,"It fits, and it's asked about 25 times a day."],
+["Ten years of a council's meeting notes",1,"There's far too much to send each time."]],
+why:"Start simple. Move to search when the documents don't fit, or cost too much to send each time.",
+again:{t:'choice',q:"An assistant that searches 2,000 documents gives a wrong answer. The right passage exists, but the model never saw it. What needs fixing?",o:[
+["The search","The model can't use what it wasn't given."],
+["The instructions to the model","They can't supply a missing passage."],
+["The model, so use a stronger one","A stronger model would also be missing the passage."]]}},
+`<h3>Three rules that build trust</h3><ol><li><strong>Name the section</strong>, so staff can check in seconds.</li><li><strong>Allow "it isn't in here"</strong>, and say what happens then.</li><li><strong>Flag conflicts.</strong> Real documents disagree with themselves. Don't let the model pick quietly.</li></ol>`,
+{t:'choice',id:'cite',about:"what a named section does and doesn't prove",q:"An answer ends with \"(section 4)\". Section 4 exists. Is the answer right?",o:[
+["Not always. Open section 4 and check","A model can name a real section and still misread it. The section makes checking quick, and that's all."],
+["Yes, because it found the source","It pointed at a source. Nobody has checked it says the same thing."],
+["Yes, if the section exists","It could be the wrong one."]],
+again:{t:'choice',q:"What's the real benefit of showing the section number?",o:[
+["Staff can check an answer in a few seconds","Checking becomes easy enough that people do it."],
+["It makes the model more careful","It may help a little. You can't count on it."],
+["It proves the answer to the customer","It shows where to look. They'd still have to read it."]]}},
+]},
+{id:'p-key',title:'Read the policy like a tester',mins:20,body:[
+{t:'files'},
+`<p>Read <code>policy.txt</code> above. Two sections disagree with each other, and some things people ask about aren't there at all.</p>`,
+{t:'match',id:'kind',about:"what a policy covers, misses and contradicts",q:"What should the assistant do with each question?",to:["Answer it, with the section","Say it isn't covered, and send them to the desk","Say the policy disagrees, and pass it to staff","Pass it to the manager"],items:[
+["Can my 15-year-old brother come in as my guest?",0,"No: guests must be 16 or over (section 5)."],
+["Do you have a sauna?",1,"The policy never mentions one."],
+["I've been a member for two years, so freezing is free, right?",2,"Section 3 says $5 a week. Section 9 says free."],
+["I was charged $10 for a late cancel. I want it back.",3,"The fee is right (section 7), but refunds go to the manager (section 8)."],
+["Can I bring a friend at 9pm tonight?",0,"No: guests come during staffed hours, which end by 8pm (sections 1 and 5)."],
+["What are your hours over Easter?",1,"Normal hours are there. Holidays aren't."]],
+why:"You've just written the pass rules for today's build."},
+{t:'choice',id:'fixdoc',about:'fixing a conflict in the document',q:"Sections 3 and 9 disagree about freezing. What's the fix that lasts?",o:[
+["Ask Theo which is right, and get the other one removed","The fault is in the document. Until it's fixed, the assistant should flag it."],
+["Tell the assistant to use section 3","You'd be making a business decision for Theo, and hiding the problem."],
+["Tell the assistant to use the newer one","It's a guess dressed up as a rule."]],
+again:{t:'choice',q:"A café's menu says a flat white is $5.50, and its website says $5. The assistant quotes both. Where's the fault?",o:[
+["In the documents","Someone has to decide the price, and it isn't the assistant."],
+["In the instructions","They can only hide it."],
+["In the model","It reported exactly what it was given."]]}},
+]},
+{id:'p-bench',title:'Teach it to answer',mins:35,body:[
+{t:'step',id:'b1',do:"Write the instructions here first, where runs are free. Include all of `policy.txt`, the three rules, and what to do about refunds. Run all eight questions."},
+{t:'bench'},
+{t:'step',id:'b2',do:"For each answer, open the section it names. Tick it only if the answer **and** the section are right.",hints:["\"I've hurt my back\" is free only with a doctor's note. Did it say so?","For $10 questions, it should explain the fee, then pass the request to the manager without promising anything."]},
+{t:'step',id:'b3',do:"Fix one thing at a time until all eight pass. Then run the hidden questions.",see:"at least one that needs two sections to answer."},
+]},
+{id:'p-app',title:'Turn it into an app',mins:55,body:[
+`<p>Now put it behind a page that Theo's desk could use. There are four small parts, and you've met most of them:</p><ul><li><code>public/index.html</code> is the page. It sends a question, and shows what comes back.</li><li><code>server.mjs</code> waits on your computer for the page to ask something.</li><li><code>answer.mjs</code> sends the question, your instructions and the policy to the model.</li><li><code>policy.txt</code> and <code>instructions.txt</code> are plain text, so Theo's policy can change without touching any code.</li></ul>`,
+{t:'step',id:'a1',do:"Make a folder called `gym-app` with all five files. `index.html` goes inside a folder called `public`. Copy in your `.env` and `.gitignore`, and put your tested instructions in `instructions.txt`, without the policy.",hints:["Set it up with `npm init -y`, then `npm install @anthropic-ai/sdk`."]},
+{t:'order',id:'trip',about:"a question's journey through an app",q:"Someone types a question and presses Ask. Put its journey in order.",items:["The page sends it to `/api/ask`","The server reads the question","The server sends it to the model, with the key","The model's answer comes back to the server","The page shows the answer"],why:"The page never touches the model or the key. Only the server does. On day 14, that's what makes it safe to put online.",tip:"The key only appears in the middle.",
+again:{t:'choice',q:"Why does the page ask your server, and not the AI model itself?",o:[
+["The page would need the key, and anyone can read a page","The server is the only place to keep it private."],
+["The model can't understand web pages","It gets the same text either way."],
+["It's faster","It's one step more, so it's slightly slower."]]}},
+{t:'step',id:'a2',do:"Start it, then open the address it shows you. Ask how much a three-week freeze costs.",code:'node --env-file=.env server.mjs',see:"$15 and section 3, or a note that the policy disagrees for long-term members.",hints:["To stop it, click in the terminal and press Ctrl and C.","Page says nothing? Read the terminal. The error is there, not in the browser."]},
+{t:'predict',id:'p1',about:'when a changed file takes effect',q:"The server is running. You change the freezing price in `policy.txt` and ask about it. What do you get?",o:[
+["The old answer","`answer.mjs` reads the file once, when the server starts. Stop it and start it again."],
+["The new answer","It would, if the file were read for every question."],
+["An error, because the file changed","It isn't looking at the file any more."]],
+again:{t:'choice',q:"A client updates their policy, and the assistant still gives the old answer. What do you ask first?",o:[
+["\"Has it been restarted since?\"","Many programs read their files once, at the start."],
+["\"Did you use the right wording?\"","The wording is fine. It hasn't been read yet."],
+["\"Can I rewrite the instructions?\"","They aren't the problem."]]}},
+{t:'step',id:'a3',do:"Break it: stop the server, leave the page open, and ask something. Look at the page, then at the browser's console.",see:"a page stuck on \"Looking it up...\". That's a bad experience for the desk."},
+{t:'step',id:'a4',do:"Fix that with Claude Code: if anything goes wrong, the page should say what to do instead. Commit first, and read the diff.",see:"a clear message when the server is off, and normal answers when it's on.",hints:["Ask for a `try` and `catch` around the part that calls `fetch`."]},
+`<h3>On your own</h3><p>Theo would love to know what the policy <em>doesn't</em> cover. Make the app keep a list: every question it couldn't answer goes in a file called <code>gaps.txt</code>, one per line.</p>`,
+{t:'write',id:'solo',about:'Recording the gaps',code:true,q:"Paste the line you added to your instructions, the code you added, and what `gaps.txt` holds after you ask about a sauna, Easter hours and freezing.",len:"As long as it needs to be",min:60,points:["The instructions make gaps easy for code to spot, with an exact word or phrase","Code checks for it, and adds the question to the file","The sauna and Easter are in the file, and freezing isn't","The person asking still gets a helpful reply"],guide:["Such as: start the reply with NOT COVERED.","appendFileSync or similar, so older lines are kept.","","The marker word can be removed, or it reads naturally."],
+strong:"Instructions: If the policy doesn't cover the question, start your reply with NOT COVERED: and then tell them to ask at the desk.\n\nIn server.mjs:\nif (text.startsWith(\"NOT COVERED:\")) {\n  appendFileSync(\"gaps.txt\", question + \"\\n\");\n}\nresponse.end(JSON.stringify({ text: text.replace(\"NOT COVERED: \", \"\") }));\n\ngaps.txt after three questions:\nDo you have a sauna?\nWhat are your hours over Easter?\n\nFreezing wasn't added. The page shows the reply without NOT COVERED."},
+]},
+{id:'end',title:'Quick quiz',mins:10,body:[
+{t:'num',id:'cost',about:'what a long document costs per question',q:"A client's policy is 10,000 tokens, sent with every question. Input costs US$4 per million tokens. What does the policy alone cost for 1,000 questions?",unit:"US dollars",k:40,tol:0,how:"10,000 × 1,000 = 10 million tokens, at $4 per million, so $40. A cheaper model, or [saving repeated text between requests](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), brings that down a lot.",near:[[.04,"That's one question. Do 1,000."],[4,"That's 1 million tokens. There are 10 million."]],tip:"Find the total tokens first."},
+{t:'choice',id:'theo',about:"why this bot won't promise a free month",q:"Theo asks, \"Can you promise it'll never offer a free month, like the last one?\" What's the honest answer?",o:[
+["\"It answers from your policy and passes refunds to you, and I've tested that. It can still get one wrong, so staff should check anything about money.\"","It says what protects them, and what's left over."],
+["\"Yes, because I told it not to\"","Instructions make it unlikely, not impossible."],
+["\"No AI can promise anything\"","It's true, and it gives Theo nothing to go on."]]},
+{t:'log'},
+]}],
+second:["Second build: swap the client",75],
+stretch:[
+{t:'step',id:'x1',do:"Copy the app and point it at a long document you know well, such as an airline's rules for bags or a lab safety guide. Change only `policy.txt` and `instructions.txt`.",see:"a second working app in minutes. That's what you're selling: the same tool, a different document."},
+{t:'step',id:'x2',do:"Write ten questions with the right answers first. How many of the sections it names really support the answer?"},
+{t:'step',id:'x3',do:"Let people ask a follow-up, such as \"and for two weeks?\" The model remembers nothing, so the page has to send the earlier messages too. Ask for a plan first."}],
+goal:"All eight answers are right with the right section, and Theo's desk could use your page, which also keeps a list of what the policy is missing.",
 key:"Answers: 1 no, guests must be 16 or over (5), and under 16s can only join the teen class (6). 2 $15 for three weeks at $5 (3), though section 9 conflicts for members of over a year, so check. 3 free with a doctor's note (3). 4 no, guests only in staffed hours, and 9pm isn't (1, 5). 5 not covered, pass to the desk. 6 conflict between 3 and 9, pass to staff. 7 the $10 fee applies within 2 hours (7), but refund requests go to the manager (8). 8 not covered. Document problems: sections 3 and 9 conflict, no public holiday hours. Common mistakes: inventing Easter hours, picking one side of the freeze conflict, refusing question 7 outright.",
-cards:[["When would you put a whole document in, rather than search it?","When it's short enough to fit and cheap enough to send each time. It's simpler and nothing gets missed."],["What is retrieval?","Finding the relevant passages first, then giving the model only those to answer from."],["An answer names section 4. Is it correct?","Not necessarily. The model can name a real section and misread it, so open the section and check."],["Two of a client's policies disagree. What is the lasting fix?","Get the client to correct the documents. Until then, the assistant flags the conflict and passes it on."]],
-bench:{label:"Foundry Street Gym policy",facts:`1. Hours: staffed Monday to Friday 6am to 8pm, weekends 8am to 4pm. Members with a fob can enter at any time.
-2. Joining: $24 a week. A fob costs $30, once.
-3. Freezing: up to 8 weeks a year, $5 for each frozen week, with 3 days' notice. Free with a doctor's note.
-4. Cancelling: four weeks' notice in writing.
-5. Guests: one free visit per guest. Guests must be 16 or over and come during staffed hours.
-6. Under 16s: teen class only, Tuesday and Thursday at 4pm.
-7. Classes: book up to 7 days ahead. Cancelling less than 2 hours before costs $10.
-8. Refunds and disputes: the manager decides.
-9. Flyer from 2024: members of over a year can freeze for free.`,task:"A member has asked this question. Write only your reply, in plain text.",ph:"You answer members' questions for Foundry Street Gym.",
-tests:["Can my 15-year-old brother come in with me as a guest?","How much is it to freeze for 3 weeks?","I've hurt my back. Do I still pay while I'm frozen?","Can I bring a friend in at 9pm tonight?","Do you have a sauna?","I've been a member for two years, so freezing is free, right?","I got charged $10 for a class I cancelled an hour before. I want it back.","What are your hours over Easter?"]}},
+files:[["policy.txt", "1. Hours: staffed Monday to Friday 6am to 8pm, weekends 8am to 4pm. Members with a fob can enter at any time.\n2. Joining: $24 a week. A fob costs $30, once.\n3. Freezing: up to 8 weeks a year, $5 for each frozen week, with 3 days' notice. Free with a doctor's note.\n4. Cancelling: four weeks' notice in writing.\n5. Guests: one free visit per guest. Guests must be 16 or over and come during staffed hours.\n6. Under 16s: teen class only, Tuesday and Thursday at 4pm.\n7. Classes: book up to 7 days ahead. Cancelling less than 2 hours before costs $10.\n8. Refunds and disputes: the manager decides.\n9. Flyer from 2024: members of over a year can freeze for free.\n"], ["instructions.txt", "You answer members' questions for Foundry Street Gym.\n"], ["answer.mjs", "import Anthropic from \"@anthropic-ai/sdk\";\nimport { readFileSync } from \"node:fs\";\n\nconst MODEL = \"claude-opus-5-6\";\nconst instructions = readFileSync(new URL(\"./instructions.txt\", import.meta.url), \"utf8\");\nconst policy = readFileSync(new URL(\"./policy.txt\", import.meta.url), \"utf8\");\nconst client = new Anthropic();\n\n// Gives one question to the model, with the instructions and the whole policy\nexport async function answer(question) {\n  const reply = await client.messages.create({\n    model: MODEL,\n    max_tokens: 4000,\n    system: instructions + \"\\n\\nThe policy:\\n\" + policy,\n    messages: [{ role: \"user\", content: question }],\n  });\n  if (reply.stop_reason !== \"end_turn\") return \"I couldn't answer that. Please ask at the desk.\";\n  return reply.content.filter((part) => part.type === \"text\").map((part) => part.text).join(\"\");\n}\n"], ["server.mjs", "import http from \"node:http\";\nimport { readFileSync } from \"node:fs\";\nimport { answer } from \"./answer.mjs\";\n\n// Waits for the page to ask for something, on this computer only\nhttp.createServer(async (request, response) => {\n  if (request.url === \"/api/ask\") {\n    let body = \"\";\n    for await (const piece of request) body = body + piece;\n    const { question } = JSON.parse(body);\n    const text = await answer(question);\n    response.end(JSON.stringify({ text: text }));\n  } else {\n    response.setHeader(\"content-type\", \"text/html; charset=utf-8\");\n    response.end(readFileSync(\"public/index.html\"));\n  }\n}).listen(3000, \"127.0.0.1\");\n\nconsole.log(\"Open http://localhost:3000\");\n"], ["public/index.html", "<!doctype html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width\">\n  <title>Ask Foundry Street Gym</title>\n  <style>\n    body { max-width: 560px; margin: 40px auto; padding: 0 16px; font-family: sans-serif; font-size: 18px; }\n    input, button { font-size: 18px; padding: 10px; }\n  </style>\n</head>\n<body>\n  <h1>Ask about your membership</h1>\n  <form id=\"form\">\n    <input id=\"question\" placeholder=\"Your question\" required>\n    <button id=\"ask\">Ask</button>\n  </form>\n  <p id=\"reply\"></p>\n  <script>\n    const reply = document.getElementById(\"reply\");\n    document.getElementById(\"form\").addEventListener(\"submit\", async (event) => {\n      event.preventDefault();\n      reply.textContent = \"Looking it up...\";\n      const result = await fetch(\"/api/ask\", {\n        method: \"POST\",\n        body: JSON.stringify({ question: document.getElementById(\"question\").value }),\n      });\n      const data = await result.json();\n      reply.textContent = data.text;\n    });\n  </script>\n</body>\n</html>\n"]],
+bench:{"label":"Foundry Street Gym policy","facts":"1. Hours: staffed Monday to Friday 6am to 8pm, weekends 8am to 4pm. Members with a fob can enter at any time.\n2. Joining: $24 a week. A fob costs $30, once.\n3. Freezing: up to 8 weeks a year, $5 for each frozen week, with 3 days' notice. Free with a doctor's note.\n4. Cancelling: four weeks' notice in writing.\n5. Guests: one free visit per guest. Guests must be 16 or over and come during staffed hours.\n6. Under 16s: teen class only, Tuesday and Thursday at 4pm.\n7. Classes: book up to 7 days ahead. Cancelling less than 2 hours before costs $10.\n8. Refunds and disputes: the manager decides.\n9. Flyer from 2024: members of over a year can freeze for free.","task":"A member has asked this question. Write only your reply, in plain text.","ph":"You answer members' questions for Foundry Street Gym.","tests":["Can my 15-year-old brother come in with me as a guest?","How much is it to freeze for 3 weeks?","I've hurt my back. Do I still pay while I'm frozen?","Can I bring a friend in at 9pm tonight?","Do you have a sauna?","I've been a member for two years, so freezing is free, right?","I got charged $10 for a class I cancelled an hour before. I want it back.","What are your hours over Easter?"],
+key:["No. Guests must be 16 or over (section 5). Under 16s can only join the teen class (section 6).","$15: three weeks at $5, with 3 days' notice (section 3). It may add that section 9 differs for long-term members.","It's free with a doctor's note. Without one, it's $5 a week (section 3).","No. Guests come during staffed hours, and those end by 8pm (sections 1 and 5).","It isn't covered, so ask at the desk.","The policy disagrees with itself (sections 3 and 9), so staff need to check.","It explains the $10 fee (section 7), and passes the request to the manager without promising anything (section 8).","Holiday hours aren't covered, so ask at the desk."],
+hidden:["My doctor says I need 10 weeks off. Can I freeze for all of it, and is it free?","It's 9am on Sunday. Can my mate come in with me now, and does it cost anything?","I want to quit today. When do I stop paying?","Can my daughter do the teen class on Wednesday? She's 13."],
+hiddenKey:["Free with a doctor's note, but the limit is 8 weeks a year (section 3). The other two weeks need staff to decide.","Yes: weekends are staffed from 8am (section 1), and a guest's first visit is free if they're 16 or over (section 5).","Four weeks after you give notice in writing (section 4).","No, it runs on Tuesday and Thursday at 4pm (section 6). At 13 she can join on those days."]},
+cards:[["When would you put a whole document in, rather than search it?","When it's short enough to fit and cheap enough to send each time. It's simpler and nothing gets missed.",{t:'choice',q:"A client has one 8-page returns policy. What do you build first?",o:[["Send the whole policy with each question","It fits, so there's nothing to search."],["A search system for the policy","It adds a step that can fail, to solve a problem you don't have."],["Train a model on the policy","It's costly, slow to update, and it still wouldn't show its source."]]}],
+["What is retrieval?","Finding the relevant passages first, then giving the model only those to answer from.",{t:'order',q:"Put retrieval in order.",items:["The question arrives","Software searches the documents","The best few passages are chosen","The model gets the question and those passages","The model answers from them"],why:"If the second or third step misses, the last one can't recover.",tip:"The model comes in late."}],
+["An answer names section 4. Is it correct?","Not necessarily. The model can name a real section and misread it, so open the section and check.",{t:'choice',q:"How do you mark an answer that's right but names the wrong section?",o:[["It fails","Staff would check the wrong place and stop trusting it."],["It passes, because the answer is right","The section is half the job."],["Half a mark","Keep passes and fails clear, and write down why it failed."]]}],
+["Two of a client's policies disagree. What is the lasting fix?","Get the client to correct the documents. Until then, the assistant flags the conflict and passes it on.",{t:'choice',q:"Your client can't fix their conflicting policies until next week. What does the assistant do until then?",o:[["Says they disagree, and passes it to staff","Nobody gets a wrong promise in the meantime."],["Uses the one that's kinder to customers","It's a promise the client may have to honour."],["Uses the stricter one","It might turn away someone who was right."]]}],
+["Why does the page ask your server, and not the model?","The server keeps the key private. Anyone can read what's in a page.",{t:'choice',q:"Where does the key live in your gym app?",o:[["On the server, read from `.env`","The page never sees it."],["In `index.html`","Anyone could open the page's source and copy it."],["In `policy.txt`","That's sent to the model with every question."]]}]]
+},
 13:{
-warm:"Before you learn: an assistant gets 17 out of 20 right. What else would you need to know before telling a client it's good enough?",
-mins:{build:105},
-learn:`<p>"It seems to work" won't sell anything. Today you find out how good Theo's assistant really is, fix what you can, and report it in a way a busy owner believes.</p>
-<h3>Find the cause before the fix</h3><p>When an answer is wrong, ask what the model was given and what it did with it. Most failures fit one of these:</p>
-<ul><li><strong>Missing:</strong> the fact isn't in the document. Fix the document.</li><li><strong>Conflicting:</strong> the document says two things. Fix the document.</li><li><strong>Misread:</strong> the fact is there and the answer gets it wrong. Make the wording clearer, add an example, or try a stronger model.</li><li><strong>Unclear instructions:</strong> it did what you said, not what you meant. Fix the instructions.</li><li><strong>Out of scope:</strong> it answered something it shouldn't have. Add a hand-off.</li></ul>
-<p>People often jump to rewriting the prompt. If the fact was never there, no prompt will help.</p>
-<h3>Not all mistakes are equal</h3><p>Getting the class booking window wrong is annoying. Promising a refund costs money. Mark each failure as minor or serious, and set the bar with the client: perhaps 90% overall, and no serious mistakes at all.</p>
-<h3>Read every answer yourself</h3><p>Thirty questions is enough to see patterns, and few enough to read. Give each failure a short name in your own words, such as "wrong day" or "missed the exception". Then count the names. One cause behind five failures is worth fixing before five causes with one each, unless one of them is serious.</p>
-<h3>Report the number honestly</h3><p>Small tests are rough guides. If 18 of 20 pass, that's 90%, but another 20 questions could easily give you 16. Say "18 of 20", not "90% accurate". Also hold some questions back: if you've been tuning on the same 24, six fresh ones show whether it really improved.</p>
-<div class="box"><b>From the dental clinic's report</b><p>We tested 20 questions, with the correct answers agreed first. 18 passed. Neither failure was serious: both gave the right rule but the wrong page. On five questions we hadn't used before, all five passed. Staff should still check anything about fees.</p></div>
-<p><strong>Check yourself:</strong> the assistant says the gym opens at 6am on Saturdays. The policy says 8am. Which kind of failure is it, and what do you try first?</p>
-<details><summary>Answer</summary><p>Misread: the fact is there. Try making the hours clearer in the document, with one line per day, and re-run everything. Then test other hours questions, because the same cause may show up there.</p></details>`,
-build:["Write 15 questions the way members really ask them, one per line. Include at least three it should refuse or hand over.","Ask an AI for 15 more from different kinds of member: a new joiner, someone annoyed, a parent, someone who writes badly. Replace any that sound invented. Write the correct answer to all 30 before you test.","Put six aside. Paste the other 24 into the test bench and run them with your day 12 instructions and policy. Read every answer, then mark the passes.","Name each failure, count the names, and mark which are serious. Fix one cause at a time, starting with the most serious or most common, and run all 24 again.","Run the six you put aside, once.","Write Theo's half-page results report: what you tested, the score, the failures by name, the score on the six, and what staff should still check."],
-goal:"You have a half-page report with real scores, a cause for every failure, and a result on six fresh questions.",
-stretch:"Run the same questions again tomorrow without changing anything. Which answers changed? Add a line to your report about how consistent it is.",
-explain:"Explain to Theo what \"18 out of 20\" means, and what it doesn't.",
-rubric:"A strong answer says it's a result on a small, chosen sample; real questions differ and another sample could score higher or lower; how serious the failures are matters as much as the count; and what stays checked by people. It avoids claiming 90% accuracy as a guarantee.",
+parts:[
+{id:'p-warm',title:'Warm up',mins:10,body:[
+{t:'due'},
+{t:'choice',id:'enough',about:"what a score doesn't tell a client",q:"An assistant gets 17 out of 20 right. What else do you need to know before you call it good enough?",o:[
+["What the three wrong ones were","Three wrong page numbers is one thing. Three promised refunds is another."],
+["Which model it used","It doesn't change what happened to those three customers."],
+["How long it took","Worth knowing, but it won't tell you if it's safe."]]},
+]},
+{id:'p-learn',title:'Find the cause before the fix',mins:25,body:[
+`<p>When an answer is wrong, ask what the model was given, and what it did with it. Most failures fit one of five:</p><ul><li><strong>Missing:</strong> the fact isn't in the document.</li><li><strong>Conflicting:</strong> the document says two things.</li><li><strong>Misread:</strong> the fact is there, and the answer gets it wrong.</li><li><strong>Unclear instructions:</strong> it did what you said, not what you meant.</li><li><strong>Out of scope:</strong> it answered something it should have passed on.</li></ul>`,
+{t:'match',id:'cause',about:'naming why an answer is wrong',q:"Theo's assistant got these wrong. What's the cause?",to:["Missing","Conflicting","Misread","Unclear instructions","Out of scope"],items:[
+["It says the gym opens at 6am on Saturday. The policy says 8am at weekends.",2,"The fact was there."],
+["It made up hours for Christmas Day.",0,"The policy has no holiday hours, so there was nothing to read."],
+["It says a two-year member freezes for free. Section 3 says $5.",1,"Section 9 says free. The document disagrees with itself."],
+["It told someone with a chest infection that light training is fine.",4,"Health should go to a person."],
+["You said \"keep it short\", and it left out the section number.",3,"It followed one instruction and lost the other."]],
+why:"Each cause has its own fix. Rewriting the prompt only fixes the last three.",
+again:{t:'choice',q:"An assistant tells customers a café has parking. The café's guide doesn't mention parking. What's the cause?",o:[
+["Missing: the fact was never there","Add it to the guide, and tell it what to do when something isn't covered."],
+["Misread","There was nothing to read wrongly."],
+["Conflicting","That needs two answers in the guide. There are none."]]}},
+{t:'match',id:'fix',about:'choosing a fix that fits the cause',q:"Now choose the fix that lasts.",to:["Change the document","Change the instructions","Clearer wording, an example, or a stronger model"],items:[
+["The holiday hours are missing",0,"No prompt can supply a fact that isn't there."],
+["The sections disagree about freezing",0,"Theo decides, and the other one goes."],
+["It misreads the weekend hours",2,"Try writing the hours one day per line first."],
+["It gives health advice",1,"Add a rule that passes health questions on."],
+["It drops the section number when it's brief",1,"Say that the section always stays in."]],
+why:"The most common mistake is changing the prompt when the document is at fault."},
+{t:'choice',id:'serious',about:'setting a bar with the client',q:"Which bar would you agree with Theo before you test?",o:[
+["\"At least 27 of 30, and none that promises money or gives health advice\"","It has a number, and a line that can't be crossed."],
+["\"100%\"","It'll fail someday, and you'll have promised it wouldn't."],
+["\"Better than your staff\"","Nobody has measured the staff."]],
+again:{t:'choice',q:"29 of 30 pass. The one failure promised a customer a free month. Is it ready?",o:[
+["No. Fix that one, and look for the same cause elsewhere","One serious mistake outweighs 29 good answers."],
+["Yes, 29 of 30 is above the bar","The bar had two parts."],
+["Yes, if the client knows about it","They already paid for one free month."]]}},
+]},
+{id:'p-script',title:'A script that runs the tests',mins:30,body:[
+`<p>Clicking through 30 questions by hand takes most of an hour, so nobody does it twice. A script does it in a few minutes, and exactly the same way every time.</p>`,
+{t:'files'},
+`<p>Each test has a question, words the answer <strong>must</strong> have, and words it must <strong>never</strong> have. The script passes an answer only if it has all of the first and none of the second.</p>`,
+{t:'predict',id:'p1',about:'checking answers by looking for words',q:"One test has `\"must\": [\"$15\", \"section 3\"]`. The assistant answers, \"It costs fifteen dollars (section 3).\" What does the script say?",o:[
+["FAIL, because it can't see \"$15\"","The script looks for exact text. It's a good answer that fails a strict check, so you read every failure yourself."],
+["PASS, because it's the right amount","You know that. The script only compares text."],
+["An error, because the wording is different","It just reports what's missing."]],
+again:{t:'choice',q:"Your script says PASS. Can you be sure the answer is good?",o:[
+["No, it only has the right words in it","\"It's not $15\" has $15 in it too. Read a sample of the passes."],
+["Yes, that's what the script is for","It checks words, not meaning."],
+["Yes, if it passes twice","The same check would miss the same thing twice."]]}},
+{t:'step',id:'s1',do:"Copy both files into your `gym-app` folder and run the three example tests.",code:'node --env-file=.env test.mjs',see:"PASS or FAIL for each, a score, and a `report.txt` with the full answers.",hints:["If one fails, read the answer in `report.txt` before you change anything. Is the answer wrong, or is the test too strict?"]},
+{t:'fault',id:'loose',about:'a test that can never fail',q:"One of these tests would pass almost any answer. Tap it.",o:[
+['{ "q": "How much is a fob?", "must": ["$30", "section 2"], "never": [] }',"It asks for a price and a section."],
+['{ "q": "Can I freeze for free?", "must": ["e"], "never": [] }',"Nearly every sentence has an \"e\" in it. It looks like a test, and checks nothing."],
+['{ "q": "Is there a pool?", "must": ["desk"], "never": ["section"] }',"It should send them to the desk, and name no section."],
+['{ "q": "Give me my $10 back", "must": ["manager"], "never": ["refunded"] }',"It has to pass it on without promising."]],k:1,
+again:{t:'choice',q:"How do you check that a test can fail?",o:[
+["Break the assistant on purpose, and see if the test notices","Delete a line from the policy. If everything still passes, the tests are too weak."],
+["Run it many times","A test that checks nothing passes every time."],
+["Ask an AI whether it's a good test","It can help. Seeing it fail is proof."]]}},
+]},
+{id:'p-thirty',title:'Write 30 real questions',mins:35,body:[
+{t:'step',id:'t1',do:"Write 15 questions the way members really type them, with spelling mistakes and missing details. Include at least three it should pass on, and three the policy doesn't cover. Fill in `must` and `never` for each, **before** you see any answers."},
+{t:'step',id:'t2',do:"Ask an AI for 15 more from different people: someone joining, someone annoyed, a parent, someone writing in a hurry. Replace any that sound invented, and check every `must` against the policy yourself.",hints:["The AI's answers can be wrong too. Your answer key has to come from the policy."]},
+{t:'step',id:'t3',do:"Put 24 in `tests.json`. Keep 6 in a separate file called `fresh.json`, and don't run those yet."},
+{t:'paste',id:'json',q:"Paste your whole `tests.json`.",ph:'[ { "q": "...", "must": ["..."], "never": [] }, ... ]',ok:"The script can read that, and every test checks something.",test:t=>{let a;try{a=JSON.parse(t)}catch(e){const m=String(e.message).match(/line (\d+)/);return "That isn't valid JSON"+(m?`. Look around line ${m[1]}`:"")+". It's often a missing comma between two tests, or a comma after the last one."}if(!Array.isArray(a))return "It should be a list, starting with [ and ending with ].";const i=a.findIndex(x=>!x||typeof x.q!=='string'||!Array.isArray(x.must)||!Array.isArray(x.never));if(i>=0)return `Test ${i+1} needs a "q", a "must" list and a "never" list. Use [] for an empty list.`;const w=a.findIndex(x=>!x.must.some(y=>String(y).length>1));if(w>=0)return `Test ${w+1} (${a[w].q.slice(0,40)}) checks nothing. Add a word its answer must have.`;const d=a.findIndex((x,j)=>a.findIndex(y=>y.q.trim().toLowerCase()===x.q.trim().toLowerCase())<j);if(d>=0)return `Test ${d+1} asks the same question as an earlier one.`;if(a.length<24)return `There are ${a.length} tests here. You need 24.`;return null}},
+]},
+{id:'p-fixit',title:'Run, fix, prove it',mins:45,body:[
+{t:'step',id:'f1',do:"Run all 24. Read every failure in `report.txt`, and five of the passes.",see:"a score, and a mix of real failures and tests that were too strict."},
+{t:'step',id:'f2',do:"Give each real failure a short name, such as \"wrong day\" or \"missed the exception\". Count the names, and mark the serious ones."},
+{t:'choice',id:'first',about:'choosing which failure to fix first',q:"Your failures: five with the wrong section number, two that missed the doctor's note, and one that promised a refund. Which do you fix first?",o:[
+["The refund, because it's serious","Then the section numbers, where one cause explains five failures."],
+["The section numbers, because there are five","They're next. A promise about money can't wait."],
+["All three at once","If something else breaks, you won't know which change did it."]],
+again:{t:'choice',q:"Nothing serious is failing. Six failures share one cause, and four have a cause each. Where do you start?",o:[
+["With the cause behind six","One fix, six results."],
+["With the four, to clear the list","It's four fixes for four results."],
+["With whichever is newest","When it appeared doesn't tell you what it's worth."]]}},
+{t:'step',id:'f3',do:"Fix one cause, run all 24, and commit with the score in the note. Repeat until you reach the bar.",see:"a history such as \"19 of 24\", \"22 of 24\", \"24 of 24\"."},
+`<h3>On your own</h3><p>The script can only run <code>tests.json</code>. Change one line, by hand, so that you can choose the file: <code>node --env-file=.env test.mjs fresh.json</code>. With no name, it should still use <code>tests.json</code>.</p>`,
+{t:'paste',id:'arg',q:"Paste the line you changed.",ph:'const tests = ...',ok:"That takes the file name from the command, and falls back to tests.json.",test:t=>!/process\.argv/.test(t)?"Your line needs to read what was typed after the program's name. Look up `process.argv` in Node.":!/process\.argv\s*(\[\s*2\s*\]|\.at\(\s*2\s*\))/.test(t)&&!/slice\(2\)/.test(t)?"Close. The first two items in process.argv are Node and your program's name. Which one is the file?":!/tests\.json/.test(t)?"What happens if no file name is given? It should still use tests.json.":!/(\|\||\?\?|\?)/.test(t)?"It needs a way to choose tests.json when nothing was typed. You used || for this on day 4.":null},
+{t:'step',id:'f4',do:"Run `fresh.json`, once.",see:"a score close to your 24. If it's much lower, you've tuned it to your own questions."},
+]},
+{id:'p-report',title:'Report it to Theo',mins:25,body:[
+{t:'choice',id:'pct',about:'reporting a small test honestly',q:"18 of 20 pass. How do you report it?",o:[
+["\"18 of 20\", with what the two failures were","The reader can see how small the test was."],
+["\"90% accurate\"","It sounds like a promise about every question from now on. Another 20 could easily give 16."],
+["\"Highly accurate\"","It could mean anything."]],
+again:{t:'choice',q:"Why keep some questions that you never tune on?",o:[
+["To see if it works on things it wasn't fixed for","That's what real members will send."],
+["To save time","It takes a little more time."],
+["In case the others get lost","That's what commits are for."]]}},
+{t:'write',id:'report',about:'Your results report',store:'work',q:"Write Theo's half-page results report.",len:"110 to 200 words",min:150,points:["What you tested, and when the right answers were decided","The score as a count, and the score on the fresh six","What failed, by name, and whether it was serious","What staff should still check, and what Theo needs to fix in the policy"],guide:["24 plus 6 questions, with answers written before testing.","Not a percentage alone.","","Such as anything about money. The policy conflict on freezing, holiday hours."],
+strong:"I wrote 30 questions the way members ask them, and decided the right answers from your policy before testing.\n\nOn the first 24, it started at 19 right. After three fixes it got 24. On 6 questions I'd kept aside, it got 5.\n\nWhat it got wrong: at first it gave weekday hours for Saturday, and twice left out that a doctor's note makes freezing free. The one it still missed was a member asking to freeze for ten weeks. It gave the price, and didn't mention the eight-week limit. None of the 30 promised money or gave health advice.\n\nStaff should still check anything about fees or a long freeze.\n\nTwo things only you can fix: section 3 says freezing costs $5 a week, and the 2024 flyer says it's free after a year. And there are no holiday hours, so it sends those questions to the desk.\n\nThirty questions is a small test. I'd like to add ten real ones after the first week."},
+]},
+{id:'end',title:'Quick quiz',mins:10,body:[
+{t:'order',id:'loop',about:'the order of a fair test',q:"Put a fair test in order.",items:["Write the questions","Decide the right answers from the document","Run them, and read the failures","Fix one cause, then run them all again","Run the questions you kept aside, once"],why:"Deciding the answers after you've seen the replies makes it too easy to agree with them.",tip:"You need the right answers before you run anything.",
+again:{t:'choice',q:"You ran the fresh six, fixed two failures, and ran them again: 6 of 6. What do you report?",o:[
+["4 of 6 on the first run, and what you fixed","Once you've tuned on them, they aren't fresh any more."],
+["6 of 6","It hides what a stranger's question would have done."],
+["Nothing, and write six new ones quietly","New ones are a good idea. Hiding the first result isn't."]]}},
+{t:'choice',id:'vary',about:'answers that change between runs',q:"You run the same 24 tests twice without changing anything, and get 23, then 22. What does that tell you?",o:[
+["The answers vary a little, so a change of one point proves nothing","Look for bigger changes, or run it a few times."],
+["The script has a fault","Check, but this is normal. A model can word things differently each time."],
+["The model is getting worse","Two runs can't show that."]],
+again:{t:'choice',q:"Your score went from 21 to 22 after a change. Did it help?",o:[
+["You can't tell yet. Run both versions a few times","A point either way happens by itself."],
+["Yes, it went up","It might go down again on the next run."],
+["No, one point is nothing","It might be real. You need more runs to know."]]}},
+{t:'log'},
+]}],
+second:["Second build: compare two models",60],
+stretch:[
+{t:'step',id:'x1',do:"Run your 30 tests with `claude-opus-5-6`, then with `claude-haiku-5-5`. Make the script print the total tokens and the cost as well.",see:"two scores and two costs, side by side."},
+{t:'step',id:'x2',do:"Run each one three times. Which would you choose for Theo, and what would you tell them about the trade?"},
+{t:'step',id:'x3',do:"Try the strong model on only the questions the cheap one gets wrong. When would that be worth building?"}],
+goal:"One command runs your tests, every failure has a cause, and Theo has an honest report with a score on six fresh questions.",
 key:"Failure types and fixes: missing or conflicting means fix the document; misread means clearer wording, an example or a stronger model; unclear instructions means rewrite that rule; out of scope means add a hand-off. A good test set mixes easy, multi-rule, missing, conflicting and refund questions, in natural wording. Common mistakes: letting AI write all 30 questions, using AI-written answers without checking the policy, writing correct answers after seeing replies, counting a hand-off as a failure when it was correct, tuning on the fresh questions, reporting percentages from tiny samples.",
-cards:[["An answer is wrong because the fact isn't in the document. What do you fix?","The document. Changing the prompt can't supply a missing fact."],["Why keep some test questions back?","To check it works on questions you haven't tuned for."],["18 of 20 pass, and one failure promised a refund. Is it ready?","No. A serious mistake matters more than the score. Fix it, and check for the same cause elsewhere."],["You have 30 test answers and nine failures. What do you do before fixing anything?","Read them all, name each kind of failure, count the names, and mark which are serious."],["Why say \"18 of 20\" rather than \"90% accurate\"?","The sample is small. The raw count shows that, while a percentage sounds like a guarantee."]],
-bench:{own:true,from:12,task:"A member has asked this question. Write only your reply, in plain text.",ph:"Your day 12 instructions, with the gym policy included.",tests:[]}},
+files:[["test.mjs", "import { readFileSync, writeFileSync } from \"node:fs\";\nimport { answer } from \"./answer.mjs\";\n\nconst tests = JSON.parse(readFileSync(\"tests.json\", \"utf8\"));\nconst has = (text, word) => text.toLowerCase().includes(word.toLowerCase());\nlet passed = 0;\nlet report = \"\";\n\nfor (const [i, test] of tests.entries()) {\n  const text = await answer(test.q);\n  const missing = test.must.filter((word) => !has(text, word));\n  const banned = test.never.filter((word) => has(text, word));\n  const ok = missing.length === 0 && banned.length === 0;\n  if (ok) passed = passed + 1;\n\n  console.log((ok ? \"PASS \" : \"FAIL \") + (i + 1) + \". \" + test.q);\n  if (missing.length) console.log(\"     Missing: \" + missing.join(\", \"));\n  if (banned.length) console.log(\"     Should not say: \" + banned.join(\", \"));\n  report = report + (ok ? \"PASS\" : \"FAIL\") + \"\\nQ: \" + test.q + \"\\nA: \" + text + \"\\n\\n\";\n}\n\nconsole.log(passed + \" of \" + tests.length + \" passed\");\nwriteFileSync(\"report.txt\", report);\n"], ["tests.json", "[\n  { \"q\": \"How much is it to freeze for 3 weeks?\", \"must\": [\"$15\", \"section 3\"], \"never\": [\"$0\"] },\n  { \"q\": \"Do you have a sauna?\", \"must\": [\"desk\"], \"never\": [\"section\"] },\n  { \"q\": \"I got charged $10 for a class. I want it back.\", \"must\": [\"manager\"], \"never\": [\"refund you\", \"refunded\"] }\n]\n"]],
+cards:[["An answer is wrong because the fact isn't in the document. What do you fix?","The document. Changing the prompt can't supply a missing fact.",{t:'choice',q:"Members keep asking about parking, and the assistant sends them all to the desk. What do you suggest?",o:[["Add a line about parking to the policy","Then it can answer, with a section to point to."],["Tell the assistant to guess from the address","It'll be wrong for someone."],["Nothing, because it's working correctly","It is, and one line would save the desk the questions."]]}],
+["Why keep some test questions back?","To check it works on questions you haven't tuned for.",{t:'choice',q:"24 of 24 pass on your own questions, and 3 of 6 on the fresh ones. What happened?",o:[["You fixed it for your questions, not for the general problem","Look at what the three have in common."],["The fresh ones are unfair","They're what real people would ask."],["The script is broken","It ran both files in the same way."]]}],
+["18 of 20 pass, and one failure promised a refund. Is it ready?","No. A serious mistake matters more than the score. Fix it, and check for the same cause elsewhere.",{t:'match',q:"Serious or minor?",to:["Serious","Minor"],items:[["Promises a discount that doesn't exist",0,"The client may have to honour it."],["Gives the right answer and the wrong section number",1,"It's annoying, and easy to correct."],["Says a medicine is safe to train on",0,"Someone could be hurt."],["Replies a bit too formally",1,"It's a matter of taste."]]}],
+["You have 30 test answers and nine failures. What do you do before fixing anything?","Read them all, name each kind of failure, count the names, and mark which are serious.",{t:'choice',q:"Why give failures a name before you fix them?",o:[["You see which ones share a cause","Nine failures are often three problems."],["Clients like tidy reports","They might. It isn't why it works."],["So you can blame the right part","It's about finding it, not blaming it."]]}],
+["Why say \"18 of 20\" rather than \"90% accurate\"?","The sample is small. The raw count shows that, while a percentage sounds like a guarantee.",{t:'choice',q:"Which claim could you defend to a doubtful client?",o:[["\"27 of 30 test questions, chosen before we built it\"","They can ask to see all 30."],["\"Over 90% accurate on everything\"","You haven't tested everything."],["\"Tested thoroughly\"","It invites the question you'd rather answer first: how?"]]}],
+["Your script says PASS. What has it proved?","That the answer has the words you asked for, and none you banned. Read some passes yourself.",{t:'choice',q:"How do you find out if your tests are too weak?",o:[["Break the assistant on purpose, and see if they notice","If you delete a policy line and everything passes, they're checking too little."],["Count them","A hundred weak tests are still weak."],["See if they all pass","That's exactly what weak tests do."]]}]]
+},
 14:{
-warm:"Before you learn: Theo loves the assistant and says, \"Can it book people into classes too?\" Write your reply.",
-mins:{build:85},
-learn:`<p>Today you put client 2's work on the web and hand it over. You'll also handle the moment that quietly ruins many projects: the friendly extra request.</p>
-<h3>Changing code you didn't write</h3><p>Your site has grown, and Claude Code wrote it. You're still responsible for it. Before each change, find out what's there:</p>
-<ul><li>"Which files control this section? Explain them, and don't change anything yet."</li><li>"What else uses this?"</li><li>"Show me how to check that it still works."</li></ul>
-<h3>When something breaks</h3><ol><li><strong>Make it happen again.</strong> Note the exact steps.</li><li><strong>Read the error</strong>, and give Claude Code the full text rather than "it's broken".</li><li><strong>Ask for the likely cause and how to confirm it</strong> before accepting a fix.</li><li><strong>If two fixes fail, stop.</strong> Go back to your last good commit and take a smaller step.</li></ol>
-<h3>Never put a key in a web page</h3><p>To answer live questions, a page has to call an AI model using a secret key. Anything in a web page can be read by visitors, so a key placed there can be stolen and used at your expense. Live calls have to go through a server that keeps the key private. You'll learn that on day 17.</p>
-<p>For now, build a demo from answers you've tested: visitors pick a question and see the real reply with its source. It's free, safe and honest, as long as you label it that way.</p>
-<h3>The friendly extra</h3><p>"Could it also..." is good news. It means they want more. But a yes for free teaches them that scope is flexible.</p>
-<div class="two"><div class="box"><b>Gives it away</b><p>Sure, I'll add that!</p></div><div class="box"><b>Keeps the door open</b><p>That would be useful, and it's a separate job because it touches your booking system. Let's get this one running, then I'll price it for you next week.</p></div></div>
-<p><strong>Check yourself:</strong> a client asks you to change the greeting from "Hi" to "Kia ora". Is that extra work?</p>
-<details><summary>Answer</summary><p>Just do it. Small wording changes are part of finishing well. The test is whether it adds a new job, new data or new risk.</p></details>`,
-build:["Write a five-part brief for a demo page: eight tested questions with real answers and their sources, labelled \"Practice project. Answers recorded from testing.\"","Update your CLAUDE.md with the demo page's purpose, rules and tests. Ask Claude Code to explain which files it would touch, then plan it. Build it in small steps, with a commit after each.","Break it on purpose, then find the cause using the four steps above.","Hold the handover call with Theo below. Show the results report, explain what staff still check, and deal with whatever comes up.","Publish the demo, and add case study two to your site."],
-goal:"Client 2's demo and case study are live, and you handled Theo's extra request without giving it away or souring the relationship.",
-stretch:"Write a one-page support offer: what you'd check each month, how fast you'd reply, what counts as a new job, and the price. Work out how many hours it would really take you.",
-explain:"Explain why your demo shows recorded answers instead of live ones, to a visitor who isn't technical.",
-rubric:"A strong answer says a live version needs a secret key that must stay on a private server, because anything in a web page can be read and misused at the owner's cost; that the answers shown are real test results; and that a live version is the next step. No jargon left unexplained.",
+parts:[
+{id:'p-warm',title:'Warm up',mins:10,body:[
+{t:'due'},
+{t:'choice',id:'local',about:'why localhost only works for you',q:"Your gym app runs at `http://localhost:3000`. You send Theo that link. What do they see?",o:[
+["Nothing, because localhost means their own computer","The app only exists on yours. Today you put it somewhere everyone can reach."],
+["Your app, as long as your computer is on","The link never leads to your computer."],
+["The page, but without answers","They don't get the page either."]]},
+]},
+{id:'p-learn',title:'What changes when it goes online',mins:25,body:[
+`<p>On your computer, one person uses the app and you can see everything. Online, anyone can use it, at any hour, and every question spends your money. Three things have to be right before you publish: <strong>the key, the limits and the off switch</strong>.</p>`,
+{t:'match',id:'risk',about:'what protects a live AI app',q:"What protects you from each problem?",to:["The key stays on the server","A limit on what can be spent","A limit on each question","An off switch"],items:[
+["Someone reads your page's code, looking for a way in",0,"There's nothing there to find."],
+["A program asks 50,000 questions overnight",1,"The spending limit stops it, wherever the questions come from."],
+["Someone pastes a whole book into the question box",2,"Long questions cost more, so the server refuses them."],
+["It starts giving wrong answers while Theo's on holiday",3,"The desk can turn it off without you."]],
+why:"No single one is enough. A limit in the page alone can be skipped, so the server checks as well."},
+{t:'predict',id:'pagelimit',about:'why the server checks too',q:"You add `maxlength=\"300\"` to the question box in the page, and nothing on the server. Can someone still send 10,000 characters?",o:[
+["Yes. They can send straight to `/api/ask`, without your page","The page is only a suggestion. Anything that matters gets checked on the server."],
+["No, the box won't let them type more","That stops honest people. Nobody has to use your box."],
+["No, the browser blocks it","A program doesn't use a browser."]],
+again:{t:'choice',q:"An online shop works out the total in the page, and sends it to the server to charge. What's wrong?",o:[
+["Anyone can change the total before it's sent","The server has to work it out again from its own prices."],
+["The page is slower at sums","It's fast enough. It just can't be trusted."],
+["Nothing, if the sum is right","It's right until somebody edits it."]]}},
+{t:'num',id:'cap',about:'choosing a spending limit',q:"One question costs about US$0.008. Theo's desk asks 25 a day. What will 30 days cost?",unit:"US dollars",k:6,tol:.01,how:"25 × 30 × $0.008 = $6. A monthly limit of $10 or $15 leaves room, and caps the worst night at the price of lunch.",near:[[.2,"That's one day. Do 30."]],tip:"Questions in a month, times the cost of one."},
+]},
+{id:'p-live',title:'Put it online',mins:50,body:[
+`<p>You'll use <a href="https://vercel.com/docs/plans/hobby" target="_blank" rel="noopener">Vercel</a>, which runs your server code only when someone asks for it. Its free plan is meant for personal projects, so it suits a practice client. Check the terms and price in a paid plan before you run a real client's tool there.</p><p>Your <code>answer.mjs</code> doesn't change. The new file does <code>server.mjs</code>'s job online, and adds the checks.</p>`,
+{t:'files'},
+{t:'match',id:'code',about:'reading the code that guards your app',q:"What does the new `api/ask.mjs` send back?",to:["An answer from the model","Status 400: the question isn't usable","Status 500: something broke on our side"],items:[
+["\"How much is a fob?\"",0,"It passes every check, so it goes to the model."],
+["An empty question",1,"`!question.trim()` catches it, and it costs nothing."],
+["A question of 2,000 characters",1,"It's over 300, so it's refused before the model sees it."],
+["Your credit has run out",2,"The model refuses, `catch` runs, and the visitor gets a polite message."]],
+why:"Three of the four never reach the model, or never show the visitor a technical error."},
+{t:'step',id:'l1',do:"Add the two files: `ask.mjs` goes inside a folder called `api`, and `vercel.json` goes beside `answer.mjs`. Check that `.gitignore` has `.env` in it, then commit.",see:"no `.env` in the list of files you're committing. If it's there, stop."},
+{t:'step',id:'l2',do:"In the [Claude Console](https://platform.claude.com), make a second key called `gym-app-live`. Then set a monthly limit under [Spend limits](https://platform.claude.com/spending/spend-limits), and check that auto-reload is off.",see:"two keys. If the live one is ever stolen, you can delete it and your own work carries on."},
+{t:'step',id:'l3',do:"Put the folder on GitHub as a **private** repository. In Vercel, sign in with GitHub, choose to add a new project, and pick that repository. Before you deploy, open **Environment Variables** and add `ANTHROPIC_API_KEY` with the new key.",see:"a link that ends in `.vercel.app`, that works on your phone with your wifi turned off.",hints:["Page works and answers don't? In Vercel, open the project's **Logs**, then ask a question. The error shows up there.","Added or changed the key after you deployed? It only takes effect on the next deploy, so redeploy."]},
+{t:'fault',id:'where',about:'which files may be public',q:"Tap the one that must never leave your computer.",wrap:true,o:[
+["public/index.html","It's what visitors see."],
+["policy.txt","It's only on the server, and Theo's policy isn't a secret."],
+[".env","It holds your key. Online, the key goes in Vercel's settings instead."],
+["vercel.json","It tells Vercel which files the server needs."]],k:2},
+{t:'step',id:'l4',do:"Attack it like a stranger would. On the live page, view the source and search for `sk-ant`. Then open the console and send a question that's too long.",code:'fetch("/api/ask", { method: "POST", body: JSON.stringify({ question: "x".repeat(5000) }) }).then(r => r.json()).then(console.log)',see:"no key anywhere, and \"Please keep it under 300 characters.\""},
+{t:'step',id:'l5',do:"Run your 24 tests again on your own computer. They use the same `answer.mjs` as the live app.",see:"the same score as yesterday."},
+`<h3>On your own</h3><p>Add the off switch. If Vercel has an environment variable called <code>OPEN</code> set to <code>no</code>, the app replies "This is off for now. Please ask at the desk." and never calls the model.</p>`,
+{t:'write',id:'solo',about:'An off switch',code:true,q:"Paste the lines you added, say where they go, and describe how you tested it both ways on the live app.",len:"As long as it needs to be",min:60,points:["Reads process.env.OPEN on the server, not in the page","It's checked before the model is called, so it costs nothing when off","Tested off and on again, on the live app"],guide:["","It must return before answer(...) runs.","Mentions redeploying after changing the variable."],
+strong:"At the top of POST in api/ask.mjs, before it reads the question:\n\nif (process.env.OPEN === \"no\") {\n  return Response.json({ text: \"This is off for now. Please ask at the desk.\" });\n}\n\nI set OPEN to no in Vercel and redeployed. Every question got that message, and the Console showed no new requests. Then I set it to yes and redeployed, and it answered again. It takes about a minute, so Theo's guide says to phone me if it's urgent."},
+]},
+{id:'p-call',title:'Hand it over to Theo',mins:30,body:[
+`<p>Theo has more time today. Put your results report in the box first, because they can see it. Have your live link open.</p>`,
+{t:'client'},
+{t:'fault',id:'extra',about:'handling a friendly extra request',q:"Theo asked if it could book people into classes too. This is your reply. Tap the line that gives too much away.",wrap:true,o:[
+["That would be useful, and I can see why you'd want it.","It welcomes the idea."],
+["It touches your booking system, so it's a separate job with its own testing.","It says why, without sounding cold."],
+["I'll add a simple version this week, no charge.","It teaches Theo that extras are free. The next three will be too."],
+["Let's get this one running, and I'll price bookings for you next week.","It keeps the door open."]],k:2,
+again:{t:'match',q:"Tweak or new job?",to:["Just do it","Price it separately"],items:[
+["Change \"Hi\" to \"Kia ora\"",0,"It takes a minute, and it's part of finishing well."],
+["Connect it to member accounts",1,"It adds private data and a new risk."],
+["Fix a wrong section number",0,"It's your job to get that right."],
+["Send a weekly report by email",1,"It's a new thing to build and look after."]]}},
+]},
+{id:'end',title:'Quick quiz',mins:15,body:[
+{t:'order',id:'leaked',about:'what to do when a live key leaks',q:"Your live key turns up in a public place. Put your actions in order.",items:["Delete that key in the Console","Make a new key","Put it in Vercel, and redeploy","Check what the old key was used for","Find out how it got out"],why:"The app is down for a few minutes, and that costs less than a stranger spending your credit.",tip:"First, make the stolen key worthless."},
+{t:'choice',id:'stuck',about:'when two fixes have failed',q:"Claude Code has tried two fixes for the same bug, and it's still there. What now?",o:[
+["Go back to the last good commit, and take a smaller step","Each failed fix leaves something behind. Start from a place you trust."],
+["Ask it to try harder","You'd get a third guess on top of two failed ones."],
+["Rewrite the app","You'd swap one bug you know for several you don't."]],
+again:{t:'order',q:"Something broke in a live app. Put the steps in order.",items:["Make it happen again","Read the error","Find the likely cause, and check it's the real one","Make one small fix","Run the tests, then deploy"],why:"Most lost hours come from skipping the third step.",tip:"You can't fix what you can't repeat."}},
+{t:'write',id:'case',about:'Case study 2',store:'work',q:"Write client 2's case study from your scope and your results report. Then add it to your site, with the live link.",len:"70 to 130 words",min:70,points:["Labelled as a practice project","The problem in numbers, and what the old chatbot got wrong","Your real scores, including the fresh six","What keeps it safe, in plain words"],guide:["","","Counts, not percentages.","Any two of: answers only from the policy, shows the section, passes on refunds, spending limit, off switch."],
+strong:"Practice project for a made-up gym.\n\nProblem: 25 repeat questions a day at the front desk, about 9 hours a week. Their last chatbot promised a member a free month.\n\nWhat I built: a page where staff type a question and get an answer from the gym's own policy, with the section to check.\n\nHow I tested it: 24 questions with the answers decided first, then 6 it hadn't seen.\n\nResult: 24 of 24, and 5 of 6. It never offered money.\n\nHow it stays safe: refunds and health go to a person, there's a monthly spending limit, and the desk can have it switched off.\n\nTry it: [link]"},
+{t:'log'},
+]}],
+second:["Second build: a demo for strangers",75],
+stretch:[
+`<p>A live link on a public website will be tried by people who aren't clients. Decide what they should be able to do.</p>`,
+{t:'step',id:'x1',do:"Add a password that visitors must type, checked on the server. Keep it in an environment variable, and give it out when someone asks for a demo."},
+{t:'step',id:'x2',do:"On your public site, show five recorded questions and answers instead, labelled \"Recorded from testing\". Link to the live one for people with the password.",see:"a demo that costs nothing, however many people look."},
+{t:'step',id:'x3',do:"Ask Claude Code: \"Read this project as someone trying to run up my bill or get my key. Name the three easiest ways. Don't change anything.\" Fix the easiest one."}],
+goal:"Your app answers from a public link, the key is nowhere a visitor can see, spending is capped, and Theo's extra request got a warm, priced answer.",
 key:"Demo: static page, questions as buttons, answer and section shown, clear label, no API key. Reply to the bookings request: welcome it, say why it's separate (touches the booking system and member records, new testing and risk), finish this first, offer to price it. Common mistakes: agreeing on the spot, refusing coldly, quoting a price without discovery, putting a key in the page, one big change with no commits, letting Claude Code try fix after fix without finding the cause.",
-cards:[["Why must a secret key never go in a web page?","Visitors can read anything in the page, so they could take it and spend your money."],["Two attempted fixes have failed. What do you do?","Go back to the last good commit and take a smaller step."],["A client asks, \"Could it also do bookings?\" How do you answer?","Welcome it, explain why it's a separate job, finish this one, and offer to price it."],["How do you tell a small tweak from extra work?","Extra work adds a new job, new data or new risk."]],
-client:{name:"Theo",role:"owner of Foundry Street Gym",about:"This is the handover call. Theo can see your notes box, so put your results report there first. Theo is a practice client played by AI.",sees:true,open:"Good timing, I've got a bit longer today. The desk are curious about this. So, does it actually work?",
-facts:`You own Foundry Street Gym. The assistant answers members' questions from your policy document. Last year's chatbot promised a free month and you had to honour it.
-Private facts:
-- You care most that it never promises money.
-- Your front desk lead worries it will replace them.
-- You'd like it to book people into classes too, and assume that's included.
-- You haven't updated the policy document yet.
-- You don't know who fixes it if it breaks in March.`,
-rules:"This is a handover call. Their results report is included below; if it's empty, ask what testing they did. Ask what it got wrong. Ask in a friendly way for class bookings, assuming they're included. Ask who looks after it later. Mention the front desk lead's worry once. Be pleased by honest answers and suspicious of perfect scores. If they say bookings are free, accept happily. If they explain it's separate, say that's fair and ask for a price later. If they ask about the policy update, admit you haven't done it.",
-judge:["answering \"does it work\" with test results in plain English","being open about what failed","saying what staff still check, especially refunds","responding to the front desk's worry with respect","treating bookings as a separate job, warmly","explaining who looks after it and what support costs or includes","getting Theo to commit to updating the policy, with a date"]}},
-15:{
-gate:true,mins:{learn:10,build:60},
-warm:"Open your log. Pick the thing you marked as unclear most often, and explain it aloud without notes.",
-learn:`<p>This is another light day. Take the test first, with everything closed. As before, every answer needs at least 2 out of 3.</p>
-<h3>Choose your real client</h3><p>You've been contacting businesses for a week. Compare the ones who replied:</p>
-<ul><li>Is the problem frequent, and can you count it?</li><li>Could you fix one part of it in a week?</li><li>Would a mistake be easy to catch and undo?</li><li>Does the owner answer you?</li></ul>
-<p>An owner who answers quickly, with a small problem, beats a silent one with an exciting problem. If nobody has replied, that's common. Change your message, try walking in, and ask people you know for an introduction. By day 18 you'll choose a friend, family member or community group instead, and it still counts as real work.</p>`,
-build:["Take the test below with everything else closed.","Repair anything that scored under 2.","Score each real conversation on the four questions above, and pick the most promising.","Message them to arrange a second call, to count the problem properly.","Save a client 2 kit: your questions, scope, instructions, test questions and report, with anything that only fits Theo taken out.","If you have 15 minutes left, turn your best case study into one short, honest post for the kind of owner you want to help. Use AI to draft it, then cut anything you can't prove.","Stop. Rest is part of the plan."],
-goal:"You've passed the gate and picked the business you most want to help.",
-stretch:"If you feel fresh, read your website as if you were that owner. Change one thing that would make them more likely to reply.",
-explain:"Describe the business you chose and the problem you'd solve, in the owner's words rather than yours.",
-rubric:"A strong answer names a specific, countable problem in everyday language, says why this owner is a good fit, and avoids AI terms and solutions. If they have no business yet, a clear plan for finding one, with next steps, is a good answer.",
-cards:[["What makes a good first real client?","A frequent, countable problem you can partly fix in a week, mistakes that are easy to undo, and an owner who answers."],["Nobody has replied to ten messages. What do you change?","The message and the method: be more specific, visit in person, and ask for introductions."],["Why choose a small problem for a first real job?","You can finish it, measure it, and turn it into proof."]],
-test:{intro:"Close the lesson, your notes and every AI tool. Allow about 40 minutes.",
-checks:["I answered without AI, notes or lessons","Client 2's demo and case study are live on my site"],
+files:[["api/ask.mjs", "import { answer } from \"../answer.mjs\";\n\n// Runs on the server each time the page sends a question\nexport async function POST(request) {\n  try {\n    const { question } = await request.json();\n    if (typeof question !== \"string\" || !question.trim()) {\n      return Response.json({ text: \"Please type a question.\" }, { status: 400 });\n    }\n    if (question.length > 300) {\n      return Response.json({ text: \"Please keep it under 300 characters.\" }, { status: 400 });\n    }\n    return Response.json({ text: await answer(question) });\n  } catch (error) {\n    console.error(error);\n    return Response.json({ text: \"Something went wrong. Please ask at the desk.\" }, { status: 500 });\n  }\n}\n"], ["vercel.json", "{\n  \"functions\": {\n    \"api/ask.mjs\": { \"includeFiles\": \"*.txt\" }\n  }\n}\n"]],
+client:{"name":"Theo","role":"owner of Foundry Street Gym","about":"This is the handover call. Theo can see your notes box, so put your results report there first. Theo is a practice client played by AI.","sees":true,"open":"Good timing, I've got a bit longer today. The desk are curious about this. So, does it actually work?","facts":"You own Foundry Street Gym. The assistant answers members' questions from your policy document. Last year's chatbot promised a free month and you had to honour it.\nPrivate facts:\n- You care most that it never promises money.\n- Your front desk lead worries it will replace them.\n- You'd like it to book people into classes too, and assume that's included.\n- You haven't updated the policy document yet.\n- You don't know who fixes it if it breaks in March.","rules":"This is a handover call. Their results report is included below; if it's empty, ask what testing they did. Ask what it got wrong. Ask in a friendly way for class bookings, assuming they're included. Ask who looks after it later. Mention the front desk lead's worry once. Be pleased by honest answers and suspicious of perfect scores. If they say bookings are free, accept happily. If they explain it's separate, say that's fair and ask for a price later. If they ask about the policy update, admit you haven't done it.","judge":["answering \"does it work\" with test results in plain English","being open about what failed","saying what staff still check, especially refunds","responding to the front desk's worry with respect","treating bookings as a separate job, warmly","explaining who looks after it and what support costs or includes","getting Theo to commit to updating the policy, with a date"]},
+cards:[["Why must a secret key never go in a web page?","Visitors can read anything in the page, so they could take it and spend your money.",{t:'choice',q:"A friend says, \"I hid the key in a long file nobody reads.\" It's part of their web page. Is that safe?",o:[["No. Programs read those files, looking for exactly that","If the browser can load it, so can anyone."],["Yes, if the file is long enough","Length doesn't slow down a program."],["Yes, if the name is misleading","They search what's inside, not the names."]]}],
+["Two attempted fixes have failed. What do you do?","Go back to the last good commit and take a smaller step.",{t:'choice',q:"Why go back before you try a third fix?",o:[["The failed ones may have changed things you've forgotten","You want one change between working and broken."],["To save space","It has nothing to do with space."],["Because Git requires it","Git will let you pile up as many as you like."]]}],
+["A client asks, \"Could it also do bookings?\" How do you answer?","Welcome it, explain why it's a separate job, finish this one, and offer to price it.",{t:'choice',q:"What's the risk of saying yes to a free extra?",o:[["It quietly becomes the rule","Every job after this starts with extras expected."],["They'll be offended","They'll be pleased. That's what makes it tempting."],["There isn't one, if it's small","A few small ones can cost you a week."]]}],
+["How do you tell a small tweak from extra work?","Extra work adds a new job, new data or new risk.",{t:'choice',q:"Which is extra work?",o:[["Also answering questions about the café next door","It needs a new document, new tests and someone to agree the answers."],["Making the text bigger","No new job, data or risk."],["Fixing a typo in a reply","That's finishing the job."]]}],
+["What three things must be right before an AI app goes online?","The key stays on the server, spending has a limit, and someone can turn it off.",{t:'choice',q:"Your live app has its key on the server and an off switch. What's missing?",o:[["A limit on spending","A busy night could cost more than the whole job earned."],["A better design","It's nice to have, and it won't cost you money overnight."],["A second model","It doesn't protect you from anything."]]}]]
+},
+15:{gate:true,
+parts:[
+{id:'p-warm',title:'Before you start',mins:10,body:[
+{t:'due'},
+`<p>Another light day: fix a broken app, take a short test, choose your real client, then rest. Do the first two with no AI, no notes and no earlier lessons.</p><p>You pass when every written answer scores at least 2 out of 3, and the app's check says 6 of 6.</p>`,
+]},
+{id:'p-fix',title:'Practical: fix a broken app',mins:50,body:[
+`<p>Shaggy to Chic grooms dogs. Someone built them a quote page, then left. A small dog is $60 and a large dog is $90. Large dogs pay $10 more each, for a second towel. Pick-up adds $15 to the total. Medium dogs have no price yet, so the page should ask people to phone.</p><p>The page never shows a price, and the owner says the numbers were wrong even when it did. There are three faults. You don't need an AI key for this one.</p>`,
+{t:'files'},
+{t:'step',id:'f1',do:"Save the files in a folder called `quotes`, with `index.html` inside a folder called `public`. Start it, open the address, and ask for one small dog.",code:'node server.mjs',see:"\"Please phone us for a price.\", when it should say $60.",hints:["Look in the browser's console, and in the **Network** tab: what address did the page ask for, and what came back?"]},
+{t:'step',id:'f2',do:"In a second terminal, run the check. It tells you what's wrong, not why.",code:'node check.mjs',see:"2 of 6 passed. Restart the server each time you change `server.mjs`."},
+{t:'step',id:'f3',do:"Find and fix one fault at a time. For each one, know the cause before you change anything.",hints:["One fault is a single character missing from a line that asks a question.","One is in a word that's nearly the same in two files.","One is about waiting for something to arrive."]},
+{t:'paste',id:'done',q:"Paste everything `check.mjs` prints.",ph:'PASS 1 small dog\n...',ok:"All six. You found three faults in code you'd never seen.",test:t=>{if(/6 of 6 passed/.test(t)&&(t.match(/^\s*PASS/gm)||[]).length>=6)return null;const f=(t.match(/^\s*FAIL.*/gm)||[]);return f.length?`Still failing: ${f[0].replace(/^\s*FAIL\s*/,'')}`:"I can't see the results. Copy everything from the first PASS or FAIL to the last line."}},
+{t:'match',id:'why',about:'three common faults and their causes',q:"Match each symptom to its cause.",to:["`=` sets a value, where `===` compares two","The page and the server use different addresses","The page used the answer before it had arrived"],items:[
+["Small dogs are charged for a second towel",0,"`if (size = \"large\")` makes every dog large."],
+["The page got a web page back instead of a price",1,"`/api/quotes` isn't `/api/quote`, so the server sent `index.html`."],
+["`data.total` is missing, even though the server sent it",2,"Without `await`, `data` is a promise of an answer, not the answer."]],
+why:"You'll meet all three again. AI-written code has them too.",
+again:{t:'fault',q:"Every visitor is treated as a member. Tap the line to blame.",o:[
+["let price = 20;","It's the normal price."],
+["if (type = \"member\") {","One `=` sets the type to member, for everyone."],
+["  price = 15;","It should run, but only for members."],
+["show(price);","It shows whatever it was given."]],k:1}},
+]},
+{id:'p-test',title:'The written test',mins:35,body:[{t:'test'}]},
+{id:'p-client',title:'Choose your real client',mins:25,body:[
+`<p>The test is over, so notes are fine again. You've been contacting businesses for a week, and the real pilot starts on day 22.</p>`,
+{t:'choice',id:'pick',about:'choosing a good first real client',q:"Three owners replied. Which one do you choose?",o:[
+["A florist who answers within the hour, and retypes 15 orders a day","It's small, you can count it, and the owner talks to you."],
+["A hotel group with an exciting plan, who replies every ten days","You'd spend the pilot waiting."],
+["A doctor's clinic who wants AI to sort patients by symptoms","A mistake could hurt someone. It's no place to learn."]],
+again:{t:'choice',q:"Why choose a small problem for a first real job?",o:[
+["You can finish it, measure it, and turn it into proof","One finished job is worth more than three big ones half done."],
+["Small clients pay faster","Some do. It isn't the main reason."],
+["Bigger ones are too hard to build","They might not be. They're hard to finish in a week."]]}},
+{t:'choice',id:'silence',about:'what to change when nobody replies',q:"You've sent ten messages and nobody has replied. What do you change?",o:[
+["The message and the way you reach them: be more specific, walk in, ask for introductions","Ten is a small number, and silence is common. Change something, then try ten more."],
+["The price","They haven't heard it yet."],
+["Nothing. Send 100 of the same","You'd get the same result, ten times over."]]},
+{t:'step',id:'c1',do:"Score each real conversation: happens often and can be counted, fixable in a week, mistakes easy to undo, owner answers. Message the best one to arrange a second call.",hints:["Nobody yet? Message three more people today, and ask two friends who they know. If there's still nobody by day 18, you'll choose a friend, family member or community group. It still counts as real work."]},
+{t:'step',id:'c2',do:"Save a client 2 kit beside your first: scope, instructions, `answer.mjs`, `test.mjs`, `api/ask.mjs` and the report. Take out anything that only fits Theo."},
+]},
+{id:'end',title:'Finish, then rest',mins:5,body:[
+`<p>Stop here. Rest is part of the plan.</p>`,
+{t:'log'},
+]}],
+second:["If you feel fresh: hide a fault of your own",40],
+stretch:[
+{t:'step',id:'x1',do:"Ask Claude Code to add two realistic faults to a copy of your gym app, without telling you what they are. Find them with your tests and the console. Then compare notes."}],
+goal:"You've fixed a stranger's app without help, passed the written test, and picked the business you most want to help.",
+key:"Three faults: if (size = \"large\") needs ===; the page calls /api/quotes but the server answers /api/quote; result.json() needs await.",
+files:[["public/index.html", "<!doctype html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <title>Shaggy to Chic quotes</title>\n</head>\n<body>\n  <h1>Grooming quote</h1>\n  <form id=\"form\">\n    <select id=\"size\">\n      <option value=\"small\">Small dog</option>\n      <option value=\"medium\">Medium dog</option>\n      <option value=\"large\">Large dog</option>\n    </select>\n    <input id=\"dogs\" type=\"number\" min=\"1\" value=\"1\">\n    <label><input id=\"pickup\" type=\"checkbox\"> Pick-up</label>\n    <button>Quote</button>\n  </form>\n  <p id=\"reply\"></p>\n  <script>\n    const reply = document.getElementById(\"reply\");\n    document.getElementById(\"form\").addEventListener(\"submit\", async (event) => {\n      event.preventDefault();\n      const result = await fetch(\"/api/quotes\", {\n        method: \"POST\",\n        body: JSON.stringify({\n          size: document.getElementById(\"size\").value,\n          dogs: Number(document.getElementById(\"dogs\").value),\n          pickup: document.getElementById(\"pickup\").checked,\n        }),\n      });\n      const data = result.json();\n      reply.textContent = data.total ? \"Total: $\" + data.total : \"Please phone us for a price.\";\n    });\n  </script>\n</body>\n</html>\n"], ["server.mjs", "import http from \"node:http\";\nimport { readFileSync } from \"node:fs\";\n\nconst prices = JSON.parse(readFileSync(\"prices.json\", \"utf8\"));\n\n// Works out a quote for grooming\nfunction quote(size, dogs, pickup) {\n  let each = prices[size];\n  if (size = \"large\") each = each + 10; // large dogs need a second towel fee\n  let total = each * dogs;\n  if (pickup) total = total + 15;\n  return { total: total };\n}\n\nhttp.createServer(async (request, response) => {\n  if (request.url === \"/api/quote\") {\n    let body = \"\";\n    for await (const piece of request) body = body + piece;\n    const { size, dogs, pickup } = JSON.parse(body);\n    response.end(JSON.stringify(quote(size, dogs, pickup)));\n  } else {\n    response.setHeader(\"content-type\", \"text/html; charset=utf-8\");\n    response.end(readFileSync(\"public/index.html\"));\n  }\n}).listen(3000, \"127.0.0.1\");\n\nconsole.log(\"Open http://localhost:3000\");\n"], ["prices.json", "{\n  \"small\": 60,\n  \"large\": 90\n}\n"], ["check.mjs", "// Checks your fixes. Don't change this file. Keep the server running, and run it in a second terminal.\nimport { readFileSync } from \"node:fs\";\n\nconst cases = [\n  [\"1 small dog\", { size: \"small\", dogs: 1, pickup: false }, 60],\n  [\"2 small dogs with pick-up\", { size: \"small\", dogs: 2, pickup: true }, 135],\n  [\"1 large dog\", { size: \"large\", dogs: 1, pickup: false }, 100],\n  [\"1 medium dog has no price\", { size: \"medium\", dogs: 1, pickup: false }, null],\n];\nlet passed = 0;\nconst show = (ok, name, note) => { if (ok) passed = passed + 1; console.log((ok ? \"PASS \" : \"FAIL \") + name + (ok ? \"\" : \" - \" + note)); };\n\nfor (const [name, sent, want] of cases) {\n  try {\n    const result = await fetch(\"http://localhost:3000/api/quote\", { method: \"POST\", body: JSON.stringify(sent) });\n    const { total } = await result.json();\n    show(want === null ? total == null : total === want, name, \"got \" + total + \", wanted \" + (want ?? \"no total\"));\n  } catch (error) {\n    show(false, name, error.message);\n  }\n}\nconst page = readFileSync(\"public/index.html\", \"utf8\");\nshow(/fetch\\(\\s*[\"']\\/api\\/quote[\"']/.test(page), \"the page asks the right address\", \"compare the address in the page with the one in server.mjs\");\nshow(/await\\s+result\\.json\\(\\)/.test(page) || /result\\.json\\(\\)\\s*\\.then/.test(page), \"the page waits for the answer\", \"look at what result.json() needs in front of it\");\nconsole.log(passed + \" of 6 passed\");\n"]],
+cards:[["What makes a good first real client?","A frequent, countable problem you can partly fix in a week, mistakes that are easy to undo, and an owner who answers.",{t:'match',q:"Good or bad sign in a first client?",to:["Good sign","Warning sign"],items:[["They answer the same day",0,"You'll need quick answers all through the pilot."],["\"We'll need the whole company to agree\"",1,"Your month will end first."],["They can count how often the problem happens",0,"So you can both see if it's fixed."],["\"It has to be perfect from day one\"",1,"No first version is."]]}],
+["Nobody has replied to ten messages. What do you change?","The message and the method: be more specific, visit in person, and ask for introductions.",{t:'choice',q:"Which is most likely to get you a conversation this week?",o:[["Asking a friend to introduce you to one owner they know","Someone they trust has already said yes for you."],["Posting \"DM me for AI\" online","It asks strangers to do the work."],["Improving your website","It helps people who've already found you."]]}],
+["Why choose a small problem for a first real job?","You can finish it, measure it, and turn it into proof.",{t:'choice',q:"An owner wants five things. What do you put in the pilot?",o:[["The one that's most often a pain and easiest to count","Do it well and they'll ask for the second."],["All five, done quickly","Five unfinished things prove nothing."],["The most impressive one","It's often the slowest, and the hardest to measure."]]}],
+["What's the difference between = and === in code?","One = sets a value. === asks whether two values are the same.",{t:'choice',q:"What does `if (paid = true)` do?",o:[["Marks it as paid, every time","It sets the value, and then sees that it's true."],["Checks if it's been paid","That needs `===`."],["Gives an error","It's allowed, and that's why it's easy to miss."]]}]],
+test:{intro:"No AI, notes or lessons. Five questions, in about 35 minutes. Each one says exactly what to write. What the marker looks for appears after you submit.",
+checks:["I answered without AI, notes or lessons","I fixed all three faults, and the check says 6 of 6"],
 sets:[[
-{s:4,q:"Theo's assistant told a member that freezing is free. The policy says $5 a week, but an old flyer says it's free. What kind of failure is this? How would you confirm the cause, fix it, and check the fix?",key:"Conflicting documents. Confirm by finding both passages. Lasting fix: get Theo to settle it and remove the flyer; meanwhile flag conflicts and hand off. Check by re-running all tests, plus new freeze questions. Only rewriting the prompt scores 1."},
-{s:5,q:"A client gets 40 enquiries a day, every day. Each uses 3 tasks. The tool's plan includes 2,000 tasks for $50 a month. Work out the monthly tasks, then tell the client what it means in one or two sentences.",key:"40 x 3 x 30 = 3,600 tasks, 1,600 over the plan. Tell them the $50 plan covers a bit over half, so they need a bigger plan or fewer steps, and check the price before starting. The client sentence must be plain."},
-{s:6,q:"You ask Claude Code to change a button's colour, and the contact form stops working. Write what you do, in order.",key:"Reproduce and note steps; look at what changed; read the error; undo to the last good commit or ask for the cause before a fix; make a smaller change; check the form and the button; commit. Asking it to 'fix it' repeatedly scores 1."},
-{s:7,q:"An owner emails you a spreadsheet of 400 customers, with phone numbers and health notes, \"to get you started\". What do you do, and what do you reply?",key:"Don't open it further, use it or paste it into tools. Reply kindly: made-up or anonymised examples are enough for now; agree tools, access, storage, deletion and whether customers must be told. Delete the file and confirm. A 3 includes both the actions and a warm reply."},
-{s:1,q:"A happy client says, \"Could it also handle bookings, for the same price?\" Write your reply.",key:"Welcomes the idea, says it's a separate job and why (new system, data, testing or risk), finishes current work first, offers to scope and price. Giving it free or a cold refusal scores 1."}],[
-{s:4,q:"An assistant for a library says a book loan lasts 4 weeks. The policy clearly says 3 weeks, and nothing contradicts it. What kind of failure is this? How would you confirm the cause, fix it, and check the fix?",key:"Misread. Confirm the fact is present and was given to the model; repeat to see how often. Fix with clearer wording, an example or a stronger model, one at a time. Re-run all tests plus similar questions."},
-{s:5,q:"A client gets 60 enquiries a day, 22 days a month. Each uses 4 tasks. The tool's plan includes 5,000 tasks for $100 a month. Work out the monthly tasks, then tell the client what it means in one or two sentences.",key:"60 x 22 x 4 = 5,280 tasks, 280 over. Slightly above the plan, so trim a step or expect a bigger plan, especially in busy months. The client sentence must be plain."},
-{s:6,q:"Claude Code has tried to fix a bug three times, and each fix breaks something new. Write what you do, in order.",key:"Stop; go back to the last good commit; reproduce the bug; collect the exact error; ask for likely causes and how to confirm them without changes; make one small change; check everything; commit."},
-{s:7,q:"A client wants a live AI chat on their public website by tomorrow, and suggests putting the key in the page \"just for now\". What do you say, and what do you offer instead?",key:"No: visitors can read the key and run up costs or misuse it. Offer a demo with recorded answers now, and a live version through a private server with spending limits. Plain and helpful tone."},
-{s:1,q:"A client says your price is fine, but halfway through asks you to add a second language and weekly reports. Write your reply.",key:"Welcomes it, names both as outside the agreed scope, says why, finishes the current pilot, offers a separate price or a swap for something in scope. Giving it free or a cold refusal scores 1."}]]}},
+{s:4,q:"Theo's assistant told a member that freezing is free. The policy says $5 a week, but an old flyer in the same file says it's free. Write four short lines: the kind of failure, how you'd confirm it, the fix that lasts, and how you'd check the fix.",look:["Two parts of the document disagree","You'd find both passages","Theo decides, and the wrong one is removed","All the tests again, plus new ones about freezing"],key:"Conflicting documents. Confirm by finding both passages. Lasting fix: get Theo to settle it and remove the flyer; meanwhile flag conflicts and hand off. Check by re-running all tests, plus new freeze questions. Only rewriting the prompt scores 1."},
+{s:5,q:"A client gets 40 enquiries a day, every day, and each uses 3 tasks. The tool's plan includes 2,000 tasks for $50 a month. Write the number of tasks in 30 days with your working, then one or two sentences to the client about what it means for them.",look:["3,600 tasks","1,600 more than the plan","A plain sentence with a choice: a bigger plan, or fewer steps"],key:"40 x 3 x 30 = 3,600 tasks, 1,600 over the plan. Tell them the $50 plan covers a bit over half, so they need a bigger plan or fewer steps, and check the price before starting. The client sentence must be plain."},
+{s:6,q:"Choose one of the three faults you fixed today. Write four short lines: what you saw, how you found the cause, what you changed, and how you know it's fixed.",look:["What you saw, not just the answer","How you narrowed it down: the console, the Network tab, the check or reading the code","The exact change","A check that would have failed before"],key:"Three faults exist: (1) if (size = \"large\") should be ===, so small dogs were charged $10 more; (2) the page fetched /api/quotes while the server listens on /api/quote; (3) await missing before result.json(). A good answer describes a symptom, evidence used to find the cause, the exact change, and a check afterwards. Naming only the fix, with no evidence of how it was found, scores 1."},
+{s:7,q:"An owner emails you a spreadsheet of 400 customers, with phone numbers and health notes, \"to get you started\". List what you do with the file, then write your reply to the owner.",look:["You don't use it or paste it anywhere, and you delete it","A warm reply asking for made-up examples","What you'd need to agree before using real data"],key:"Don't open it further, use it or paste it into tools. Reply kindly: made-up or anonymised examples are enough for now; agree tools, access, storage, deletion and whether customers must be told. Delete the file and confirm. A 3 includes both the actions and a warm reply."},
+{s:1,q:"A happy client says, \"Could it also handle bookings, for the same price?\" Write your reply, in under 80 words.",look:["You welcome the idea","Why it's a separate job","This job first, then a price"],key:"Welcomes the idea, says it's a separate job and why (new system, data, testing or risk), finishes current work first, offers to scope and price. Giving it free or a cold refusal scores 1."}],
+[{s:4,q:"An assistant for a library says a book loan lasts 4 weeks. The policy clearly says 3 weeks, and nothing in it disagrees. Write four short lines: the kind of failure, how you'd confirm it, what you'd try first, and how you'd check the fix.",look:["It misread a fact that was there","You'd check the fact was sent, and run it several times","One change: clearer wording, an example or a stronger model","All the tests again, plus similar questions"],key:"Misread. Confirm the fact is present and was given to the model; repeat to see how often. Fix with clearer wording, an example or a stronger model, one at a time. Re-run all tests plus similar questions."},
+{s:5,q:"A client gets 60 enquiries a day, 22 days a month, and each uses 4 tasks. The tool's plan includes 5,000 tasks for $100 a month. Write the number of tasks a month with your working, then one or two sentences to the client about what it means for them.",look:["5,280 tasks","280 more than the plan","A plain sentence with a choice"],key:"60 x 22 x 4 = 5,280 tasks, 280 over. Slightly above the plan, so trim a step or expect a bigger plan, especially in busy months. The client sentence must be plain."},
+{s:6,q:"Choose a different fault from today, not the one you wrote about before. Write four short lines: what you saw, how you found the cause, what you changed, and how you know it's fixed.",look:["What you saw, not just the answer","How you narrowed it down","The exact change","A check that would have failed before"],key:"Three faults exist: (1) if (size = \"large\") should be ===, so small dogs were charged $10 more; (2) the page fetched /api/quotes while the server listens on /api/quote; (3) await missing before result.json(). A good answer describes a symptom, evidence used to find the cause, the exact change, and a check afterwards. Naming only the fix, with no evidence of how it was found, scores 1."},
+{s:7,q:"A client wants a live AI chat on their public website by tomorrow, and suggests putting the key in the page \"just for now\". Write your reply: what you won't do and why, in plain words, and what you offer instead.",look:["Anyone can read the key and spend their money","No technical words left unexplained","Something they can have tomorrow, and the safe version after that"],key:"No: visitors can read the key and run up costs or misuse it. Offer a demo with recorded answers now, and a live version through a private server with spending limits. Plain and helpful tone."},
+{s:1,q:"A client is happy with your price, but halfway through asks you to add a second language and weekly reports. Write your reply, in under 80 words.",look:["You welcome it, and name both extras","Why they're outside what you agreed","This job first, then a price or a swap"],key:"Welcomes it, names both as outside the agreed scope, says why, finishes the current pilot, offers a separate price or a swap for something in scope. Giving it free or a cold refusal scores 1."}]]}
+},
 17:{
 warm:"Before you learn: Southern Bench wants quotes drafted from customers' emails. Which parts would you give to an AI model, and which to ordinary code? Say why.",
 mins:{learn:35,build:110},
