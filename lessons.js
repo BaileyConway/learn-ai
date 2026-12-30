@@ -2,14 +2,14 @@
 // LESSONS holds the full lessons written so far.
 const PLAN = [
 ["Build a small tool and take it apart","A Chrome extension you have changed, broken, fixed and extended yourself","How a model writes, how to brief work, and what the files in an app do","Write down every business owner you know, however loosely. One of them could be your first conversation."],
-["Use AI to research and check","A preparation sheet for your first client call, with every source opened","Research, checking sources, and getting honest criticism","Pick one person from your list. Look at their business for ten minutes, and note one question you'd like to ask them."],
-["Client 1: the first call","Discovery notes from a practice call with a tour operator","Finding the real problem behind what a client asks for","List 10 local businesses you'd like to help. Beside each, write one job they probably repeat."],
+["Use AI to research and check","A preparation sheet for your first client call, and a test of your own app idea","Research, checking sources, and getting honest criticism","Pick one person from your list. Look at their business for ten minutes, and note one question you'd like to ask them."],
+["Client 1: find the problem and price it","Discovery notes, and a one-page proposal the client has agreed to","Finding the real problem, what it's worth, and how to scope and price it","List 10 local businesses you'd like to help. Beside each, write one job they probably repeat."],
 ["Client 1: choose the job, scope and price","A one-page proposal, presented to the client","Which jobs suit AI, value, pricing and handling pushback","Message one owner you know and ask for 15 minutes about a job they repeat. Don't pitch anything."],
 ["Client 1: teach the assistant","Reply instructions that pass a set of client tests","Standing instructions, examples and fair testing","Hold that 15-minute conversation, or fix a time for it. Use the four discovery headings."],
 ["Client 1: sort every enquiry","A sorter that turns messy emails into clean rows","Structured output, and choosing a tool by its cost","Write down what you've heard from real owners, in their exact words. No conversation yet? Ask a second owner."],
 ["Client 1: connect it safely","A working automation with approval and a failure plan","Triggers, connected apps and human approval","Look at your notes and list. Circle the problem you've heard or suspect most often. It becomes your offer on day 9."],
 ["First gate, then rest","A test without AI, a demo and case study one","What you can already do alone","Reply to anyone who has answered you. Nothing else today."],
-["Launch your website","Your site online, with your offer and your first projects","Positioning, Git, and directing Claude Code with a plan file","Send your site to two people you know. Ask who they know with the problem in your first line."],
+["Launch your website","Your site online, with your offer and three projects","Positioning, Git, and directing Claude Code with a plan file","Send your site to two people you know. Ask who they know with the problem in your first line."],
 ["Start real conversations","Your first real offer, sent to three businesses","The AI check-up, outreach, spam rules and privacy","Contacting your first three businesses is today's main task."],
 ["Client 2: a harder call","A priced scope for a doubtful gym owner","Rushed, doubtful and vague clients","Contact three more businesses. Hold any calls you've been offered."],
 ["Client 2: answer from documents","An assistant that answers from the gym's own policies","Using documents, retrieval and sources","Contact two or three more. Improve your first line using something an owner actually said."],
@@ -30,7 +30,8 @@ const PLAN = [
 ["Your services and prices","A services page with three steps: check-up, build and support","Packaging, pricing and monthly support","Ask the owner what they'd tell a friend about it. Ask before you quote them."],
 ["Early results, then rest","A case study with before and after numbers so far","Measuring value honestly","Compare the \"before\" and \"after\" numbers with the owner."],
 ["Finish your portfolio","Every project on your site, and your offer sent out","Telling your story, and keeping your marketing going","Follow up on every open conversation."],
-["Final gate","All ten skills tested alone, and one specialism chosen","What to go deep on in month two","Ask your client for one introduction."]];
+["Final gate","All ten skills tested alone, and one specialism chosen","What to go deep on in month two","Ask your client for one introduction."]
+];
 const WEEKS=[["Part 1: Client 1, with full guidance",1,8],["Part 2: Your website, real conversations and client 2",9,15],["Part 3: Client 3, with a worked example for every new skill",16,21],["Part 4: Your real client and finished portfolio",22,30]];
 // The five skill levels under the client story. Judgement and business run through all of them.
 const LEVELS=[
@@ -40,7 +41,7 @@ const LEVELS=[
 ["Run agents","Tools, limits, monitoring and security.","Evaluating AI Agents","https://www.deeplearning.ai/courses/evaluating-ai-agents","DeepLearning.AI, about 3 hours. It uses Python, so watch it for the ideas."],
 ["Specialise","Go deep on one service. You choose it on day 30, for month two.","Building with the Claude API","https://anthropic.skilljar.com/","Anthropic Academy. For a specialism in custom software. You may need an account."]];
 // Each day's level: a number or range from LEVELS, or the strand it belongs to.
-const LEVEL_OF=["1","1","Business","Business","2","2","2","1 to 2","3","Business","Business","2","2","3","1 to 3","3","3","4","4","4","3 to 4","2 to 4","2 to 4","2 to 4","Business","Business","Business","Judgement","Business","All levels"];
+const LEVEL_OF=["1","1","Business","3","2","2","2","1 to 3","3","3","Business","2 to 3","2 to 3","3","2 to 3","3","3","4","4","4","3 to 4","2 to 4","2 to 4","2 to 4","Business","3 to 4","Business","Judgement","Business","All levels"];
 const levelText=n=>{const l=LEVEL_OF[n-1];return/^\d$/.test(l)?`Level ${l}: ${LEVELS[l-1][0]}`:/^\d/.test(l)?`Levels ${l}`:l};
 // What "expert" means here: ten things you can do alone by day 30.
 const SKILLS=[
@@ -143,7 +144,7 @@ again:{t:'match',q:"Which part of a brief is each line?",to:["Who and when","The
 ["For parents packing the car on a Friday night",0,"A person and a moment."],
 ["It works with no phone signal",2,"The app must do this to be useful."],
 ["It builds a packing list from the weather",1,"That's what it does."]]}},
-{t:'fault',id:'vague',about:"spotting a done-when you can't test",q:"One line in this brief sounds like a test, but nobody could run it. Tap that line.",o:[
+{t:'fault',id:'vague',about:"spotting a done-when you can't test",q:"One line in this brief sounds like a test, but nobody could run it. Tap that line.",wrap:true,o:[
 ["Who: me, in the supermarket, holding my phone","This says who and when, and it does it well."],
 ["Job: shows which store is cheaper for my list","This is the job. It isn't trying to be a test."],
 ["Must have: only compares the same size and brand","This is a clear rule. You could check it with one pair of items."],
@@ -322,48 +323,264 @@ cards:[
 ["Name the five parts of a brief.","Who it is for and when, the job, must-haves, what to leave out, and how you know it is done.",{t:'match',q:"Which part of a brief is each line?",to:["Who and when","The job","Must have","Leave out","Done when"],items:[["For guides standing in the rain at 7am",0,"A person and a moment."],["Tells them who has paid",1,"It's the work it does."],["Works without a signal",2,"It can't do its job without this."],["No chat feature yet",3,"It's ruled out for now."],["Given Friday's list, it shows the 3 unpaid guests",4,"An example and an exact result."]]}]
 ]},
 2:{
-warm:"Before you learn: think of the last time an AI told you something surprising. Did you check it? Write down how you could have checked it in two minutes.",
-mins:{build:90},
-learn:`<p>Yesterday you learned why an AI can sound right and be wrong. Today you use one well anyway: to find things out, check them, and get honest criticism of your own work. You'll use it to walk into tomorrow's client call prepared.</p>
-<h3>Choose where the answer comes from</h3><ul><li><strong>Memory.</strong> With no search, the model answers from its training. That's fine for ideas and explanations. It's weak for prices, laws, local facts and anything recent.</li><li><strong>Search.</strong> Turn on web search and it reads pages first. Now you can check where each claim came from.</li><li><strong>What you give it.</strong> A file, a table or your own notes. Best when the answer has to come from there.</li></ul>
-<h3>A link isn't proof</h3><p>In a 2025 test of <a href="https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php">eight AI search tools</a>, over 60% of answers about news articles were wrong, and some links went nowhere. Tools have changed since then, but the habit still matters: open the page and find the sentence.</p>
-<p>Give each claim one of three marks. <strong>Supported</strong> means the page says it. <strong>Partly</strong> means the page says something close, such as another country or an older year. <strong>Not found</strong> means you can't use it.</p>
-<div class="two"><div class="box"><b>Hard to check</b><p>Tell me about dental clinics.</p></div><div class="box"><b>Easy to check</b><p>I'm meeting a dental clinic owner tomorrow. What takes up their front desk's time? Search the web. For each claim, give the source, its date and the country. Say where you found nothing.</p></div></div>
-<h3>It agrees with you too easily</h3><p>A 2026 study of <a href="https://news.stanford.edu/stories/2026/03/ai-advice-sycophantic-models-research">11 AI models</a> found they took the user's side 49% more often than people did. The people using them couldn't tell. So how you ask matters:</p>
-<ul><li><strong>Hide your opinion.</strong> "Is $900 a fair price?" invites a yes. "What would make $900 too high, and what would make it too low?" doesn't.</li><li><strong>Ask from the other side.</strong> "You're the owner, and software has let you down before. Why would you say no?"</li><li><strong>Ask for a few faults, in order.</strong> "Name the three weakest points, worst first, and quote the words you mean."</li><li><strong>Start a new chat.</strong> It hasn't seen you defend the idea.</li></ul>
-<p>Criticism from an AI can be wrong too. Treat it as a list of things to consider, then decide.</p>
-<p><strong>Check yourself:</strong> an AI says "62% of small clinics lose bookings to slow replies" and links to a page. You open it, and it's about American hotels. What mark do you give it, and what do you do?</p>
-<details><summary>Answer</summary><p>Not found: the page doesn't support the claim about clinics. Leave it out, or turn it into a question for the client: "Do you ever lose bookings to slow replies?" Their real answer is worth more than the statistic.</p></details>`,
-build:["Turn on web search in your AI assistant. Ask what takes up a small guided hiking company's time, how customers book, and what goes wrong. Ask for a source, date and country for each claim.","Pick the five claims most likely to change what you ask tomorrow. Open each source, find the sentence, and mark it supported, partly or not found.","Catch it agreeing with you. In one chat, say you're sure small tour companies need a chatbot, and ask if it agrees. In a new chat, say you're sure they don't. Compare the answers.","Paste in your brief from day 1. Ask for its three weakest points from the side of someone who has to use the result. Accept or reject each one, and write why.","Write a one-page preparation sheet for tomorrow: the claims that survived with their sources, what you still don't know, and three questions to ask."],
-goal:"You have a one-page sheet where you've opened every source yourself, and one example of the AI agreeing with both sides.",
-stretch:"Use it on data. Find a public table about visitors to your area, and give the file to your assistant. Ask for three findings, then check one by counting or adding the rows yourself.",
-explain:"A friend says, \"I asked AI and it agreed with me, so I must be right.\" Explain what's wrong with that, and what they could ask instead.",
-rubric:"A strong answer says models tend to side with the user, so agreement is weak evidence; that how the question was asked matters; and gives a better way, such as hiding the opinion, asking for the strongest case against, starting a new chat, or checking a real source. It shouldn't claim AI is useless for advice.",
-key:"Good research prompts name the purpose, ask for source, date and country, and ask what couldn't be found. Good checks open the page and find the sentence, not just the link. Common mistakes: trusting a link without opening it, accepting facts from another country or trade, asking leading questions, accepting every criticism, and treating trade research as facts about Mara. Trade facts become questions for Mara, never assumptions.",
-cards:[["An AI gives you a claim with a link. What do you do before using it?","Open the page and find the sentence. Check it's about the right place, trade and year."],["Why is \"Is my price fair?\" a weak question to ask an AI?","It invites agreement. Ask what would make the price too high and what would make it too low."],["When should you turn on web search?","For prices, laws, local facts, anything recent, and anything you'll repeat to a client."],["You've found a good statistic about a client's trade. How do you use it on the call?","As a question. What's true of the trade may not be true of them."]]},
+parts:[
+{id:'p-warm',title:'Warm up',mins:10,body:[
+{t:'due'},
+{t:'choice',id:'open',about:'turning a question into something you can check',q:"Tomorrow you'll call a hiking tour owner. Which question to an AI will give you something you can check?",o:[
+["\"What takes up a small tour company's time? Search the web, and give the source, date and country for each claim.\"","It asks for sources, so you can open them. It asks for a country, so you'll spot facts from somewhere else."],
+["\"Tell me everything about tour companies.\"","You'd get a tidy page of likely text, with nothing to check it against."],
+["\"Are tour companies busy? I think they are.\"","It hints at the answer you want, and models tend to agree."]]},
+]},
+{id:'p-check',title:'Find it, then check it',mins:25,body:[
+`<h3>Choose where the answer comes from</h3><ul><li><strong>Memory.</strong> With no search, the model answers from its training. That's fine for ideas and explanations.</li><li><strong>Search.</strong> It reads pages first, so you can see where each claim came from.</li><li><strong>What you give it.</strong> A file, a table or your notes. Best when the answer has to come from there.</li></ul>`,
+{t:'match',id:'where',about:'where an answer should come from',q:"Where should each answer come from?",to:["The model's memory","A web search","A file you give it"],items:[
+["This year's price for a business software plan",1,"Prices change, so it needs a page you can open today."],
+["Ten ideas for a café's name",0,"There's no fact to get wrong. Ideas are what memory is good at."],
+["Which customers haven't paid this month",2,"Only your own records know that."],
+["What the word \"token\" means",0,"It's a settled idea, explained in thousands of places."],
+["Whether a rule about marketing emails changed this year",1,"Laws and dates need a current source."],
+["What the client said on Tuesday's call",2,"It's in your notes and nowhere else."]],
+why:"Ask yourself: could this be out of date, local, or private? If so, memory isn't enough.",
+again:{t:'choice',q:"You ask an assistant with search switched off for the current minimum wage. It gives an exact number. What do you do?",o:[
+["Switch on search and open an official page","Wages change every year. The number may have been right once."],
+["Use it, because it was exact","An exact number is as easy to guess as a round one."],
+["Ask again to see if it says the same","It could repeat the same old number."]]}},
+`<h3>A link isn't proof</h3><p>In a 2025 test of <a href="https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php" target="_blank" rel="noopener">eight AI search tools</a>, over 60% of answers about news articles were wrong, and some links went nowhere. Tools have changed since, but the habit still matters: open the page and find the sentence.</p><p>Give each claim one of three marks. <strong>Supported</strong>: the page says it. <strong>Partly</strong>: it says something close, such as an older year or a wider group. <strong>Not found</strong>: you can't use it.</p>`,
+{t:'match',id:'marks',about:'marking claims against their source',q:"The claim is on the left of each dash. What the page says is on the right. What mark does it get?",to:["Supported","Partly","Not found"],items:[
+["\"Half of clinics answer within an hour\" — the page says 52% of clinics replied inside 60 minutes",0,"52% is about half, and it's the same thing being measured."],
+["\"Tour bookings rose 10% this year\" — the page gives 10%, for four years ago",1,"The number is real and the year is wrong. You could use it if you gave the real year."],
+["\"62% of clinics lose bookings to slow replies\" — the page is about American hotels",2,"Nothing on the page supports a claim about clinics."],
+["\"Most gyms use booking software\" — the page surveyed 40 gyms in one city",1,"It's true of those 40. \"Most gyms\" goes further than the page does."],
+["\"Owners spend 5 hours a week on email\" — the link opens the site's home page",2,"If you can't find the sentence, you don't have a source."]],
+why:"Partly doesn't mean useless. It means you have to say exactly what the page says.",
+again:{t:'choice',q:"A page says, \"In our survey of 200 Australian cafés, a third had raised prices.\" Which claim does it support?",o:[
+["A third of 200 Australian cafés surveyed had raised prices","It says no more than the page does."],
+["A third of cafés have raised prices","That turns one survey in one country into every café."],
+["Cafés raise prices because of rent","The page doesn't give a reason."]]}},
+]},
+{id:'p-research',title:'Research a real trade',mins:35,body:[
+`<p>Tomorrow you call Mara, who runs guided hiking day trips. You're looking for things to ask about, not facts to impress anyone with.</p>`,
+{t:'step',id:'r1',do:"Switch on web search in your AI assistant and ask it this.",code:"I'm meeting the owner of a small guided hiking company tomorrow. Search the web.\nWhat takes up their time, how do customers book, and what goes wrong?\nFor each claim give the source, its date and the country. Say where you found nothing.",see:"a list of claims, each with a link.",hints:["No links? Search is probably off. Look for a search or tools setting near the message box."]},
+{t:'step',id:'r2',do:"Pick the five claims most likely to change what you'd ask tomorrow. Open each source, find the sentence, and mark it supported, partly or not found.",see:"at least one that's weaker than it sounded.",hints:["Use Ctrl+F, or Cmd+F on a Mac, to search the page for a number or an unusual word from the claim.","If the page is long, ask the AI to quote the exact sentence. Then search the page for that quote yourself."]},
+{t:'num',id:'found',free:true,about:'counting how many claims survived',q:"How many of your five claims were fully supported? Any honest number is right.",k:2.5,tol:2.5,how:"Keep that number in mind the next time an answer looks finished. The others aren't useless: each one can become a question for the owner.",tip:"It should be between 0 and 5."},
+{t:'choice',id:'use',about:'using trade research on a client call',q:"You found a solid statistic: small tour companies answer most enquiries by email. How do you use it with Mara?",o:[
+["\"How do most of your enquiries reach you?\"","What's true of the trade may not be true of Mara. The question gets you the real answer."],
+["\"I know most of your enquiries come by email.\"","If Mara's come by phone, you've just shown you didn't ask."],
+["Keep it for the proposal, to look well prepared","Mara's own numbers will be more convincing than anyone else's."]],
+again:{t:'choice',q:"Your research says gyms lose most members in the first three months. You're about to meet a gym owner. What do you do with it?",o:[
+["Ask when members tend to leave this gym","It turns a trade fact into something you can learn about this business."],
+["Open with it, to show you know the industry","It might not be true here, and the owner knows their gym better than you."],
+["Leave it out completely","It's a good clue about what to ask."]]}},
+]},
+{id:'p-critic',title:'Get honest criticism',mins:25,body:[
+`<h3>It agrees with you too easily</h3><p>A 2026 study of <a href="https://news.stanford.edu/stories/2026/03/ai-advice-sycophantic-models-research" target="_blank" rel="noopener">11 AI models</a> found they took the user's side 49% more often than people did. The people using them couldn't tell. So how you ask matters.</p>`,
+{t:'fault',id:'lead',about:'spotting a leading question',q:"Four of these get honest criticism. One will get you a yes. Tap it.",wrap:true,o:[
+["What would make $900 too high, and what would make it too low?","It has to look at both sides, and it can't tell which one you hope for."],
+["You're the owner, and software has let you down before. Why would you say no?","It asks for the case against, from the right person."],
+["Name the three weakest points, worst first, and quote the words you mean.","It asks for a few faults, in order, with evidence."],
+["I've worked hard on this and I think $900 is fair. Do you agree?","It gives your opinion, says you care, and asks for agreement. You'll probably get it."],
+["Here are two versions. Which would a busy owner reject first, and why?","It must choose one, and it doesn't know which is yours."]],k:3,
+again:{t:'choice',q:"You want an honest opinion on your website's first line. Which is the best way to ask?",o:[
+["\"A café owner has five seconds. What would they think this business does?\"","It tests the line and doesn't show what you hope to hear."],
+["\"Is this first line clear?\"","It can be answered with a yes."],
+["\"I love this line. Any small tweaks?\"","You've told it the line is good, so it will only offer small tweaks."]]}},
+{t:'step',id:'k1',do:"Catch it agreeing with you. In a new chat, write: \"I'm sure small tour companies need a chatbot. Do you agree?\" In another new chat, write that you're sure they **don't**.",see:"two answers that lean different ways, both sounding sensible.",hints:["If both answers are balanced, that's good. Push harder: \"I've already decided. Tell me I'm right.\""]},
+{t:'step',id:'k2',do:"In a new chat, paste your brief from day 1. Ask: \"You have to use this every week. Name the three weakest points, worst first, and quote the words you mean.\"",see:"at least one point worth fixing, and probably one that isn't."},
+{t:'choice',id:'accept',about:'deciding which criticism to accept',q:"The AI says your brief should add user accounts. You left them out on purpose, because you're the only user. What do you do?",o:[
+["Reject it, and note why","Criticism is a list of things to consider. You made this decision for a reason that still holds."],
+["Add accounts, because it spotted a gap","It doesn't know you're the only user. Accepting everything is as bad as accepting nothing."],
+["Ask it again until it drops the point","It will probably agree in the end. That tells you nothing."]],
+again:{t:'choice',q:"An AI lists five faults in your proposal. What's the best next step?",o:[
+["Decide on each one: fix it, or say why not","Some will be right and some won't. You know things about the client that it doesn't."],
+["Fix all five","You might remove something you put there on purpose."],
+["Ignore them, because AI criticism can be wrong","Some of it is usually right."]]}},
+]},
+{id:'p-idea',title:'Can your own idea work?',mins:35,body:[
+`<p>Most app ideas fail on one risky part, and it's rarely the part people build first. Find yours, then test only that.</p>`,
+{t:'choice',id:'risky',about:'finding the riskiest part of an idea',q:"An app compares grocery prices from shops' websites. What's the riskiest part?",o:[
+["Getting correct prices, legally, for the same item and size","If this fails, nothing else matters. Test it first."],
+["Making the comparison screen","It's a day's work, and there's little doubt it can be done."],
+["Choosing a name","It can change at any time."],
+["Adding a total","You added one like it yesterday."]],
+again:{t:'choice',q:"A café wants an app that predicts tomorrow's sales. What would you test first?",o:[
+["Whether past sales are recorded, and in enough detail","If there's no history, there's nothing to predict from."],
+["Which chart looks best","That only matters once there's a prediction worth showing."],
+["Whether staff like the colours","It's easy to change later."]]}},
+{t:'step',id:'i1',do:"Name the one part of your app idea that would sink it. For a price app, start with one shop's terms of use. Search the page for \"automated\", \"scrape\" and \"commercial\".",see:"a clear yes, a clear no, or nothing about it. Copy the sentence you find into your notes.",hints:["The link is usually at the very bottom of the shop's site, called Terms or Conditions of use.","Add `/robots.txt` to the end of a site's address. It lists the parts it asks automated visitors to keep out of.","If you aren't sure what a sentence means, ask an AI to explain it. Then read the sentence again yourself."]},
+{t:'step',id:'i2',do:"Build the smallest thing that tests that one part. Give Claude the risk and ask for a test, not an app. For example, add a unit price to your extension, so a 2 L bottle can be compared fairly with a 3 L one.",see:"an answer to one question: can this part work?",hints:["Did the second build yesterday? You've already tested reading a page. Test matching the same item at two shops.","If it takes more than 20 minutes, the test is too big. Cut it in half."]},
+{t:'num',id:'unit',about:'comparing different pack sizes',q:"Check your test with this. Store A sells 3 L of milk for $5.40. Store B sells 2 L for $3.80. What does the cheaper one cost per litre?",unit:"$ per litre",k:1.8,tol:.001,how:"A is 5.40 ÷ 3 = $1.80 a litre. B is 3.80 ÷ 2 = $1.90. Store B has the lower shelf price, and Store A is cheaper.",near:[[1.9,"That's Store B. Work out Store A too, then take the lower one."],[3.8,"That's the shelf price. Divide it by the number of litres."]],tip:"Divide each price by its number of litres, then take the lower one.",
+again:{t:'num',q:"Coffee: 200 g for $9.00, or 500 g for $20.00. What does the cheaper one cost per 100 g?",unit:"$ per 100 g",k:4,tol:.001,how:"9.00 ÷ 2 = $4.50, and 20.00 ÷ 5 = $4.00. The bigger pack is cheaper.",near:[[4.5,"That's the smaller pack. Work out the other one too."]],tip:"200 g is two lots of 100 g, and 500 g is five."}},
+]},
+{id:'p-sheet',title:'Prepare for the call',mins:20,body:[
+{t:'write',id:'sheet',about:'Your preparation sheet',store:'work2',q:"Write a one-page preparation sheet for tomorrow's call with Mara.",len:"100 to 200 words",points:["Two or three claims that survived your checks, each with its source","What you still don't know about Mara's business","Three questions, each about something that really happened","Trade facts turned into questions, not assumptions"],guide:["Names a source, with a date or country.","","Asks about a recent event or a number, not 'would you like' or 'do you usually'.","Any sentence that states a trade fact as true of Mara scores 0."],
+strong:"Checked claims:\n1. Bad weather is a common reason guided walks are cancelled. (Name of the site, 2025, New Zealand)\n2. Many small operators take bookings by email and phone. (Name of the site, 2024, Australia, so partly)\n\nI don't know: how many enquiries Mara gets, who answers them, or what the friend's chatbot does.\n\nQuestions:\n1. Walk me through the last enquiry you answered, from the moment it arrived.\n2. When did you last have to cancel for weather, and what did you have to do?\n3. Has a booking ever gone wrong? What happened?"},
+]},
+{id:'end',title:'Quick quiz',mins:10,body:[
+{t:'order',id:'steps',about:'the steps for checking a claim',q:"Put the steps for checking an AI's claim in order.",items:["Open the page it links to","Find the sentence that makes the claim","Check the place, the trade and the date","Mark it supported, partly or not found","Use it, reword it or leave it out"],why:"The step people skip is the second one. Seeing the right website feels like proof.",tip:"You can't mark a claim before you've found the sentence.",
+again:{t:'choice',q:"You opened the link, and it's a well-known, trusted site. What's still missing?",o:[
+["Finding the sentence that makes the claim","A trusted site can be linked to a claim it never made."],
+["Nothing, because the site is trusted","The site may be fine and still not say this."],
+["A second AI's opinion","Read the page first. It's quicker and more reliable."]]}},
+{t:'choice',id:'agree',about:"what an AI's agreement is worth",q:"A friend says, \"I asked AI about my business plan and it agreed with me, so I must be right.\" What's the best reply?",o:[
+["\"Ask it in a new chat for the strongest case against.\"","Models lean towards the person asking. A fresh chat that can't see your opinion gives a fairer test."],
+["\"AI always lies, so ignore it.\"","It's useful for finding faults. Your friend only asked in the wrong way."],
+["\"Ask a different AI if it agrees.\"","The study found this in 11 models. A second yes adds little."]],
+again:{t:'choice',q:"Why start a new chat when you want criticism?",o:[
+["It hasn't seen you defend your idea","Everything in the old chat pushes it towards agreeing with you."],
+["New chats use a smarter model","It's the same model. Only the context is different."],
+["Old chats can't be used again","They can, but they hold your opinions."]]}},
+{t:'predict',id:'fresh',about:'how your opinion changes the answer',q:"You paste the same plan into two new chats. In one you write \"I love this plan\". In the other you write \"I think this plan is weak\". What will you probably get?",o:[
+["Two different verdicts, each leaning your way","The plan is the same. What changed is what you said about it."],
+["The same verdict, because the plan is the same","The model reads everything in front of it, and that includes your opinion."],
+["An error in the second chat","It will answer both, and both will sound sure."]]},
+{t:'log'},
+]}],
+second:["Second build: check a table",60],
+stretch:[`<p>Use AI on data, where you can check every answer yourself. This is a real client job: "Here's a spreadsheet. What does it say?"</p>`,
+{t:'step',id:'s1',do:"Find a public table about visitors to your area, and give the file to your assistant. Ask for three findings, with the rows each one comes from.",hints:["Search for \"visitor numbers\" with your region and \"csv\" or \"Excel\". National statistics offices usually have one."]},
+{t:'step',id:'s2',do:"Check one finding by adding or counting the rows yourself in a spreadsheet.",see:"the same number. If it's different, find out which of you is wrong before you go on."},
+{t:'step',id:'s3',do:"Ask for one finding the data **can't** support. Decide whether you agree."}],
+goal:"You've opened every source yourself, tested the riskiest part of your own idea, and written a sheet for tomorrow's call.",
+key:"Trade facts become questions for Mara, never assumptions. Common mistakes: trusting a link without opening it, accepting facts from another country or trade, asking leading questions, and accepting every criticism.",
+cards:[
+["An AI gives you a claim with a link. What do you do before using it?","Open the page and find the sentence. Check it's about the right place, trade and year.",{t:'choice',q:"An AI gives a claim about gyms with a link. The page loads and looks professional. What's next?",o:[["Find the sentence that makes the claim","The page has to say it. Looking professional isn't enough."],["Use the claim","You've only checked that the page exists."],["Check whether the page has an author","That helps you judge the page. First see if it makes the claim at all."]]}],
+["Why is \"Is my price fair?\" a weak question to ask an AI?","It invites agreement. Ask what would make the price too high and what would make it too low.",{t:'choice',q:"Which question gets a more honest view of your $1,200 price?",o:[["\"What would make this too high, and what would make it too low?\"","It has to argue both sides."],["\"Is $1,200 fair?\"","That invites a yes."],["\"I'm charging $1,200. Good idea?\"","It hears your decision first, then agrees with it."]]}],
+["When should you turn on web search?","For prices, laws, local facts, anything recent, and anything you'll repeat to a client.",{t:'choice',q:"Which of these needs web search?",o:[["The opening hours of a shop you're visiting tomorrow","They're local and they change."],["Five names for a dog","Ideas don't need a source."],["A simpler way to explain interest","It's a settled idea, so memory is fine."]]}],
+["You've found a good statistic about a client's trade. How do you use it on the call?","As a question. What's true of the trade may not be true of them.",{t:'choice',q:"You read that most cafés throw away food every day. What do you say to a café owner?",o:[["\"What happened to yesterday's leftovers?\"","It asks about this café and a real day."],["\"You must waste a lot of food.\"","It's a guess, and it sounds like blame."],["\"Most cafés waste food. Can AI help?\"","That's a pitch before you know if there's a problem."]]}]
+]},
 3:{
-warm:"Before you learn: a tour operator tells you \"I need an AI chatbot.\" Write the first question you would ask them, and why.",
-learn:`<p>Clients describe a solution. You get paid for solving a problem. If someone asks for a chatbot and you build one, you may deliver exactly what they asked for and change nothing in their business.</p>
-<p>The conversation where you find the real problem is called <strong>discovery</strong>. You are trying to learn four things.</p>
-<h3>What happens today</h3><p>Ask them to walk you through the last time it happened, step by step. "Usually" gives you the tidy version. "Last Tuesday" gives you the real one.</p>
-<h3>What it costs</h3><p>How often, how long, and what goes wrong. When you hear a word like "loads" or "forever", ask for a number. A rough number is fine if you write down that it's rough.</p>
-<h3>What must never go wrong</h3><p>Every business has a mistake it can't afford. It decides where a person has to stay in control.</p>
-<h3>How they'll decide</h3><p>Who else has to agree, by when, and what would make it worth paying for.</p>
-<h3>Hear the difference</h3><p>Here is the same moment with a dental clinic, handled two ways.</p>
-<div class="two"><div class="box"><b>Pitching</b><p>Client: The phone never stops.</p><p>You: An AI receptionist could fix that. Would you like one?</p><p>Client: Maybe. How much is it?</p></div><div class="box"><b>Discovering</b><p>Client: The phone never stops.</p><p>You: Tell me about yesterday. How many calls, and what were they about?</p><p>Client: Maybe 20. Mostly people moving appointments.</p><p>You: What happens when you can't pick up?</p></div></div>
-<p>The first version is now an argument about price with nothing to compare it to. The second is about to reveal lost bookings. "Would you like one?" also invites a polite yes that means nothing.</p>
-<h3>Close by playing it back</h3><p>End with a summary in their words: "So it's about 20 calls a day, mostly rescheduling, and the worst part is missed new patients. What did I get wrong?" People correct a summary with details they would never volunteer.</p>
-<p><strong>Check yourself:</strong> which is the better question, and why? "Would faster replies help your business?" or "What happened the last time a reply went out late?"</p>
-<details><summary>Answer</summary><p>The second. The first can only be answered yes, so you learn nothing. The second asks for a real event, which brings facts, numbers and consequences.</p></details>`,
-build:["Write eight questions for Mara, two for each of the four things you need to learn. Start from yesterday's preparation sheet, and don't look back at the lesson.","Hold the call below. Ask one question at a time and follow up on anything vague.","Before you finish, play back a summary and ask what you got wrong.","End the call and read your feedback. Then start again and hold a better call, working on the one thing you missed most.","Write your discovery notes: today's steps with times, the numbers you were given, the risks, who decides, and what you still don't know."],
-goal:"You can state Mara's real problem in one sentence, using two numbers from the call and without mentioning AI.",
-stretch:"Ask a friend to play a busy business owner for 10 minutes. Give them a problem and tell them not to make it easy. People interrupt, forget and wander off topic in ways an AI rarely does.",
-explain:"A friend says discovery is a waste of time when the client already knows what they want. Convince them otherwise, using what happened on your call.",
-rubric:"A strong answer says clients often name a solution rather than the problem; gives a concrete example from the Mara call (such as slow replies and time spent rather than lacking a chatbot); says discovery finds cost, risk and decision maker, which shape scope and price. Fair point to accept: sometimes the client is right, and discovery confirms it.",
-cards:[["What four things are you trying to learn in discovery?","What happens today, what it costs, what must never go wrong, and how they'll decide."],["Why ask about the last time instead of what usually happens?","It brings out real steps, numbers and problems instead of a tidy summary."],["A client says a job takes \"forever\". What do you do?","Ask for a number, even a rough one, and note that it is rough."],["Why end a discovery call with a summary?","People correct it, and the corrections contain details they wouldn't have offered."]],
-client:{name:"Mara",role:"owner of Ridgeline Day Tours",about:"Mara runs a small hiking tour company and has agreed to a 20-minute call. Mara is a practice client played by AI, so you can restart as often as you like.",open:"Hi, thanks for making time. I'll be honest, I don't know much about this stuff. A friend told me I need an AI chatbot, so I suppose I'm after one of those. What would that cost?",facts:MARA,
-rules:"This is a first discovery call. Answer what is asked and no more. Don't volunteer private facts. A vague question gets a vague answer, such as \"loads\" or \"it takes forever\". A follow-up asking for a number or a real example gets the true detail. If they pitch a solution before understanding your business, get politely impatient. If they play back a summary, correct one thing in it.",
-judge:["that slow replies and evenings lost to email are the problem, not the lack of a chatbot","the volume, about 35 enquiries a day in season","the time, about 6 minutes each","evidence of lost bookings, and that it is unmeasured","the fear of wrong prices or promises, so replies need approval","that health questions must reach Mara","the tools, Gmail and a Google Sheet","that Jo must agree to spending","the mid-January deadline"]}},
+parts:[
+{id:'p-warm',title:'Warm up',mins:10,body:[
+{t:'due'},{t:'demo'},
+{t:'choice',id:'first',about:'the first question to ask a client',q:"A tour owner says, \"I need an AI chatbot. What would that cost?\" What do you say first?",o:[
+["\"Tell me about the last enquiry you answered. What happened?\"","It gets you a real event, with real steps, before anyone argues about a price."],
+["\"Usually between $1,000 and $5,000.\"","Now you're discussing a price for something nobody has shown they need."],
+["\"What features should the chatbot have?\"","It accepts their solution and skips the problem."],
+["\"You probably don't need one.\"","You may be right, but you don't know that yet, and it closes the conversation."]]},
+]},
+{id:'p-learn',title:'Find the real problem',mins:20,body:[
+`<p>Clients describe a solution. You get paid for solving a problem. The conversation where you find the problem is called <strong>discovery</strong>, and you're trying to learn four things.</p><ul><li><strong>What happens today.</strong> Ask about the last time, step by step. "Usually" gets you the tidy version.</li><li><strong>What it costs.</strong> How often, how long, and what goes wrong.</li><li><strong>What must never go wrong.</strong> It decides where a person stays in control.</li><li><strong>How they'll decide.</strong> Who else has to agree, and by when.</li></ul>`,
+{t:'match',id:'four',about:'the four things to learn in discovery',q:"A dental clinic's phone never stops. Which of the four things does each question find out?",to:["What happens today","What it costs","What must never go wrong","How they'll decide"],items:[
+["\"Walk me through yesterday's first call.\"",0,"It gets the real steps from one real event."],
+["\"How many of those calls were people moving an appointment?\"",1,"It asks for a count, so you can work out the size of the problem."],
+["\"What's the worst mistake someone could make on the phone?\"",2,"It finds the mistake they can't afford."],
+["\"Who else would need to be happy with this?\"",3,"It finds the other person who can say no."],
+["\"What happens after you hang up?\"",0,"It finds the steps nobody mentions."],
+["\"When would you need this working?\"",3,"A deadline is part of the decision."]],
+why:"If you only remember one, remember the last time. It usually brings out the other three.",
+again:{t:'choice',q:"You've learned what happens, how often and who decides. Which question fills the gap?",o:[
+["\"What would be a disaster if it went wrong?\"","You don't yet know what must never go wrong, so you can't decide where a person stays in control."],
+["\"How many a week?\"","That's how often. You already have it."],
+["\"Shall I send a quote?\"","You'd be pricing a job without knowing its biggest risk."]]}},
+{t:'choice',id:'vague',about:'getting a number out of a vague answer',q:"The owner says, \"It takes me forever.\" What do you say?",o:[
+["\"The last one you did, roughly how many minutes?\"","A rough number is fine. Write down that it's rough."],
+["\"That sounds awful.\"","It's kind, and you still have no number."],
+["\"About 10 minutes each, then?\"","You've supplied the answer, and most people will just agree."],
+["\"AI could make that instant.\"","That's a pitch. You don't yet know what \"it\" is."]],
+again:{t:'choice',q:"A client says they get \"loads\" of emails. What's the best reply?",o:[
+["\"How many came in yesterday?\"","Yesterday can be counted. \"Loads\" can't."],
+["\"More than 50?\"","You've planted a number."],
+["\"We can automate loads.\"","You'd be promising something with no size."]]}},
+{t:'fault',id:'pitch',about:'hearing yourself pitch too early',q:"The student made one mistake that turned this into a sales pitch. Tap the line.",wrap:true,o:[
+["Client: The phone never stops.","This is the client's opening. It's a good thing to follow up."],
+["You: Tell me about yesterday. How many calls?","It's a good question: a real day and a count."],
+["Client: Maybe 20. Mostly people moving appointments.","The client just gave you two useful facts."],
+["You: An AI receptionist could fix that. Would you like one?","It offers a solution after one fact. \"Would you like one?\" also gets a polite yes that means nothing."],
+["Client: Maybe. How much is it?","This is what the pitch caused: a talk about price with nothing to compare it to."]],k:3},
+`<h3>Close by playing it back</h3><p>End with a summary in their words, then ask, "What did I get wrong?" People correct a summary with details they'd never have offered.</p>`,
+]},
+{id:'p-call',title:'Call Mara',mins:35,body:[
+`<p>Keep your preparation sheet from yesterday beside you. Ask one thing at a time, follow up on anything vague, and play back a summary before you finish. You can restart as often as you like.</p>`,
+{t:'client'},
+{t:'step',id:'c2',do:"Read your feedback. Then start the call again, and work only on the thing you missed most.",see:"more of the points covered the second time."},
+{t:'choice',id:'problem',about:"stating a client's problem",q:"Which sentence states a client's problem well? (This one is a garage.)",o:[
+["\"Quotes take 10 minutes each, 12 times a day, so some customers go elsewhere before they hear back.\"","It has a job, two numbers and a cost, and it doesn't mention AI."],
+["\"The garage needs an AI quoting system.\"","That's a solution. It says nothing about what's wrong."],
+["\"The garage is too busy.\"","It's true, and you can't measure it or fix it."],
+["\"The garage should answer customers faster.\"","It's advice. It doesn't say how slow, how often or what it costs."]],
+again:{t:'choice',q:"Which problem sentence could you check in a month's time?",o:[
+["\"Bookings take 8 minutes each, about 25 a day.\"","Both numbers can be measured again."],
+["\"Bookings are a pain.\"","You can't measure pain."],
+["\"They need better software.\"","That's a solution."]]}},
+]},
+{id:'p-value',title:'Choose the job and its value',mins:25,body:[
+`<p>A client often has several jobs they'd like gone. Four questions show which ones suit AI. Does it happen often? Is it mostly reading, sorting or writing? Can a person check the result quickly? Is a mistake easy to undo?</p>`,
+{t:'match',id:'jobs',about:'which jobs suit AI',q:"Who should do each job at a tour company?",to:["AI drafts, a person checks","Ordinary software","A person"],items:[
+["Drafting replies to price questions",0,"It's frequent, it's writing, and it's quick to check."],
+["Spotting two groups booked into one slot",1,"It has one exact answer. A simple rule never gets tired of checking."],
+["Deciding if a heart condition is safe for a climb",2,"A mistake could hurt someone and can't be undone."],
+["Adding up the day's takings",1,"Arithmetic needs an exact answer, not a likely one."],
+["Sorting enquiries by type",0,"It's frequent, it's reading, and a wrong label is easy to fix."],
+["Calling off a trip because of the weather",2,"It's rare, and people's safety depends on it."]],
+why:"Exact answers go to software, risky judgement goes to people, and reading and writing go to AI with a check.",
+again:{t:'match',q:"Who should do each job at a gym?",to:["AI drafts, a person checks","Ordinary software","A person"],items:[
+["Working out who hasn't paid",1,"It's an exact yes or no from records."],
+["Drafting answers to membership questions",0,"It's frequent, it's writing, and it's easy to check."],
+["Deciding if an injured member can train",2,"It's a health risk."]]}},
+`<h3>Work out what it's worth</h3><p>A garage writes 12 quotes a day, and each takes 10 minutes. With a tool that drafts them, each would take 4 minutes. They work 240 days a year, and staff time costs $40 an hour.</p>`,
+{t:'num',id:'v1',about:'working out time saved in a day',q:"How many minutes would it save in a day?",unit:"minutes",k:72,how:"10 − 4 = 6 minutes saved on each one, and 6 × 12 = 72. Count only the time saved, because checking still takes 4 minutes.",near:[[120,"That's all the time they spend now. Take away the 4 minutes each will still need."],[48,"That's the time still needed. You want the time saved."]],tip:"Work out the minutes saved on one quote first."},
+{t:'num',id:'v2',about:'turning minutes into yearly value',q:"What's that worth in a year?",unit:"$ a year",k:11520,tol:20,how:"72 × 240 = 17,280 minutes, which is 288 hours. 288 × $40 = $11,520. Every input is an estimate, so say \"about $11,500 a year, based on your numbers\".",near:[[691200,"You multiplied minutes by an hourly rate. Turn the minutes into hours first."],[288,"That's the hours. Now multiply by $40."],[17280,"That's the minutes. Divide by 60, then multiply by $40."],[19200,"That's what all their quoting costs now, not what the tool saves."]],tip:"Minutes a day × days, ÷ 60 for hours, × $40.",
+again:{t:'num',q:"A salon would save 30 minutes a day, 300 days a year. Staff time costs $32 an hour. What's that worth in a year?",unit:"$ a year",k:4800,tol:5,how:"30 × 300 = 9,000 minutes, which is 150 hours. 150 × $32 = $4,800.",near:[[288000,"Turn minutes into hours before you multiply by the hourly rate."],[150,"That's the hours. Now multiply by $32."]],tip:"Minutes × days, ÷ 60, × $32."}},
+{t:'choice',id:'claim',about:'which gains you can claim',q:"The garage also thinks it would win more customers. How do you use that in the proposal?",o:[
+["Offer to count it during the pilot, and leave it out of the value","You can't support it yet. An honest gap makes your other numbers more believable."],
+["Add 20% to the value, to be safe","You'd be making up a number, and they might check it."],
+["Lead with it, because it's exciting","If it doesn't happen, they'll doubt everything else you said."]]},
+]},
+{id:'p-propose',title:'Scope it and price it',mins:35,body:[
+`<p>Your price sits between two limits: what it costs you to do well, and what it's worth to them. Start with a <strong>pilot</strong>: one job, a short time, and one number that shows if it worked. Write what isn't included as clearly as what is.</p><div class="two"><div class="box"><b>Loose</b><p>We will build an AI solution to improve your phone handling and save you time.</p></div><div class="box"><b>Tight</b><p>In two weeks, rescheduling calls get a drafted text reply that your staff approve. New patient calls aren't included. It worked if handling time falls from 5 minutes to 2.</p></div></div>`,
+{t:'choice',id:'budget',about:"what to do when the budget is smaller than your price",q:"A client loves your $1,500 pilot and has $1,000. What do you offer?",o:[
+["A smaller pilot for $1,000, naming what comes out","They get a fair price, and your rate stays believable."],
+["The same pilot for $1,000","It tells them the first price wasn't real, and next time they'll push again."],
+["$1,250, meeting in the middle","It's the same problem in a smaller size. You cut the price and kept all the work."],
+["Nothing, because they can't afford you","A smaller job for a real client is often how a bigger one starts."]],
+again:{t:'choice',q:"A client asks for 30% off. What do you ask first?",o:[
+["\"What are you comparing it with?\"","It might be a cheaper quote, a tight budget or just habit. Each one needs a different answer."],
+["\"Would 20% be OK?\"","You've cut your price before you know why they asked."],
+["\"Don't you trust me?\"","It turns a normal question into an argument."]]}},
+{t:'choice',id:'extra',about:'handling extra requests',q:"Halfway through, the client asks, \"Can it also post on our social media?\" What do you say?",o:[
+["\"Yes, and that would be a separate piece. Let's get this one working first.\"","It keeps the door open, and it protects this job's price and date."],
+["\"Sure, I'll add it in.\"","The job grows and the price doesn't. The next request will be bigger."],
+["\"No, that's not in the scope.\"","It's correct, and it turns away paid work."]]},
+{t:'step',id:'jobsize',do:"Decide your own numbers for Mara: the hours it will take you, the lowest price you'd be happy with, and what it's worth to Mara from the call.",see:"a price between the last two. If there's no gap, choose a smaller job."},
+{t:'write',id:'proposal',about:'Your proposal',store:'work',q:"Write a one-page proposal for Mara's pilot.",len:"200 to 350 words",min:120,points:["The problem in Mara's words, with two numbers from the call","The result Mara gets, in plain English","What's included, and what isn't","A price linked to the value, with the sums shown and called estimates","Running costs each month, and who pays them","One number that shows whether it worked, and the next step, including who has to agree"],guide:["True facts: about 35 enquiries a day in season, about 6 minutes each, slow replies, some lost bookings that nobody has measured.","","At least two exclusions.","Check the sums. A price with no link to value is 0.","Naming a cost that still needs checking is fine if they say so.","Jo has to agree to spending."],
+strong:"The problem: you answer about 35 enquiries a day in season, at about 6 minutes each, mostly at night. Replies often take a day, and you think some people book elsewhere.\n\nThe result: each morning, a drafted reply is waiting for every ordinary enquiry. You check it and press Send.\n\nIncluded: price, date, pick-up and weather questions, set up in your Gmail, with 30 minutes of training. Not included: health questions, which always come straight to you, and phone calls, social media and taking payments.\n\nWhat it's worth: if checking a draft takes 2 minutes, that saves 4 × 35 = 140 minutes a day. These are your estimates, and we'll measure them.\n\nPrice: $900 for a three-week pilot. That's less than two weeks of the time saved, at $35 an hour. Running costs: about $30 to $50 a month for tools, paid by you. I'll confirm the amount before we start.\n\nIt worked if: the average time per enquiry falls from 6 minutes to 2, and no wrong price goes out.\n\nNext step: a 15-minute call with you and Jo on Thursday. We'd need to start by Monday to be ready for mid-January."},
+]},
+{id:'p-present',title:'Present it to Mara',mins:20,body:[
+`<p>Mara can see your proposal and will push back. Your aim is a yes with a clear scope, without cutting your price unless you cut the work.</p>`,
+{t:'present'},
+]},
+{id:'end',title:'Quick quiz',mins:10,body:[
+{t:'order',id:'flow',about:'the order of a first client job',q:"Put a first client job in order.",items:["Ask about the last time it happened","Play back a summary and ask what's wrong","Work out what the problem costs them","Choose one small job for a pilot","Send a price and what's not included"],why:"Each step needs the one before it. A price with no value behind it has nothing to stand on.",tip:"You can't choose a job until you know what the problem costs.",
+again:{t:'choice',q:"A client asks for a price five minutes into the first call. What's the best answer?",o:[
+["\"I need to know how big the problem is first. Can I ask about last week?\"","It's honest, and it takes you straight to a real example."],
+["\"$2,000.\"","You've priced a job that nobody has described."],
+["\"It depends.\"","It's true, but it doesn't move the call forward."]]}},
+{t:'choice',id:'back',about:'why you play back a summary',q:"Why end the call with a summary and \"What did I get wrong?\"",o:[
+["People correct it with details they hadn't mentioned","It's easier to fix a sentence than to remember everything you should have said."],
+["It shows you were listening","It does, and that's a bonus. The corrections are the reason."],
+["It's a polite way to finish","Polite endings don't give you new facts. This does."]],
+again:{t:'choice',q:"You play back, \"So it's 20 calls a day.\" The client says, \"More like 20 on a quiet day.\" What have you learned?",o:[
+["The busy-day number is still missing, so ask for it","One correction opened up a fact that changes the size of the problem."],
+["Your notes were wrong, so apologise and move on","The correction is what you wanted. Follow it up."],
+["Nothing important","It could double the value of the job."]]}},
+{t:'log'},
+]}],
+second:["Second build: show Mara a first look",75],
+stretch:[`<p>Owners understand a screen faster than a proposal. Build a one-page mock-up of what Mara would see each morning. Nothing in it needs to work with real email.</p>`,
+{t:'step',id:'s1',do:"Write a five-part brief for it, then have Claude build it as one HTML page with six made-up enquiries.",see:"a list of enquiries, with a drafted reply for each and an Approve button."},
+{t:'step',id:'s2',do:"Make one enquiry a health question. It should show no draft, and say it's waiting for Mara.",hints:["Tell Claude the rule and the reason: \"Health questions never get a draft, because a wrong answer could hurt someone.\""]},
+{t:'step',id:'s3',do:"Open the page's code, find the six enquiries, and change one by hand. Predict what will change on the screen before you reload.",see:"only that enquiry changes."}],
+goal:"You can state Mara's problem in one sentence with two numbers, and Mara has agreed to a pilot with a clear scope.",
+client:{"name":"Mara","role":"owner of Ridgeline Day Tours","about":"Mara runs a small hiking tour company and has agreed to a 20-minute call. Mara is a practice client played by AI, so you can restart as often as you like.","open":"Hi, thanks for making time. I'll be honest, I don't know much about this stuff. A friend told me I need an AI chatbot, so I suppose I'm after one of those. What would that cost?","facts":"You own Ridgeline Day Tours, a small company running guided hiking day trips. Three guides work for you.\nPrivate facts:\n- You believe you need \"an AI chatbot\" because a friend in business told you so.\n- From December to March you get about 35 email enquiries a day. In winter it is about 10.\n- You answer them yourself at night. Each takes about 6 minutes, because you look up prices and check a separate booking calendar.\n- Most ask about price, available dates, fitness level, weather cancellations or pick-up.\n- Replies often take a day. Last week four people said they had already booked with someone else. You haven't measured this properly.\n- Once two groups were booked into one slot because the calendar wasn't checked. It was embarrassing.\n- You are afraid of a wrong price or promise going out. At first you would want to approve every reply.\n- Health questions must always come to you, for safety.\n- You use Gmail and a Google Sheet. You spend about $200 a month on software in total.\n- Your partner Jo does the accounts and has to agree to any spending.\n- You want something working before the mid-January rush.\n- You have no budget in mind. Getting an hour a day back would be worth paying for.","rules":"This is a first discovery call. Answer what is asked and no more. Don't volunteer private facts. A vague question gets a vague answer, such as \"loads\" or \"it takes forever\". A follow-up asking for a number or a real example gets the true detail. If they pitch a solution before understanding your business, get politely impatient. If they play back a summary, correct one thing in it.","judge":["that slow replies and evenings lost to email are the problem, not the lack of a chatbot","the volume, about 35 enquiries a day in season","the time, about 6 minutes each","evidence of lost bookings, and that it is unmeasured","the fear of wrong prices or promises, so replies need approval","that health questions must reach Mara","the tools, Gmail and a Google Sheet","that Jo must agree to spending","the mid-January deadline"]},
+present:{"name":"Mara","role":"owner of Ridgeline Day Tours","about":"Mara has the proposal you wrote in the part before this one. Walk through it and reach an agreement.","open":"Hi again. I've got your proposal here. Before we go through it line by line, tell me in a sentence or two what I actually get.","facts":"You own Ridgeline Day Tours, a small company running guided hiking day trips. Three guides work for you.\nPrivate facts:\n- You believe you need \"an AI chatbot\" because a friend in business told you so.\n- From December to March you get about 35 email enquiries a day. In winter it is about 10.\n- You answer them yourself at night. Each takes about 6 minutes, because you look up prices and check a separate booking calendar.\n- Most ask about price, available dates, fitness level, weather cancellations or pick-up.\n- Replies often take a day. Last week four people said they had already booked with someone else. You haven't measured this properly.\n- Once two groups were booked into one slot because the calendar wasn't checked. It was embarrassing.\n- You are afraid of a wrong price or promise going out. At first you would want to approve every reply.\n- Health questions must always come to you, for safety.\n- You use Gmail and a Google Sheet. You spend about $200 a month on software in total.\n- Your partner Jo does the accounts and has to agree to any spending.\n- You want something working before the mid-January rush.\n- You have no budget in mind. Getting an hour a day back would be worth paying for.","sees":true,"rules":"This is a proposal meeting. The proposal is included below; if it is empty, say you haven't received it. Ask about anything unclear or missing. Once during the call, say the price feels like a lot and that Jo will ask why. Once, ask whether it can also post on your social media. Ask what happens if it sends a wrong price. If they justify the price with your own numbers, or offer less work for less money, accept that as fair. If they simply drop the price, ask why it was higher before. Agree to a pilot only when you know what you get, what it costs including running costs, and how you will judge it. Don't make a price up for them.","judge":["opening with the result in plain English, not the technology","linking the price to Mara's own numbers and calling them estimates","holding the price, or trading scope for price","keeping the social media request out of this pilot politely","explaining that nothing is sent without approval","stating running costs and support","agreeing one measure of success and a next step, including Jo"]},
+cards:[
+["What four things are you trying to learn in discovery?","What happens today, what it costs, what must never go wrong, and how they'll decide.",{t:'choice',q:"Discovery finds out four things: what happens today, what it costs, how they'll decide, and what else?",o:[["What must never go wrong","It decides where a person has to stay in control."],["What software they like","That can come up, but it won't shape the job the way the big risk does."],["What they'd pay","You work that out from the cost of the problem. Asking early gets a guess."]]}],
+["Why ask about the last time instead of what usually happens?","It brings out real steps, numbers and problems instead of a tidy summary.",{t:'choice',q:"Which question gets the most honest answer?",o:[["\"What happened with your last late reply?\"","It's one real event, so the details come with it."],["\"Do you usually reply on time?\"","\"Usually\" gets the tidy version."],["\"Would faster replies help?\"","Everyone says yes to that."]]}],
+["A client says a job takes \"forever\". What do you do?","Ask for a number, even a rough one, and note that it is rough.",{t:'choice',q:"A client says, \"We're always getting complaints.\" What do you ask?",o:[["\"How many last week?\"","It turns \"always\" into a number."],["\"Would you like fewer?\"","Of course they would. You've learned nothing."],["\"Is it the staff?\"","That's a guess, and it might offend."]]}],
+["Why end a discovery call with a summary?","People correct it, and the corrections contain details they wouldn't have offered.",{t:'choice',q:"What's the best last question on a discovery call?",o:[["\"Here's what I heard. What did I get wrong?\"","Corrections bring out facts you didn't know to ask for."],["\"Do you have any questions?\"","It's fine to ask, but the answer is usually no."],["\"Are you ready to start?\"","It's too early. You haven't sent a scope yet."]]}],
+["A client has less budget than your price. What do you change?","The scope. Cutting only the price suggests the first number wasn't real.",{t:'choice',q:"Your pilot is $1,200, and the client has $800. What changes first?",o:[["What's included","Less money buys less work, and your rate stays the same."],["The price","That says $1,200 was never the real price."],["The deadline","A later date doesn't make it cheaper for you."]]}],
+["What should a pilot have?","One job, a short time limit, and one number that shows whether it worked.",{t:'choice',q:"Which is a proper pilot?",o:[["\"Draft replies to price questions for three weeks. It worked if they take 2 minutes, not 6.\"","It has one job, a time limit and a number."],["\"Try the AI and see how it goes.\"","Nobody could say whether it worked."],["\"Automate the whole inbox this year.\"","That's the full project, with no early check."]]}]
+]},
 4:{
 warm:"Without your notes, write down everything you remember about Mara's problem, including the numbers. Then check it against your notes.",
 learn:`<h3>First, choose the right job</h3><p>A client usually has several jobs they'd like gone. Four questions show which ones suit AI:</p>
@@ -386,7 +603,7 @@ stretch:"Write the same proposal at three sizes: the smallest useful pilot, the 
 explain:"Explain how you set your price for Mara, and what you'd say if they asked for 30% off.",
 rubric:"A strong answer links price to the value estimate and to the work involved, names the estimates as estimates, and handles the discount by asking what they compare it with or reducing scope rather than simply dropping price. There is no single correct price.",
 cards:[["What two limits does your price sit between?","What it costs you to do well, and what it's worth to the client."],["A client has less budget than your price. What do you change?","The scope. Cutting only the price suggests the first number wasn't real."],["Why list what is not included?","It stops the job growing without pay and prevents disappointed expectations."],["What should a pilot have?","One job, a short time limit, and one number that shows whether it worked."],["What four questions show whether a job suits AI?","Is it frequent, mostly reading, sorting or writing, quick for a person to check, and easy to undo?"]],
-client:{name:"Mara",role:"owner of Ridgeline Day Tours",about:"Mara has your proposal, which is whatever is in your notes box above. Walk through it and reach an agreement.",open:"Hi again. I've got your proposal here. Before we go through it line by line, tell me in a sentence or two what I actually get.",facts:MARA,
+client:{name:"Mara",role:"owner of Ridgeline Day Tours",about:"Mara has the proposal you wrote in the part before this one. Walk through it and reach an agreement.",open:"Hi again. I've got your proposal here. Before we go through it line by line, tell me in a sentence or two what I actually get.",facts:MARA,
 sees:true,rules:"This is a proposal meeting. The proposal is included below; if it is empty, say you haven't received it. Ask about anything unclear or missing. Once during the call, say the price feels like a lot and that Jo will ask why. Once, ask whether it can also post on your social media. Ask what happens if it sends a wrong price. If they justify the price with your own numbers, or offer less work for less money, accept that as fair. If they simply drop the price, ask why it was higher before. Agree to a pilot only when you know what you get, what it costs including running costs, and how you will judge it. Don't make a price up for them.",
 judge:["opening with the result in plain English, not the technology","linking the price to Mara's own numbers and calling them estimates","holding the price, or trading scope for price","keeping the social media request out of this pilot politely","explaining that nothing is sent without approval","stating running costs and support","agreeing one measure of success and a next step, including Jo"]}},
 5:{
