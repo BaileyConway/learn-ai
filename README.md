@@ -1,6 +1,6 @@
 # Learn AI by doing client work
 
-A free 30-day course. Take practice clients from the first call to handover, then help a real one.
+A free 25-day course. Read a real-looking case, find the problem, choose the fix, then build it with guidance: two assistants, a website, an app, an automation and two agents, then one case on your own.
 
 It's a plain website with no accounts and no server. Progress is saved in the visitor's own browser, and lessons use the visitor's own AI assistant.
 

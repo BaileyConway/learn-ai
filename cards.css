@@ -50,3 +50,7 @@
 /* "Not helpful" (private app only) */
 .nh{display:block;margin:14px 0 0 auto;padding:10px 4px;min-height:44px;border:0;background:none;font:600 15px Figtree,system-ui,sans-serif;color:#7a4a86;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.nh:hover{color:#2c0a31}.q.step .nh{margin-top:0}.fp .nh{margin:8px 0 0}
 .fd .fq{margin:0 0 8px;color:#6b4a73}.fd .fs{margin:0 0 12px}.why{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}#page .fd .btn,#page .fr .btn{width:auto;margin:0;min-height:44px;padding:8px 14px;font-size:15px}#page .fd .btn[aria-pressed=true]{background:#2c0a31;color:#fff}#page .fd>.btn{margin-top:10px}.fd details{margin-top:14px}.fd summary{font-weight:700;cursor:pointer;min-height:32px}.fp .fd{margin-top:20px;padding:18px;border-radius:14px;background:#f5ebf9}.fr{margin-top:22px}
+/* help with a step */
+.wy{margin:0 0 12px 48px;padding:12px 16px;border-radius:12px;background:#f5ebf9}.wy summary{font-weight:700;cursor:pointer;min-height:28px}.wy p{margin:8px 0 0}.hp{margin:0 0 12px 48px}.hp textarea{min-height:84px}.hp .btn{width:auto}@media(max-width:760px){.wy,.hp{margin-left:0}}
+
+a.btn.link+p,a.btn.link+.box,a.btn.link+h3{margin-top:26px}

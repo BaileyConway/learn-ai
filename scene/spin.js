@@ -1,4 +1,4 @@
-// The 30 days as clear cases holding layered cut-paper numbers, moved by one number: t, the day in front (0 to 29).
+// The days as clear cases holding layered cut-paper numbers, moved by one number: t, the day in front (from 0).
 import * as T from './three.module.js';
 const PAL={ // floor first is the glow; the last is the top sheet
   start:['#ffc05a','#ffa04f','#f97d48','#ee5a50','#d63a5d','#b02462','#84195c','#5b1450'],
@@ -8,7 +8,7 @@ const PAL={ // floor first is the glow; the last is the top sheet
   shop:['#ffb9a0','#ff8d74','#f2614f','#d53f45','#ab2b45','#842142','#61193d','#431336'],
   real:['#fff0cf','#ffd48f','#ffb45e','#f58c43','#d96440','#b04243','#822c46','#561c42'],
   mile:['#4a1450','#6d1a58','#96205f','#bf2f60','#e04a58','#f47350','#fb984e','#ffb95c']};
-const kind=n=>[8,15,21,30].includes(n)?'mile':n<3?'start':n<9?'tour':n<11?'sell':n<16?'gym':n<22?'shop':n<25?'real':'sell';
+const N=25,kind=n=>[3,6,10,13,15,19,21,25].includes(n)?'mile':[4,7,11,14,16,22,23].includes(n)?'sell':n<2?'start':n<4?'gym':n<7?'tour':n<11?'real':n<16?'gym':n<20?'shop':n<22?'tour':'real';
 const mix=(a,b,k)=>a+(b-a)*k,ease=k=>k*k*(3-2*k);
 export async function spin(canvas,{onDay,onFrame,still}){
   const covers=await(await fetch(new URL('covers.json',import.meta.url))).json();
@@ -58,11 +58,11 @@ export async function spin(canvas,{onDay,onFrame,still}){
       const arc=Math.sin(k*Math.PI);g.position.lerpVectors(P,g.position.clone(),k);g.position.z+=arc*1.2;g.quaternion.slerpQuaternions(Q,g.quaternion.clone(),k);g.scale.setScalar(mix(sc,1,k))}else g.scale.setScalar(1);
     g.visible=k<.97||a<(phone?6:12)};
   const frame=time=>{raf=0;const dt=Math.min(50,time-was||16);was=time;const k=still?1:1-Math.exp(-dt*.009);t+=(goal-t)*k;if(Math.abs(goal-t)<.0004)t=goal;u+=(ug-u)*(still?1:1-Math.exp(-dt*.011));if(Math.abs(ug-u)<.0004)u=ug;tx+=(mx-tx)*(1-Math.exp(-dt*.006));ty+=(my-ty)*(1-Math.exp(-dt*.006));
-    const order=[...Array(30).keys()].sort((a,b)=>Math.abs(a-t)-Math.abs(b-t));let made=0;for(const i of order){if(!cases[i]&&(u<1||Math.abs(i-t)<12)&&made<2){make(i);made++}}
+    const order=[...Array(N).keys()].sort((a,b)=>Math.abs(a-t)-Math.abs(b-t));let made=0;for(const i of order){if(!cases[i]&&(u<1||Math.abs(i-t)<12)&&made<2){make(i);made++}}
     cases.forEach((g,i)=>place(g,i-t,time));sun.shadow.needsUpdate=true;R.render(scene,cam);const n=Math.round(t);if(n!==shown){shown=n;onDay(n)}onFrame?.(u);
     if(alive&&(!still||made||t!==goal||u!==ug))raf=requestAnimationFrame(frame)};
   const wake=()=>{if(alive&&!raf){was=0;raf=requestAnimationFrame(frame)}};
   const ro=new ResizeObserver(size);ro.observe(canvas);const io=new IntersectionObserver(([e])=>{alive=e.isIntersecting;wake()},{rootMargin:'200px'});io.observe(canvas);
   const ray=new T.Raycaster(),pick=e=>{const b=canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);const f=ray.intersectObjects(hits.filter(h=>h.parent.visible))[0];return f?f.object.userData.i:-1};
-  return{hero(v){ug=v;wake()},get ready(){return cases.filter(Boolean).length},snap(i){u=ug=1;t=goal=i;frame(0);cases.forEach((g,k)=>g.visible=k===i);R.render(scene,cam);return canvas.toDataURL()},set(v){goal=Math.max(0,Math.min(29,v));wake()},get t(){return t},pick,look(x,y){mx=x;my=y;wake()},stop(){alive=false;cancelAnimationFrame(raf);ro.disconnect();io.disconnect();R.dispose()}};
+  return{hero(v){ug=v;wake()},get ready(){return cases.filter(Boolean).length},snap(i){u=ug=1;t=goal=i;frame(0);cases.forEach((g,k)=>g.visible=k===i);R.render(scene,cam);return canvas.toDataURL()},set(v){goal=Math.max(0,Math.min(N-1,v));wake()},get t(){return t},pick,look(x,y){mx=x;my=y;wake()},stop(){alive=false;cancelAnimationFrame(raf);ro.disconnect();io.disconnect();R.dispose()}};
 }

@@ -13,7 +13,7 @@ const good=t=>`<p class="fb ok"><b>Right.</b> ${md(t)}</p>`,bad=t=>`<p class="fb
 const startOrder=(q,key)=>{let a=mix(q.items.length,key);if(a.every((x,i)=>x===i))a.push(a.shift());return a};
 const show=k=>`<button class="btn" data-qa="show">Show the answer</button>`;
 function inner(key,q){const s=H.get(key)||{},id='q-'+key.replace(/\W/g,'-');let h='';
-  if(q.t==='step')return`<label class="tick stp"><input type="checkbox" id="${id}" data-qa="step" ${s.ok?'checked':''}><span>${md(q.do)}</span></label>${q.code?`<div class="cp"><pre tabindex="0"><code>${esc(q.code)}</code></pre><button class="btn" data-qa="copycode">Copy</button></div>`:''}${q.see?`<p class="see"><b>You should see:</b> ${md(q.see)}</p>`:''}${q.hints?q.hints.slice(0,s.h||0).map((x,i)=>`<p class="hint"><b>Hint ${i+1}.</b> ${md(x)}</p>`).join('')+((s.h||0)<q.hints.length?`<button class="btn" data-qa="hint">${s.h?'Another hint':'Stuck? Get a hint'}</button>`:''):''}`;
+  if(q.t==='step')return`<label class="tick stp"><input type="checkbox" id="${id}" data-qa="step" ${s.ok?'checked':''}><span>${md(q.do)}</span></label>${q.code?`<div class="cp"><pre tabindex="0"><code>${esc(q.code)}</code></pre><button class="btn" data-qa="copycode">Copy</button></div>`:''}${q.see?`<p class="see"><b>You should see:</b> ${md(q.see)}</p>`:''}${q.hints?q.hints.slice(0,s.h||0).map((x,i)=>`<p class="hint"><b>Hint ${i+1}.</b> ${md(x)}</p>`).join('')+((s.h||0)<q.hints.length?`<button class="btn" data-qa="hint">${s.h?'Another hint':'Stuck? Get a hint'}</button>`:''):''}${q.more?`<details class="wy"${s.w?' open':''}><summary>Why this step?</summary><p>${md(q.more)}</p></details>`:''}${help(s,id)}`;
   if(q.t==='write')return write(key,q,s,id);
   const head=`<p class="kind">${q.kind||KIND[q.t]}</p><p class="ask">${md(q.q)}</p>${q.code?`<pre tabindex="0"><code>${esc(q.code)}</code></pre>`:''}`;
   if(q.t==='choice'||q.t==='predict'||q.t==='fault'){const F=q.t==='fault',ord=F||q.keep?q.o.map((_,i)=>i):mix(q.o.length,key),right=F?q.k:0,p=s.p||[],last=p.at(-1);
@@ -29,6 +29,8 @@ function inner(key,q){const s=H.get(key)||{},id='q-'+key.replace(/\W/g,'-');let 
   if(q.t==='num'){return head+`<div class="nm"><label for="${id}">${esc(q.unit?`Your answer (${q.unit})`:'Your answer')}</label><input type="text" inputmode="decimal" id="${id}" value="${esc(s.v??'')}" ${s.ok?'disabled':''}></div>`+(s.ok?good(q.how):`${s.fb?bad(s.fb):''}<button class="btn main" data-qa="check">Check</button>${s.n>1?show():''}`)}
   if(q.t==='paste')return head+(s.ok?good(q.ok):`<label for="${id}">Paste it here</label><textarea id="${id}" class="code" spellcheck="false" placeholder="${esc(q.ph||'')}"></textarea>${s.fb?bad(s.fb):''}<button class="btn main" data-qa="check">Check it</button><p class="note">Checked on this page, not sent or saved.</p>`);
   return''}
+// Help with one step, in the student's own words. The last question and answer stay with the step.
+const help=(s,id)=>s.hq==null?`<button class="btn" data-qa="ask">Ask about this step</button>`:`<div class="hp"><label for="${id}-ask">What don't you understand?</label><textarea id="${id}-ask" placeholder="Such as: what is a terminal actually doing?">${esc(s.hq)}</textarea><button class="btn main" data-qa="explain">${H.own?'Copy for your AI':'Explain it to me'}</button><button class="btn" data-qa="unask">Close</button><p class="err" data-err aria-live="polite"></p><div data-help aria-live="polite">${s.ha?`<p class="say a">${esc(s.ha)}</p>`:''}</div></div>`;
 const PT=['Not there yet','Partly','Got it'];
 const sum=t=>t.pts.reduce((a,p)=>a+p.s,0);
 function write(key,q,s,id){const tr=s.tries||[],l=tr.at(-1),max=q.points.length*2,box=q.store?H.field(q.store):id;
@@ -60,7 +62,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-qa]'),o=b?
     case'show':{const x={...s,shown:true,ok:true,first:false};if(q.t==='match')x.v=x.c=q.items.map(r=>r[1]);if(q.t==='order')x.v=x.c=q.items.map((_,k)=>k);if(q.t==='num')x.v=String(q.k);H.set(key,x);return redraw(key)}
     case'hint':H.set(key,{...s,h:(s.h||0)+1});return redraw(key);
     case'copycode':return navigator.clipboard.writeText(q.code).then(()=>{b.textContent='Copied'},()=>{b.textContent='Select the text and copy it'});
+    case'ask':H.set(key,{...s,hq:''});redraw(key);o.querySelector('.hp textarea')?.focus();return;
+    case'unask':{const{hq,ha,...x}=s;H.set(key,x);return redraw(key)}
+    case'explain':return H.explain(key,q,o);
     case'mark':return H.mark(key,q,o)}});
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('.wy'))return;const o=d.closest('[data-q]'),s=o&&H.get(o.dataset.q)||{};if(o&&!!s.w!==d.open)H.set(o.dataset.q,{...s,w:d.open})},true);
 document.addEventListener('change',e=>{const b=e.target.closest('[data-qa]'),o=b?.closest('[data-q]');if(!o)return;const key=o.dataset.q,q=H.find(key),s=H.get(key)||{};if(!q)return;
   if(b.dataset.qa==='step')H.set(key,{...s,ok:b.checked,at:Date.now()});
   if(b.dataset.qa==='sel'){const v=q.items.map((_,i)=>s.v?.[i]??null);v[b.dataset.i]=b.value===''?null:+b.value;H.set(key,{...s,v});o.querySelector('.need')?.remove()}});
