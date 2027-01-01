@@ -13,7 +13,7 @@ const okDays=o=>o&&typeof o==='object'?Object.fromEntries(Object.entries(o).filt
 
 // Time not yet written, by day. Every write reads first, so two open tabs add up instead of overwriting each other.
 let wait={},written=0;
-const APP=!!SITE.app,rows=()=>[...SITE.api.S].filter(([k])=>k.startsWith('time-')).map(([k,v])=>[k.slice(5),v]);
+const APP=!!SITE.app,rows=()=>[...SITE.api?.S||[]].filter(([k])=>k.startsWith('time-')).map(([k,v])=>[k.slice(5),v]);
 const all=()=>APP?Object.fromEntries(rows().map(([k,v])=>[k,okDays(v.days)])):Object.fromEntries(ls.keys().filter(k=>k.startsWith(T)).map(k=>[k.slice(T.length),okDays(json(k))]));
 const add=(day,s)=>{wait[day]=(wait[day]||0)+s};
 function write(){written=Date.now();if(!Object.keys(wait).length||APP&&!SITE.api.ready())return;const d={...okDays(APP?SITE.api.get('time-'+me).days:json(T+me))};for(const k in wait)d[k]=Math.min(86400,Math.round((d[k]||0)+wait[k]));wait={};APP?SITE.api.save('time-'+me,{days:d}):ls.set(T+me,JSON.stringify(d))}
